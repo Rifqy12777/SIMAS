@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" width="100%" height="100%">
+  <!-- DKI Jakarta / Jaya Raya Official Seal Vector -->
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Pentagon Shield -->
+  <polygon points="100,12 188,48 162,208 100,234 38,208 12,48" 
+           fill="#1E3A8A" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
+  
+  <!-- Inner Gold Border -->
+  <polygon points="100,20 180,52 156,198 100,222 44,198 20,52" 
+           fill="#2563EB" stroke="#F59E0B" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- JAYA RAYA Banner at top -->
+  <path d="M 32,54 Q 100,32 168,54 L 160,78 Q 100,56 40,78 Z" 
+        fill="#FFFFFF" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="100" y="69" 
+        font-family="'Plus Jakarta Sans', 'Arial Black', Arial, sans-serif" 
+        font-size="15" 
+        font-weight="900" 
+        text-anchor="middle" 
+        letter-spacing="3" 
+        fill="#111827">JAYA RAYA</text>
+
+  <!-- Padi (Rice - Left) and Kapas (Cotton - Right) Wreath -->
+  <!-- Left: Rice stalk (golden grains) -->
+  <g fill="#FBBF24" stroke="#92400E" stroke-width="0.8">
+    <ellipse cx="65" cy="85" rx="5" ry="8" transform="rotate(-30 65 85)"/>
+    <ellipse cx="56" cy="102" rx="5" ry="8" transform="rotate(-20 56 102)"/>
+    <ellipse cx="52" cy="120" rx="5" ry="8" transform="rotate(-10 52 120)"/>
+    <ellipse cx="50" cy="138" rx="5" ry="8"/>
+    <ellipse cx="52" cy="156" rx="5" ry="8" transform="rotate(15 52 156)"/>
+    <ellipse cx="60" cy="174" rx="5" ry="8" transform="rotate(30 60 174)"/>
+    <ellipse cx="74" cy="190" rx="5" ry="8" transform="rotate(45 74 190)"/>
+    <ellipse cx="90" cy="202" rx="5" ry="8" transform="rotate(60 90 202)"/>
+  </g>
+
+  <!-- Right: Cotton buds (green sepals and white puffs) -->
+  <g fill="#10B981" stroke="#065F46" stroke-width="0.8">
+    <!-- Leaves/calyx -->
+    <circle cx="135" cy="85" r="7" fill="#FFFFFF" stroke="#111827" stroke-width="1"/>
+    <circle cx="144" cy="102" r="7" fill="#FFFFFF" stroke="#111827" stroke-width="1"/>
+    <circle cx="148" cy="120" r="7" fill="#FFFFFF" stroke="#111827" stroke-width="1"/>
+    <circle cx="150" cy="138" r="7" fill="#FFFFFF" stroke="#111827" stroke-width="1"/>
+    <circle cx="146" cy="156" r="7" fill="#FFFFFF" stroke="#111827" stroke-width="1"/>
+    <circle cx="138" cy="174" r="7" fill="#FFFFFF" stroke="#111827" stroke-width="1"/>
+    <circle cx="124" cy="190" r="7" fill="#FFFFFF" stroke="#111827" stroke-width="1"/>
+    <circle cx="108" cy="202" r="7" fill="#FFFFFF" stroke="#111827" stroke-width="1"/>
+  </g>
+
+  <!-- Center: Monumen Nasional (MONAS) -->
+  <!-- Base platform -->
+  <polygon points="76,192 124,192 120,178 80,178" fill="#F8FAFC" stroke="#111827" stroke-width="1.8"/>
+  <rect x="85" y="172" width="30" height="6" fill="#E2E8F0" stroke="#111827" stroke-width="1.5"/>
+  <!-- Cawan (Cup/Chalice) -->
+  <polygon points="70,172 130,172 122,160 78,160" fill="#F8FAFC" stroke="#111827" stroke-width="1.8"/>
+  <!-- Obelisk Shaft -->
+  <polygon points="94,160 106,160 103,98 97,98" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  <!-- Top Platform -->
+  <rect x="95" y="95" width="10" height="3" fill="#E2E8F0" stroke="#111827" stroke-width="1"/>
+  <!-- Golden Flame (Lidah Api Kemerdekaan) -->
+  <path d="M 100,75 C 93,84 94,95 100,95 C 106,95 107,84 100,75 Z" 
+        fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
+  <path d="M 100,78 C 96,85 97,93 100,93 C 103,93 104,85 100,78 Z" 
+        fill="#FDE047"/>
+
+  <!-- Golden Cord tying the bottom -->
+  <ellipse cx="100" cy="210" rx="9" ry="5" fill="#F59E0B" stroke="#92400E" stroke-width="1.2"/>
+</svg>

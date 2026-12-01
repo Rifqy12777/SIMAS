@@ -1,0 +1,85 @@
+openapi: 3.0.3
+info:
+  title: SIMAS - Sistem Manajemen Surat Sekolah API
+  description: Dokumentasi REST API Lengkap untuk Pengelolaan Surat Masuk, Surat Keluar, Disposisi Digital, Persetujuan Berjenjang, dan Arsip Digital Sekolah.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Backend Server Lokal
+paths:
+  /auth/login:
+    post:
+      summary: Login Pengguna
+      tags: [Autentikasi]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username:
+                  type: string
+                  example: admin_tu
+                password:
+                  type: string
+                  example: password123
+      responses:
+        200:
+          description: Login Berhasil
+  /incoming-letters:
+    get:
+      summary: Mendapatkan Daftar Surat Masuk
+      tags: [Surat Masuk]
+      parameters:
+        - name: q
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+      responses:
+        200:
+          description: Daftar surat masuk berhasil diambil
+    post:
+      summary: Mencatat Surat Masuk Baru
+      tags: [Surat Masuk]
+      responses:
+        201:
+          description: Surat masuk berhasil dicatat
+  /outgoing-letters:
+    get:
+      summary: Mendapatkan Daftar Surat Keluar
+      tags: [Surat Keluar]
+      responses:
+        200:
+          description: Daftar surat keluar berhasil diambil
+    post:
+      summary: Membuat Draft Surat Keluar
+      tags: [Surat Keluar]
+      responses:
+        201:
+          description: Draft berhasil dibuat
+  /outgoing-letters/{id}/approve:
+    post:
+      summary: Kepala Sekolah Menyetujui Surat Keluar
+      tags: [Persetujuan Surat]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        200:
+          description: Surat berhasil disetujui
+  /dispositions:
+    get:
+      summary: Mendapatkan Daftar Disposisi
+      tags: [Disposisi]
+      responses:
+        200:
+          description: Daftar disposisi berhasil diambil

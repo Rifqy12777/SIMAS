@@ -1,0 +1,780 @@
+{
+  "schoolSettings": {
+    "id": "a0000000-0000-0000-0000-000000000001",
+    "school_name": "SEKOLAH MENENGAH KEJURUAN NEGERI 46 JAKARTA",
+    "npsn": "20103785",
+    "address": "Jl. B7. Cipinang Pulo, Cipinang Besar Utara, Jatinegara, Jakarta Timur",
+    "village": "Cipinang Besar Utara",
+    "district": "Jatinegara",
+    "city": "Jakarta Timur",
+    "province": "DKI Jakarta",
+    "postal_code": "13410",
+    "phone": "(021) 8195127",
+    "email": "smkn46jakarta@gmail.com",
+    "website": "http://smkn46jakarta.sch.id",
+    "principal_name": "Osda Ida Perida Manurung",
+    "principal_nip": "197103092008012016",
+    "logo_url": "/assets/images/logo_jayaRaya.png",
+    "letterhead_header": "PEMERINTAH PROVINSI DAERAH KHUSUS IBUKOTA JAKARTA\nDINAS PENDIDIKAN\nSEKOLAH MENENGAH KEJURUAN NEGERI 46 JAKARTA",
+    "letterhead_footer": "Disiplin, Terampil, Mandiri, Berakhlak Mulia",
+    "number_format_incoming": "{seq}/AGD/{month_rom}/{year}",
+    "number_format_outgoing": "{seq}/PK.01.04/{month_rom}/{year}",
+    "timezone": "Asia/Jakarta (WIB)",
+    "retention_period_years": 5,
+    "governing_body": "PEMERINTAH PROVINSI DAERAH KHUSUS IBUKOTA JAKARTA",
+    "department": "DINAS PENDIDIKAN"
+  },
+  "users": [
+    {
+      "id": "u-admin-01",
+      "username": "admin_tu",
+      "email": "tatausaha@sekolah.sch.id",
+      "password": "scrypt$d451a1ce3dcf099c497d4581ad4e8e83$8badd8d002ba460c962b75ac2bfb964beb7b510612f066f143d86091661232dc729306255ab78098929f6c9f34491f14120136a42f4b9f15a19134e644400638",
+      "full_name": "Ahmad Fauzi, S.Kom",
+      "nip": "19820412 200801 1 009",
+      "role": "admin",
+      "department": "Tata Usaha / Administrasi",
+      "phone": "081234567890",
+      "is_active": true,
+      "created_at": "2025-01-10T08:00:00Z"
+    },
+    {
+      "id": "u-principal-01",
+      "username": "kepala_sekolah",
+      "email": "kepsek@smkn46jakarta.sch.id",
+      "password": "scrypt$b4accc3ace073b0d765cb5745d5e9a53$b2e5bab31b9fa98e5abd82ea1c987797e3c29a356d43a71d1078ef63513c1783a186215c62b9df659c3ab9f07017ee2e1d1757bce55c392ebe4fadfa121c14f0",
+      "full_name": "Osda Ida Perida Manurung",
+      "nip": "197103092008012016",
+      "role": "principal",
+      "department": "Kepala SMKN 46 Jakarta",
+      "phone": "081198765432",
+      "is_active": true,
+      "created_at": "2025-01-10T08:00:00Z"
+    },
+    {
+      "id": "u-staff-01",
+      "username": "guru_staf",
+      "email": "siti.nurhaliza@sekolah.sch.id",
+      "password": "scrypt$1d6286e4d1bbd8080d50b65446ef0cac$38c2555ef7c4f27768d7338825aecd4d67860329381eeb454cf8f761b7a54cd6ad312d215f9653cd3f7cee70273be91b9030bd3b9f525c3b02ca5d361205ffc8",
+      "full_name": "Siti Nurhaliza, S.Pd.",
+      "nip": "19901015 201502 2 003",
+      "role": "staff",
+      "department": "Guru Bahasa Indonesia / Pembina OSIS",
+      "phone": "085712345678",
+      "is_active": true,
+      "created_at": "2025-01-12T08:00:00Z"
+    },
+    {
+      "id": "u-staff-02",
+      "username": "waka_kurikulum",
+      "email": "budi.santoso@sekolah.sch.id",
+      "password": "scrypt$d289ed673fc4036c1c3356d984cdc524$2cd9837c73ad64e8ee7a0b79c03c27cfb9714bef5c9b27878242143d701f3abf5e13574d9f7ddbbe77c8ad8afcf231e28c32ec84ff88f3589eb4f7fcf3549bd8",
+      "full_name": "Budi Santoso, M.Si.",
+      "nip": "19750311 200003 1 005",
+      "role": "staff",
+      "department": "Wakil Kepala Sekolah Bidang Kurikulum",
+      "phone": "081345678912",
+      "is_active": true,
+      "created_at": "2025-01-12T08:00:00Z"
+    },
+    {
+      "id": "u-staff-03",
+      "username": "waka_kesiswaan",
+      "email": "dewi.sartika@sekolah.sch.id",
+      "password": "scrypt$379c60943131d09de676431a54cb7b78$7d8896931dc3a30f519597eab36daf5b1dcf5e336b23b7d3b7c1bdaaa8420b96f1b2e5accaf6b8260d59cd4aa6a257d9b3f3a1788b48e6222d3a884b920c8976",
+      "full_name": "Dewi Sartika, S.Pd.",
+      "nip": "19850720 200902 2 007",
+      "role": "staff",
+      "department": "Wakil Kepala Sekolah Bidang Kesiswaan",
+      "phone": "081298761234",
+      "is_active": true,
+      "created_at": "2025-01-12T08:00:00Z"
+    }
+  ],
+  "letterTypes": [
+    {
+      "id": "lt-1",
+      "code": "UND",
+      "name": "Surat Undangan",
+      "description": "Undangan rapat kedinasan, rapat wali murid, dan pertemuan komite"
+    },
+    {
+      "id": "lt-2",
+      "code": "STG",
+      "name": "Surat Tugas",
+      "description": "Surat penugasan diklat, workshop, dan lomba kesiswaan"
+    },
+    {
+      "id": "lt-3",
+      "code": "PBT",
+      "name": "Surat Pemberitahuan",
+      "description": "Pemberitahuan kegiatan sekolah, libur semester, dan agenda ujian"
+    },
+    {
+      "id": "lt-4",
+      "code": "PMH",
+      "name": "Surat Permohonan",
+      "description": "Permohonan bantuan, peminjaman tempat, dan audiensi"
+    },
+    {
+      "id": "lt-5",
+      "code": "SKT",
+      "name": "Surat Keterangan",
+      "description": "Keterangan siswa aktif, rekomendasi beasiswa, dan kelakuan baik"
+    },
+    {
+      "id": "lt-6",
+      "code": "RKM",
+      "name": "Surat Rekomendasi",
+      "description": "Rekomendasi SNBP PTN, beasiswa perguruan tinggi"
+    },
+    {
+      "id": "lt-7",
+      "code": "SK",
+      "name": "Surat Keputusan (SK)",
+      "description": "SK pembagian jam mengajar, panitia ujian, pembina ekstrakurikuler"
+    },
+    {
+      "id": "lt-8",
+      "code": "EDR",
+      "name": "Surat Edaran",
+      "description": "Edaran tata tertib, pemakaian seragam, dan protokol sekolah"
+    },
+    {
+      "id": "lt-9",
+      "code": "PNG",
+      "name": "Surat Pengantar",
+      "description": "Pengantar berkas sertifikasi guru dan laporan pertanggungjawaban"
+    }
+  ],
+  "incomingLetters": [
+    {
+      "id": "inc-001",
+      "agenda_number": "AGD/2025/0042",
+      "letter_number": "421.3/892/Disdik/X/2025",
+      "letter_date": "2025-10-05",
+      "received_date": "2025-10-07",
+      "sender_name": "Dinas Pendidikan Provinsi DKI Jakarta",
+      "sender_organization": "Bidang Pembinaan SMA",
+      "sender_address": "Jl. Gatot Subroto Kav. 40-41, Jakarta Selatan",
+      "subject": "Undangan Rapat Koordinasi Evaluasi Kurikulum Merdeka Tahun 2025",
+      "letter_type_id": "lt-1",
+      "urgency": "penting",
+      "summary": "Permintaan kehadiran Kepala Sekolah dan Waka Kurikulum dalam rakor evaluasi pelaksanaan Kurikulum Merdeka tingkat provinsi pada hari Senin, 20 Oktober 2025.",
+      "file_path": "/documents/surat_masuk_disdik_rakor.pdf",
+      "file_name": "Disdik_Undangan_Rakor_Evaluasi_2025.pdf",
+      "file_size": 452800,
+      "mime_type": "application/pdf",
+      "recorded_by": "u-admin-01",
+      "status": "didisposisikan",
+      "internal_notes": "Berkas fisik tersimpan di Ordner Disdik 2025 Rak 2",
+      "created_at": "2025-10-07T09:15:00Z"
+    },
+    {
+      "id": "inc-002",
+      "agenda_number": "AGD/2025/0043",
+      "letter_number": "054/B/KEMENKES/X/2025",
+      "letter_date": "2025-10-08",
+      "received_date": "2025-10-09",
+      "sender_name": "Puskesmas Kecamatan Jatinegara",
+      "sender_organization": "Unit Pelayanan Kesehatan Sekolah (UKS)",
+      "sender_address": "Jl. Lapangan Tembak No. 12, Ciracas, Jakarta Timur",
+      "subject": "Pemberitahuan Pelaksanaan Skrining Kesehatan dan Imunisasi Siswa Kelas X",
+      "letter_type_id": "lt-3",
+      "urgency": "segera",
+      "summary": "Puskesmas akan menyelenggarakan skrining anemia, pemeriksaan kesehatan mata, dan gigi berkala pada tanggal 24-25 Oktober 2025 untuk seluruh peserta didik kelas X.",
+      "file_path": "/documents/skrining_kesehatan_puskesmas.pdf",
+      "file_name": "Puskesmas_Pemberitahuan_Skrining_2025.pdf",
+      "file_size": 320140,
+      "mime_type": "application/pdf",
+      "recorded_by": "u-admin-01",
+      "status": "sedang_ditindaklanjuti",
+      "internal_notes": "Perlu koordinasi dengan Pembina UKS dan Waka Kesiswaan",
+      "created_at": "2025-10-09T10:30:00Z"
+    },
+    {
+      "id": "inc-003",
+      "agenda_number": "AGD/2025/0044",
+      "letter_number": "112/KOMITE-SMKN46/X/2025",
+      "letter_date": "2025-10-10",
+      "received_date": "2025-10-11",
+      "sender_name": "Pengurus Komite Sekolah SMKN 46 Jakarta",
+      "sender_organization": "Komite Sekolah",
+      "sender_address": "Gedung SMKN 46 Jakarta",
+      "subject": "Permohonan Penggunaan Aula Sekolah untuk Musyawarah Tahunan Orang Tua Siswa",
+      "letter_type_id": "lt-4",
+      "urgency": "biasa",
+      "summary": "Pengurus komite memohon izin penggunaan aula utama dan sound system pada hari Sabtu, 1 November 2025 pukul 08.00-12.00 WIB.",
+      "file_path": "/documents/permohonan_aula_komite.pdf",
+      "file_name": "Komite_Izin_Aula_2025.pdf",
+      "file_size": 215000,
+      "mime_type": "application/pdf",
+      "recorded_by": "u-admin-01",
+      "status": "menunggu_disposisi",
+      "internal_notes": "Periksa jadwal pemakaian aula dengan sarpras",
+      "created_at": "2025-10-11T13:45:00Z"
+    },
+    {
+      "id": "inc-004",
+      "agenda_number": "AGD/2025/0045",
+      "letter_number": "788/UNJ-FT/IX/2025",
+      "letter_date": "2025-09-28",
+      "received_date": "2025-10-01",
+      "sender_name": "Fakultas Teknik Universitas Negeri Jakarta",
+      "sender_organization": "Dekanat FT UNJ",
+      "sender_address": "Rawamangun, Jakarta Timur",
+      "subject": "Permohonan Penempatan Mahasiswa Praktik Keterampilan Mengajar (PKM)",
+      "letter_type_id": "lt-4",
+      "urgency": "biasa",
+      "summary": "Pengajuan penempatan 4 mahasiswa program studi Pendidikan Teknik Informatika untuk melaksanakan PKM semester ganjil.",
+      "file_path": "/documents/pkm_unj.pdf",
+      "file_name": "UNJ_Permohonan_PKM_2025.pdf",
+      "file_size": 512000,
+      "mime_type": "application/pdf",
+      "recorded_by": "u-admin-01",
+      "status": "selesai",
+      "internal_notes": "Sudah disetujui dan guru pamong telah ditunjuk (Pak Ahmad)",
+      "created_at": "2025-10-01T08:20:00Z"
+    }
+  ],
+  "dispositions": [
+    {
+      "id": "disp-1792326999250",
+      "incoming_letter_id": "inc-1792326999231",
+      "sender_id": "u-principal-01",
+      "instruction": "Tindak lanjuti segera",
+      "priority": "penting",
+      "deadline": null,
+      "status": "selesai",
+      "completion_notes": "Sudah diproses dan selesai",
+      "completed_at": "2026-10-18T12:36:39.256Z",
+      "created_at": "2026-10-18T12:36:39.250Z",
+      "recipients": [
+        {
+          "id": "dr-1792326999250-f7ny",
+          "disposition_id": "disp-1792326999250",
+          "recipient_id": "u-staff-01",
+          "recipient_role": "Guru Bahasa Indonesia / Pembina OSIS",
+          "status": "selesai",
+          "read_at": null,
+          "completed_at": "2026-10-18T12:36:39.256Z"
+        }
+      ],
+      "updates": [
+        {
+          "id": "du-1792326999256",
+          "user_id": "u-staff-01",
+          "note": "Sudah diproses dan selesai",
+          "attachment_path": "",
+          "created_at": "2026-10-18T12:36:39.256Z"
+        }
+      ]
+    },
+    {
+      "id": "disp-001",
+      "incoming_letter_id": "inc-001",
+      "sender_id": "u-principal-01",
+      "instruction": "Harap hadir bersama saya mendampingi Rakor Disdik. Siapkan matriks laporan evaluasi Kurikulum Merdeka semester genap kemarin.",
+      "priority": "penting",
+      "deadline": "2025-10-18",
+      "status": "dalam_proses",
+      "completion_notes": "",
+      "completed_at": null,
+      "created_at": "2025-10-08T08:30:00Z",
+      "recipients": [
+        {
+          "id": "dr-001",
+          "disposition_id": "disp-001",
+          "recipient_id": "u-staff-02",
+          "recipient_role": "Wakil Kepala Sekolah Bidang Kurikulum",
+          "status": "sedang_dikerjakan",
+          "read_at": "2025-10-08T09:10:00Z",
+          "completed_at": null
+        }
+      ],
+      "updates": [
+        {
+          "id": "du-001",
+          "user_id": "u-staff-02",
+          "note": "Matriks laporan evaluasi telah rampung 80%, sedang sinkronisasi dengan para koordinator mata pelajaran.",
+          "attachment_path": "",
+          "created_at": "2025-10-10T14:20:00Z"
+        }
+      ]
+    },
+    {
+      "id": "disp-002",
+      "incoming_letter_id": "inc-002",
+      "sender_id": "u-principal-01",
+      "instruction": "Tindak lanjuti segera. Koordinasikan jadwal giliran per kelas dengan wali kelas dan siapkan ruang UKS agar pelayanan tertib.",
+      "priority": "segera",
+      "deadline": "2025-10-20",
+      "status": "dalam_proses",
+      "completion_notes": "",
+      "completed_at": null,
+      "created_at": "2025-10-09T14:00:00Z",
+      "recipients": [
+        {
+          "id": "dr-002",
+          "disposition_id": "disp-002",
+          "recipient_id": "u-staff-03",
+          "recipient_role": "Wakil Kepala Sekolah Bidang Kesiswaan",
+          "status": "sedang_dikerjakan",
+          "read_at": "2025-10-09T15:00:00Z",
+          "completed_at": null
+        },
+        {
+          "id": "dr-003",
+          "disposition_id": "disp-002",
+          "recipient_id": "u-staff-01",
+          "recipient_role": "Pembina OSIS / UKS",
+          "status": "sedang_dikerjakan",
+          "read_at": "2025-10-10T08:15:00Z",
+          "completed_at": null
+        }
+      ],
+      "updates": [
+        {
+          "id": "du-002",
+          "user_id": "u-staff-03",
+          "note": "Jadwal giliran sesi per kelas telah disusun dan dibagikan kepada seluruh wali kelas X-1 sampai X-8.",
+          "attachment_path": "",
+          "created_at": "2025-10-11T11:00:00Z"
+        }
+      ]
+    }
+  ],
+  "outgoingLetters": [
+    {
+      "id": "out-kjp-001",
+      "reference_number": "1347 /PK.01.04",
+      "draft_number": "DRAFT-2026-1347",
+      "creation_date": "2026-07-27",
+      "issued_date": "2026-07-27",
+      "letter_type_id": "lt-1",
+      "subject": "Undangan",
+      "urgency": "Penting",
+      "enclosure": "1 (Satu) Lembar",
+      "signatory_title": "Kepala SMK Negeri 46 Jakarta",
+      "recipient_name": "Orang Tua/Wali Murid",
+      "recipient_organization": "SMK Negeri 46 Jakarta",
+      "recipient_address": "Jakarta",
+      "content": "Sehubungan dengan Program Kerja Sekolah Menengah Kejuruan (SMK) Negeri 46 Jakarta Tahun Pelajaran 2026/2027, dengan ini kami mengundang Bapak/Ibu untuk hadir pada:\n\nhari/tanggal : Rabu, 29 Juli 2026\nwaktu        : (Jadwal Terlampir)\ntempat       : SMK Negeri 46 Jakarta\n               Jl. B7. Cipinang Pulo, Cipinang Besar Utara, Jatinegara,\n               Jakarta Timur\nagenda       : 1. Rapat Pertemuan Orang Tua/Wali Murid Kegiatan\n                  Program Sekolah\n               2. Verifikasi Penilaian Kelayakan Calon Penerima\n                  Kartu Jakarta Pintar (KJP)\n\nDemikian undangan ini kami sampaikan, atas perhatian dan kehadiran Bapak/Ibu kami ucapkan terima kasih.",
+      "creator_id": "u-staff-01",
+      "reviewer_id": "u-admin-01",
+      "approver_id": "u-principal-01",
+      "status": "diterbitkan",
+      "revision_notes": "",
+      "rejection_notes": "",
+      "file_path": "/public/assets/aistudio/Undangan_Ortu_Program_Sekolah_dan_Verifikasi_kjp_929966d7.pdf",
+      "file_name": "Undangan_Ortu_Program_Sekolah_dan_Verifikasi_kjp.pdf",
+      "has_attachment_page": true,
+      "attachment_title": "Jadwal Undangan",
+      "tembusan": [
+        "Kepala Suku Dinas Pendidikan Wilayah 1 Kota Administrasi Jakarta Timur",
+        "Plt. Kepala Satuan Pelaksana Pendidikan Kecamatan Jatinegara"
+      ],
+      "attachment_schedule": [
+        {
+          "no": 1,
+          "kegiatan": "Kegiatan Program Sekolah",
+          "kelas": "1. Kelas X",
+          "waktu": "07.00 s.d. 09.00 WIB"
+        },
+        {
+          "no": 1,
+          "kegiatan": "Kegiatan Program Sekolah",
+          "kelas": "2. Kelas XII",
+          "waktu": "09.30 s.d. 11.30 WIB"
+        },
+        {
+          "no": 1,
+          "kegiatan": "Kegiatan Program Sekolah",
+          "kelas": "3. Kelas XI",
+          "waktu": "13.30 s.d. 15.00 WIB"
+        },
+        {
+          "no": 2,
+          "kegiatan": "Wawancara Verifikasi KJP",
+          "kelas": "1. Kelas X",
+          "waktu": "09.00 s.d. 10.30 WIB"
+        },
+        {
+          "no": 2,
+          "kegiatan": "Wawancara Verifikasi KJP",
+          "kelas": "2. Kelas XII",
+          "waktu": "11.30 s.d. 12.30 WIB"
+        },
+        {
+          "no": 2,
+          "kegiatan": "Wawancara Verifikasi KJP",
+          "kelas": "3. Kelas XI",
+          "waktu": "12.30 s.d. 13.30 WIB"
+        }
+      ],
+      "is_template_generated": true,
+      "template_id": "tmpl-und-kjp",
+      "created_at": "2026-07-27T08:00:00Z"
+    },
+    {
+      "id": "out-1792326999260",
+      "reference_number": "086/SMKN46/TU/X/2026",
+      "draft_number": "DRAFT-2026-0018",
+      "subject": "Surat Tugas Guru Penggerak",
+      "recipient_name": "Guru Bersangkutan",
+      "content": "Isi surat penugasan kegiatan",
+      "creator_id": "u-staff-01",
+      "letter_type_id": "lt-2",
+      "creation_date": "2026-10-18",
+      "issued_date": "2026-10-18",
+      "status": "diterbitkan",
+      "revision_notes": "",
+      "rejection_notes": "",
+      "created_at": "2026-10-18T12:36:39.260Z",
+      "approver_id": "u-principal-01"
+    },
+    {
+      "id": "out-001",
+      "reference_number": "085/SMKN46/TU/X/2025",
+      "draft_number": "DRAFT-2025-0012",
+      "creation_date": "2025-10-02",
+      "issued_date": "2025-10-04",
+      "letter_type_id": "lt-2",
+      "subject": "Surat Tugas Pendampingan Lomba Olimpiade Sains Nasional (OSN) Tingkat Provinsi",
+      "recipient_name": "Siti Nurhaliza, S.Pd. & Tim Pembimbing OSN",
+      "recipient_organization": "Internal SMKN 46 Jakarta",
+      "recipient_address": "SMKN 46 Jakarta, Jakarta Timur",
+      "content": "Kepala Sekolah Menengah Atas (SMA) Negeri 1 Harapan Bangsa menugaskan nama-nama guru terlampir untuk mendampingi dan membimbing peserta didik dalam seleksi OSN Tingkat Provinsi yang diselenggarakan pada tanggal 14-16 Oktober 2025 bertempat di Balai Pengembangan Talenta Indonesia.",
+      "creator_id": "u-staff-01",
+      "reviewer_id": "u-admin-01",
+      "approver_id": "u-principal-01",
+      "status": "diterbitkan",
+      "revision_notes": "",
+      "rejection_notes": "",
+      "file_path": "/documents/surat_tugas_osn_2025.pdf",
+      "file_name": "Surat_Tugas_OSN_085.pdf",
+      "is_template_generated": true,
+      "template_id": "tmpl-stg",
+      "created_at": "2025-10-02T10:00:00Z"
+    },
+    {
+      "id": "out-002",
+      "reference_number": null,
+      "draft_number": "DRAFT-2025-0015",
+      "creation_date": "2025-10-10",
+      "issued_date": null,
+      "letter_type_id": "lt-1",
+      "subject": "Undangan Rapat Pleno Dewan Pendidik Penetapan Rencana Asesmen Sumatif Akhir Semester",
+      "recipient_name": "Seluruh Dewan Guru & Staf Tata Usaha",
+      "recipient_organization": "SMKN 46 Jakarta",
+      "recipient_address": "Ruang Guru Lantai 2",
+      "content": "Mengharap kehadiran Bapak/Ibu Dewan Pendidik dan Staf Tata Usaha dalam Rapat Pleno Persiapan Asesmen Sumatif Akhir Semester Ganjil TA 2025/2026 yang akan dilaksanakan pada hari Rabu, 22 Oktober 2025 pukul 13.30 WIB di Ruang Multimedia.",
+      "creator_id": "u-staff-02",
+      "reviewer_id": "u-admin-01",
+      "approver_id": null,
+      "status": "menunggu_persetujuan",
+      "revision_notes": "",
+      "rejection_notes": "",
+      "file_path": "",
+      "file_name": "",
+      "is_template_generated": true,
+      "template_id": "tmpl-und",
+      "created_at": "2025-10-10T09:30:00Z"
+    },
+    {
+      "id": "out-003",
+      "reference_number": null,
+      "draft_number": "DRAFT-2025-0016",
+      "creation_date": "2025-10-11",
+      "issued_date": null,
+      "letter_type_id": "lt-4",
+      "subject": "Permohonan Kunjungan Edukasi dan Riset Siswa ke Laboratorium Puspiptek BRIN",
+      "recipient_name": "Kepala Pusat Riset Tenaga Nuklir & Material",
+      "recipient_organization": "Badan Riset dan Inovasi Nasional (BRIN)",
+      "recipient_address": "Kawasan Sains dan Teknologi B.J. Habibie, Serpong, Tangerang Selatan",
+      "content": "Dalam rangka pengayaan materi pembelajaran Fisika dan Kimia Terapan Kelas XII IPA, kami mengajukan permohonan izin kunjungan studi lapangan bagi 60 siswa dan 4 guru pendamping pada tanggal 5 November 2025.",
+      "creator_id": "u-staff-01",
+      "reviewer_id": null,
+      "approver_id": null,
+      "status": "diajukan",
+      "revision_notes": "",
+      "rejection_notes": "",
+      "file_path": "",
+      "file_name": "",
+      "is_template_generated": false,
+      "template_id": null,
+      "created_at": "2025-10-11T14:00:00Z"
+    },
+    {
+      "id": "out-004",
+      "reference_number": null,
+      "draft_number": "DRAFT-2025-0017",
+      "creation_date": "2025-10-12",
+      "issued_date": null,
+      "letter_type_id": "lt-5",
+      "subject": "Surat Keterangan Siswa Aktif dan Berkelakuan Baik a.n. Muhammad Rian Firdaus",
+      "recipient_name": "Panitia Seleksi Beasiswa Indonesia Maju (BIM)",
+      "recipient_organization": "Pusat Prestasi Nasional Kemendikbudristek",
+      "recipient_address": "Kompleks Kemendikbudristek Gedung C, Senayan, Jakarta",
+      "content": "Menerangkan bahwa peserta didik Muhammad Rian Firdaus, NISN: 0071238941, adalah benar siswa aktif kelas XII MIPA 1 SMKN 46 Jakarta dengan catatan prestasi akademik dan kepribadian yang sangat baik.",
+      "creator_id": "u-staff-01",
+      "reviewer_id": "u-admin-01",
+      "approver_id": "u-principal-01",
+      "status": "disetujui",
+      "revision_notes": "",
+      "rejection_notes": "",
+      "file_path": "",
+      "file_name": "",
+      "is_template_generated": true,
+      "template_id": "tmpl-skt",
+      "created_at": "2025-10-12T11:20:00Z"
+    }
+  ],
+  "letterTemplates": [
+    {
+      "id": "tmpl-und-kjp",
+      "code": "TMPL-UND-KJP",
+      "name": "Surat Undangan Rapat Orang Tua & Verifikasi KJP (SMKN 46 Jakarta)",
+      "category": "Surat Undangan",
+      "body_template": "Sehubungan dengan Program Kerja Sekolah Menengah Kejuruan (SMK) Negeri 46 Jakarta Tahun Pelajaran 2026/2027, dengan ini kami mengundang Bapak/Ibu untuk hadir pada:\n\nhari/tanggal : {{hari_tanggal}}\nwaktu        : (Jadwal Terlampir)\ntempat       : SMK Negeri 46 Jakarta\n               Jl. B7. Cipinang Pulo, Cipinang Besar Utara, Jatinegara,\n               Jakarta Timur\nagenda       : 1. Rapat Pertemuan Orang Tua/Wali Murid Kegiatan\n                  Program Sekolah\n               2. Verifikasi Penilaian Kelayakan Calon Penerima\n                  Kartu Jakarta Pintar (KJP)\n\nDemikian undangan ini kami sampaikan, atas perhatian dan kehadiran Bapak/Ibu kami ucapkan terima kasih.",
+      "default_variables": {
+        "hari_tanggal": "Rabu, 29 Juli 2026"
+      },
+      "is_active": true
+    },
+    {
+      "id": "tmpl-und",
+      "code": "TMPL-UND-01",
+      "name": "Format Standar Undangan Kedinasan & Rapat",
+      "category": "Surat Undangan",
+      "body_template": "Dengan hormat,\n\nSehubungan dengan pelaksanaan agenda {{agenda_kegiatan}} di lingkungan {{nama_sekolah}}, bersama ini kami mengharap kehadiran Bapak/Ibu pada:\n\nHari / Tanggal : {{hari_tanggal}}\nWaktu          : {{waktu_kegiatan}} WIB s.d. Selesai\nTempat         : {{tempat_kegiatan}}\nAcara          : {{acara_kegiatan}}\n\nMengingat pentingnya agenda tersebut, kami mohon Bapak/Ibu hadir tepat pada waktunya. Atas perhatian dan kerja samanya, kami ucapkan terima kasih.",
+      "default_variables": {
+        "agenda_kegiatan": "Rapat Kerja Dewan Guru dan Komite",
+        "hari_tanggal": "Senin, 27 Oktober 2025",
+        "waktu_kegiatan": "08.30",
+        "tempat_kegiatan": "Aula Utama SMKN 46 Jakarta",
+        "acara_kegiatan": "Pembahasan Program Unggulan dan Anggaran Semester Genap"
+      },
+      "is_active": true
+    },
+    {
+      "id": "tmpl-stg",
+      "code": "TMPL-STG-01",
+      "name": "Format Surat Penugasan Guru & Kependidikan",
+      "category": "Surat Tugas",
+      "body_template": "Kepala Sekolah Menengah Atas (SMA) Negeri 1 Harapan Bangsa dengan ini menugaskan kepada:\n\nNama        : {{nama_petugas}}\nNIP         : {{nip_petugas}}\nJabatan     : {{jabatan_petugas}}\n\nUntuk melaksanakan tugas sebagai {{uraian_tugas}} yang diselenggarakan pada:\n\nHari/Tanggal : {{jadwal_tugas}}\nTempat       : {{lokasi_tugas}}\n\nDemikian surat tugas ini diberikan agar dilaksanakan dengan penuh tanggung jawab dan menyampaikan laporan tertulis setelah pelaksanaan tugas selesai.",
+      "default_variables": {
+        "nama_petugas": "Siti Nurhaliza, S.Pd.",
+        "nip_petugas": "19901015 201502 2 003",
+        "jabatan_petugas": "Guru Bahasa Indonesia / Pembina OSIS",
+        "uraian_tugas": "Pendamping Peserta Lomba Festival Literasi Siswa Nasional",
+        "jadwal_tugas": "Kamis-Sabtu, 23-25 Oktober 2025",
+        "lokasi_tugas": "Hotel Grand Mercure Kemayoran, Jakarta"
+      },
+      "is_active": true
+    },
+    {
+      "id": "tmpl-skt",
+      "code": "TMPL-SKT-01",
+      "name": "Format Surat Keterangan Siswa Aktif",
+      "category": "Surat Keterangan",
+      "body_template": "Kepala SMK Negeri 46 Jakarta menerangkan bahwa:\n\nNama Siswa      : {{nama_siswa}}\nNISN / NIS      : {{nisn_siswa}}\nKelas           : {{kelas_siswa}}\nTempat/Tgl Lahir: {{ttl_siswa}}\nNama Orang Tua  : {{orang_tua_siswa}}\n\nAdalah benar peserta didik aktif pada SMK Negeri 46 Jakarta Tahun Ajaran 2025/2026 dan yang bersangkutan memiliki kelakuan baik serta tidak terlibat tindakan indisipliner.\n\nSurat keterangan ini dibuat dengan sebenarnya untuk dipergunakan sebagai persyaratan: {{tujuan_keterangan}}.",
+      "default_variables": {
+        "nama_siswa": "Muhammad Rian Firdaus",
+        "nisn_siswa": "0071238941 / 222310084",
+        "kelas_siswa": "XII MIPA 1",
+        "ttl_siswa": "Jakarta, 14 Mei 2008",
+        "orang_tua_siswa": "Hendrawan Firdaus",
+        "tujuan_keterangan": "Pendaftaran Seleksi Beasiswa Indonesia Maju Program S1 Luar Negeri"
+      },
+      "is_active": true
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notif-1792326999269",
+      "user_id": "u-staff-01",
+      "title": "Surat Disetujui Kepala Sekolah",
+      "message": "Surat \"Surat Tugas Guru Penggerak\" telah disetujui Kepala Sekolah. Petugas TU dapat menerbitkan nomor surat resmi.",
+      "type": "approved",
+      "reference_id": "out-1792326999260",
+      "reference_type": "outgoing_letter",
+      "is_read": false,
+      "created_at": "2026-10-18T12:36:39.269Z"
+    },
+    {
+      "id": "notif-1792326999250-u495",
+      "user_id": "u-staff-01",
+      "title": "Disposisi Surat Baru",
+      "message": "Kepala Sekolah mendisposisikan surat \"Test Subject\": Tindak lanjuti segera",
+      "type": "disposition",
+      "reference_id": "disp-1792326999250",
+      "reference_type": "disposition",
+      "is_read": false,
+      "created_at": "2026-10-18T12:36:39.250Z"
+    },
+    {
+      "id": "notif-1792326999231",
+      "user_id": "u-principal-01",
+      "title": "Surat Masuk Baru",
+      "message": "Surat masuk baru AGD/2026/0046 perihal \"Test Subject\" siap ditinjau untuk disposisi",
+      "type": "incoming_letter",
+      "reference_id": "inc-1792326999231",
+      "reference_type": "incoming_letter",
+      "is_read": false,
+      "created_at": "2026-10-18T12:36:39.231Z"
+    },
+    {
+      "id": "notif-1",
+      "user_id": "u-principal-01",
+      "title": "Surat Keluar Menunggu Persetujuan",
+      "message": "Draft surat nomor DRAFT-2025-0015 (Undangan Rapat Pleno) menunggu peninjauan dan persetujuan Kepala Sekolah.",
+      "type": "approval_needed",
+      "reference_id": "out-002",
+      "reference_type": "outgoing_letter",
+      "is_read": false,
+      "created_at": "2025-10-10T10:00:00Z"
+    },
+    {
+      "id": "notif-2",
+      "user_id": "u-staff-01",
+      "title": "Disposisi Baru Diterima",
+      "message": "Kepala Sekolah memberikan instruksi disposisi terkait Surat Skrining Kesehatan dari Puskesmas Ciracas.",
+      "type": "disposition",
+      "reference_id": "disp-002",
+      "reference_type": "disposition",
+      "is_read": false,
+      "created_at": "2025-10-09T14:05:00Z"
+    },
+    {
+      "id": "notif-3",
+      "user_id": "u-staff-01",
+      "title": "Surat Keluar Disetujui",
+      "message": "Surat Keterangan Siswa Aktif a.n. Muhammad Rian Firdaus telah disetujui Kepala Sekolah dan menunggu penerbitan nomor resmi TU.",
+      "type": "approved",
+      "reference_id": "out-004",
+      "reference_type": "outgoing_letter",
+      "is_read": true,
+      "created_at": "2025-10-12T12:00:00Z"
+    }
+  ],
+  "sequenceCounters": {
+    "incoming": 46,
+    "outgoing": 86,
+    "draft": 18
+  },
+  "activityLogs": [
+    {
+      "id": "act-1796046193376",
+      "user_name": "Siti Nurhaliza, S.Pd.",
+      "action": "LOGIN",
+      "description": "User guru_staf (staff) berhasil masuk ke sistem",
+      "timestamp": "2026-11-30T13:43:13.376Z"
+    },
+    {
+      "id": "act-1796046193299",
+      "user_name": "Ahmad Fauzi, S.Kom",
+      "action": "LOGIN",
+      "description": "User admin_tu (admin) berhasil masuk ke sistem",
+      "timestamp": "2026-11-30T13:43:13.299Z"
+    },
+    {
+      "id": "act-1792845566452",
+      "user_name": "Ahmad Fauzi, S.Kom",
+      "action": "LOGIN",
+      "description": "User admin_tu (admin) berhasil masuk",
+      "timestamp": "2026-10-24T12:39:26.452Z"
+    },
+    {
+      "id": "act-1792844685985",
+      "user_name": "Ahmad Fauzi, S.Kom",
+      "action": "LOGIN",
+      "description": "User admin_tu (admin) berhasil masuk",
+      "timestamp": "2026-10-24T12:24:45.985Z"
+    },
+    {
+      "id": "act-1792844681727",
+      "user_name": "Ahmad Fauzi, S.Kom",
+      "action": "LOGIN",
+      "description": "User admin_tu (admin) berhasil masuk",
+      "timestamp": "2026-10-24T12:24:41.727Z"
+    },
+    {
+      "id": "act-1792844671099",
+      "user_name": "Ahmad Fauzi, S.Kom",
+      "action": "LOGIN",
+      "description": "User admin_tu (admin) berhasil masuk",
+      "timestamp": "2026-10-24T12:24:31.099Z"
+    },
+    {
+      "id": "act-1792326999273",
+      "user_name": "Ahmad Fauzi, S.Kom (Tata Usaha)",
+      "action": "ISSUE_LETTER",
+      "description": "Menerbitkan nomor surat resmi 086/SMKN46/TU/X/2026 untuk Surat Tugas Guru Penggerak",
+      "timestamp": "2026-10-18T12:36:39.273Z"
+    },
+    {
+      "id": "act-1792326999269",
+      "user_name": "Osda Ida Perida Manurung",
+      "action": "APPROVE_LETTER",
+      "description": "Menyetujui surat DRAFT-2026-0018 (Surat Tugas Guru Penggerak)",
+      "timestamp": "2026-10-18T12:36:39.269Z"
+    },
+    {
+      "id": "act-1792326999250",
+      "user_name": "Osda Ida Perida Manurung",
+      "action": "CREATE_DISPOSITION",
+      "description": "Memberikan disposisi untuk surat AGD/2026/0046",
+      "timestamp": "2026-10-18T12:36:39.250Z"
+    },
+    {
+      "id": "act-1792326999231",
+      "user_name": "Petugas Tata Usaha",
+      "action": "CREATE_INCOMING",
+      "description": "Mencatat surat masuk AGD/2026/0046 dari Test Sender",
+      "timestamp": "2026-10-18T12:36:39.231Z"
+    },
+    {
+      "id": "act-1792326383407",
+      "user_name": "Ahmad Fauzi, S.Kom",
+      "action": "LOGIN",
+      "description": "User admin_tu (admin) berhasil masuk",
+      "timestamp": "2026-10-18T12:26:23.407Z"
+    },
+    {
+      "id": "act-1791940999812",
+      "user_name": "Ahmad Fauzi, S.Kom",
+      "action": "LOGIN",
+      "description": "User admin_tu (admin) berhasil masuk",
+      "timestamp": "2026-10-14T01:23:19.812Z"
+    },
+    {
+      "id": "act-1",
+      "user_name": "Ahmad Fauzi, S.Kom",
+      "action": "LOGIN",
+      "description": "Masuk ke sistem SIMAS melalui browser desktop",
+      "timestamp": "2025-10-13T07:45:00Z"
+    },
+    {
+      "id": "act-2",
+      "user_name": "Osda Ida Perida Manurung",
+      "action": "APPROVE_LETTER",
+      "description": "Menyetujui draft surat DRAFT-2025-0017 (Surat Keterangan Siswa Aktif)",
+      "timestamp": "2025-10-12T11:45:00Z"
+    },
+    {
+      "id": "act-3",
+      "user_name": "Osda Ida Perida Manurung",
+      "action": "CREATE_DISPOSITION",
+      "description": "Memberikan instruksi disposisi pada surat masuk AGD/2025/0043 (Puskesmas Ciracas)",
+      "timestamp": "2025-10-09T14:00:00Z"
+    },
+    {
+      "id": "act-4",
+      "user_name": "Ahmad Fauzi, S.Kom",
+      "action": "CREATE_INCOMING",
+      "description": "Mencatat surat masuk baru No Agenda AGD/2025/0044 dari Komite Sekolah",
+      "timestamp": "2025-10-11T13:45:00Z"
+    }
+  ]
+}

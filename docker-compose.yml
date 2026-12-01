@@ -1,0 +1,70 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: simas_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER:-simas_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-simas_secure_password_replace_in_prod}
+      POSTGRES_DB: ${DB_NAME:-simas_db}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/migrations/000001_init_schema.up.sql:/docker-entrypoint-initdb.d/01_init.sql
+    networks:
+      - simas_internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-simas_user} -d ${DB_NAME:-simas_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: simas_backend
+    restart: always
+    environment:
+      PORT: 8080
+      NODE_ENV: production
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-simas_user}
+      DB_PASSWORD: ${DB_PASSWORD:-simas_secure_password_replace_in_prod}
+      DB_NAME: ${DB_NAME:-simas_db}
+      DB_SSLMODE: disable
+      JWT_SECRET: ${JWT_SECRET:-simas_secure_access_token_secret_min_32_bytes_xyz}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-simas_secure_refresh_token_secret_min_32_bytes_xyz}
+      STORAGE_PATH: /app/storage/documents
+    volumes:
+      - docstorage:/app/storage/documents
+    networks:
+      - simas_internal
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: simas_frontend
+    restart: always
+    ports:
+      - "3000:80"
+    networks:
+      - simas_internal
+    depends_on:
+      - backend
+
+networks:
+  simas_internal:
+    driver: bridge
+
+volumes:
+  pgdata:
+    driver: local
+  docstorage:
+    driver: local
