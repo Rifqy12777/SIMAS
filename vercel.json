@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/v1/:path*",
-      "destination": "https://simas-production-2adb5c73.up.railway.app/api/v1/:path*"
+      "destination": "https://simas-production-59af531a.up.railway.app/api/v1/:path*"
     },
     {
       "source": "/(.*)",
