@@ -44,10 +44,10 @@ export const HelperTooltip: React.FC<HelperTooltipProps> = ({ term, explanation 
       {open && (
         <div
           role="tooltip"
-          className="absolute left-0 top-full mt-2 z-40 w-72 bg-ink text-white text-xs leading-relaxed p-3.5 rounded-[1rem]"
+          className="fixed left-4 right-4 bottom-20 sm:bottom-auto sm:left-0 sm:right-auto sm:top-full sm:absolute sm:mt-2 z-50 w-auto sm:w-72 bg-sidebar border border-sidebar-border text-[#f2f2ec] text-xs leading-relaxed p-3.5 rounded-[1rem] shadow-lg"
         >
           <p className="font-bold text-lime mb-1">{term}</p>
-          <p className="text-white/90">{explanation}</p>
+          <p className="text-[#f2f2ec]/90">{explanation}</p>
         </div>
       )}
     </div>

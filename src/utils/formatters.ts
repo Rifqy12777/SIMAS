@@ -50,8 +50,8 @@ export function getUrgencyConfig(urgency: Urgency) {
     default:
       return {
         label: 'Biasa',
-        bg: 'bg-canvas text-ink/75',
-        dot: 'bg-ink/45'
+        bg: 'bg-surface-raised border border-border text-muted',
+        dot: 'bg-muted'
       };
   }
 }
@@ -59,7 +59,7 @@ export function getUrgencyConfig(urgency: Urgency) {
 export function getIncomingStatusConfig(status: IncomingStatus) {
   switch (status) {
     case 'baru_diterima':
-      return { label: 'Baru', color: 'bg-sky text-ink' };
+      return { label: 'Baru', color: 'bg-sky text-sky-deep' };
     case 'menunggu_disposisi':
       return { label: 'Menunggu', color: 'bg-peach text-peach-deep' };
     case 'didisposisikan':
@@ -68,16 +68,16 @@ export function getIncomingStatusConfig(status: IncomingStatus) {
     case 'selesai':
       return { label: 'Selesai', color: 'bg-lime-soft text-lime-deep' };
     case 'diarsipkan':
-      return { label: 'Diarsipkan', color: 'bg-canvas text-ink/75' };
+      return { label: 'Diarsipkan', color: 'bg-surface-raised border border-border text-muted' };
     default:
-      return { label: status, color: 'bg-canvas text-ink/75' };
+      return { label: status, color: 'bg-surface-raised border border-border text-muted' };
   }
 }
 
 export function getOutgoingStatusConfig(status: OutgoingStatus) {
   switch (status) {
     case 'draft':
-      return { label: 'Draft', color: 'bg-canvas text-ink/75' };
+      return { label: 'Draft', color: 'bg-surface-raised border border-border text-muted' };
     case 'diajukan':
     case 'diperiksa_tu':
       return { label: 'Periksa TU', color: 'bg-lilac text-lilac-deep' };
@@ -91,8 +91,8 @@ export function getOutgoingStatusConfig(status: OutgoingStatus) {
     case 'ditolak':
       return { label: 'Ditolak', color: 'bg-peach text-peach-deep' };
     case 'diarsipkan':
-      return { label: 'Diarsipkan', color: 'bg-canvas text-ink/75' };
+      return { label: 'Diarsipkan', color: 'bg-surface-raised border border-border text-muted' };
     default:
-      return { label: status, color: 'bg-canvas text-ink/75' };
+      return { label: status, color: 'bg-surface-raised border border-border text-muted' };
   }
 }

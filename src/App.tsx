@@ -1,6 +1,7 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ToastProvider, useToast } from './context/ToastContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { Navbar } from './components/layout/Navbar';
 import { Sidebar } from './components/layout/Sidebar';
 import { DashboardPage } from './pages/DashboardPage';
@@ -101,12 +102,12 @@ const MainLayout: React.FC = () => {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-ink flex items-center justify-center p-6">
-        <div className="bg-canvas rounded-[1.5rem] px-8 py-7 flex flex-col items-center gap-3 text-center">
-          <div className="w-8 h-8 border-2 border-ink border-t-lime rounded-full animate-spin" />
+      <div className="min-h-screen bg-frame flex items-center justify-center p-6">
+        <div className="bg-surface border border-border rounded-[1.5rem] px-8 py-7 flex flex-col items-center gap-3 text-center">
+          <div className="w-8 h-8 border-2 border-text border-t-lime rounded-full animate-spin" />
           <div>
-            <p className="text-sm font-bold text-ink">Memuat SIMAS</p>
-            <p className="text-xs text-ink/75 mt-0.5">Memverifikasi sesi pengguna...</p>
+            <p className="text-sm font-bold text-text">Memuat SIMAS</p>
+            <p className="text-xs text-muted mt-0.5">Memverifikasi sesi pengguna...</p>
           </div>
         </div>
       </div>
@@ -167,7 +168,7 @@ const MainLayout: React.FC = () => {
   };
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-ink md:p-3 font-sans antialiased text-ink">
+    <div className="flex h-dvh w-full max-w-full overflow-hidden bg-frame md:p-3 font-sans antialiased text-text">
       {/* Sidebar for Desktop & Mobile Drawer */}
       <Sidebar
         currentTab={currentTab}
@@ -183,8 +184,8 @@ const MainLayout: React.FC = () => {
         onOpenLogout={() => setIsLogoutOpen(true)}
       />
 
-      {/* Floating Cream Content Panel */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden relative bg-canvas md:rounded-[2rem]">
+      {/* Floating Content Panel */}
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden relative bg-panel md:rounded-[2rem] md:border md:border-border">
         <Navbar
           currentTab={currentTab}
           onNavigate={setCurrentTab}
@@ -200,7 +201,7 @@ const MainLayout: React.FC = () => {
           onOpenLogout={() => setIsLogoutOpen(true)}
         />
 
-        <main className="flex-1 overflow-y-auto pb-20 md:pb-6">
+        <main className="flex-1 overflow-y-auto overflow-x-hidden pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-6">
           <Suspense
             fallback={
               <div className="p-4 sm:p-6 max-w-[1600px] mx-auto">
@@ -215,14 +216,14 @@ const MainLayout: React.FC = () => {
         {/* Mobile Bottom Navigation Bar */}
         <nav
           aria-label="Navigasi cepat seluler"
-          className="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-ink text-white z-30 flex items-center justify-around px-2"
+          className="md:hidden fixed bottom-0 left-0 right-0 min-h-16 pb-[env(safe-area-inset-bottom)] bg-sidebar border-t border-sidebar-border text-[#f2f2ec] z-30 flex items-center justify-around px-1"
         >
           <button
             type="button"
             onClick={() => setCurrentTab('dashboard')}
             aria-label="Beranda"
             className={`flex flex-col items-center justify-center gap-0.5 px-3 py-1.5 rounded-full cursor-pointer transition-colors ${
-              currentTab === 'dashboard' ? 'text-lime' : 'text-white/75 hover:text-white'
+              currentTab === 'dashboard' ? 'text-lime' : 'text-[#f2f2ec]/75 hover:text-[#f2f2ec]'
             }`}
           >
             <LayoutDashboard className="w-4 h-4" />
@@ -236,7 +237,7 @@ const MainLayout: React.FC = () => {
             className={`flex flex-col items-center justify-center gap-0.5 px-3 py-1.5 rounded-full cursor-pointer transition-colors ${
               currentTab === 'surat-masuk' || currentTab === 'surat-keluar'
                 ? 'text-lime'
-                : 'text-white/75 hover:text-white'
+                : 'text-[#f2f2ec]/75 hover:text-[#f2f2ec]'
             }`}
           >
             <Mail className="w-4 h-4" />
@@ -248,7 +249,7 @@ const MainLayout: React.FC = () => {
             onClick={() => setCurrentTab('notifikasi')}
             aria-label={`Notifikasi${unreadCount > 0 ? ` (${unreadCount} belum dibaca)` : ''}`}
             className={`flex flex-col items-center justify-center gap-0.5 px-3 py-1.5 rounded-full relative cursor-pointer transition-colors ${
-              currentTab === 'notifikasi' ? 'text-lime' : 'text-white/75 hover:text-white'
+              currentTab === 'notifikasi' ? 'text-lime' : 'text-[#f2f2ec]/75 hover:text-[#f2f2ec]'
             }`}
           >
             <div className="relative">
@@ -266,7 +267,7 @@ const MainLayout: React.FC = () => {
             type="button"
             onClick={() => setIsProfileOpen(true)}
             aria-label="Profil Saya"
-            className="flex flex-col items-center justify-center gap-0.5 px-3 py-1.5 rounded-full text-white/75 hover:text-white cursor-pointer transition-colors"
+            className="flex flex-col items-center justify-center gap-0.5 px-3 py-1.5 rounded-full text-[#f2f2ec]/75 hover:text-[#f2f2ec] cursor-pointer transition-colors"
           >
             <User className="w-4 h-4" />
             <span className="text-xs font-semibold">Profil</span>
@@ -303,10 +304,12 @@ const MainLayout: React.FC = () => {
 
 export default function App() {
   return (
-    <ToastProvider>
-      <AuthProvider>
-        <MainLayout />
-      </AuthProvider>
-    </ToastProvider>
+    <ThemeProvider>
+      <ToastProvider>
+        <AuthProvider>
+          <MainLayout />
+        </AuthProvider>
+      </ToastProvider>
+    </ThemeProvider>
   );
 }

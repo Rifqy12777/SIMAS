@@ -58,34 +58,34 @@ export const AuditLogPage: React.FC = () => {
   return (
     <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
       <div>
-        <h2 className="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
-          <span className="w-9 h-9 rounded-full bg-sky text-ink flex items-center justify-center shrink-0">
+        <h2 className="text-xl sm:text-2xl font-bold text-text flex items-center gap-2.5">
+          <span className="w-9 h-9 rounded-full bg-sky text-sky-deep flex items-center justify-center shrink-0">
             <History className="w-4 h-4" />
           </span>
           <span>Audit Trail & Log Aktivitas Sistem</span>
         </h2>
-        <p className="text-xs sm:text-sm text-ink/75 mt-1">
+        <p className="text-xs sm:text-sm text-muted mt-1">
           Pencatatan rekam jejak digital seluruh tindakan pengguna untuk akuntabilitas dan audit internal sekolah.
         </p>
       </div>
 
-      <div className="bg-white p-4 rounded-[1.5rem] flex flex-wrap items-center gap-3">
-        <div className="relative flex-1 min-w-[220px]">
-          <Search className="w-4 h-4 text-ink/55 absolute left-4 top-1/2 -translate-y-1/2" />
+      <div className="bg-surface border border-border p-4 rounded-[1.5rem] flex flex-wrap items-center gap-3">
+        <div className="relative w-full sm:flex-1 sm:min-w-[220px]">
+          <Search className="w-4 h-4 text-muted absolute left-4 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="Cari aktivitas berdasarkan nama pengguna, aksi, atau keterangan..."
             aria-label="Cari aktivitas audit log"
-            className="w-full pl-10 pr-4 py-2.5 text-xs rounded-full bg-canvas text-ink border border-transparent focus:bg-white focus:outline-none focus:border-lilac-deep"
+            className="w-full pl-10 pr-4 py-2.5 text-xs rounded-full bg-surface-raised text-text placeholder:text-muted/70 border border-border focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
           />
         </div>
         {search.trim() !== '' && (
           <button
             type="button"
             onClick={() => setSearch('')}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-canvas text-ink hover:bg-ink/10 text-xs font-semibold cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text hover:bg-panel text-xs font-semibold cursor-pointer transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset</span>
@@ -115,22 +115,22 @@ export const AuditLogPage: React.FC = () => {
           onAction={search.trim() ? () => setSearch('') : undefined}
         />
       ) : (
-        <div className="bg-white rounded-[1.5rem] overflow-hidden">
+        <div className="bg-surface border border-border rounded-[1.5rem] overflow-hidden">
           {/* Mobile Cards */}
-          <div className="md:hidden divide-y divide-canvas">
+          <div className="md:hidden divide-y divide-border">
             {paginated.map((log, i) => (
-              <div key={log.id || i} className="p-4 space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-canvas text-ink">
+              <div key={log.id || i} className="p-4 space-y-2 hover:bg-surface-raised/50 transition-colors">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-surface-raised border border-border text-text">
                     {log.action}
                   </span>
                   <span className="inline-flex items-center gap-1 text-lime-deep text-xs font-semibold bg-lime-soft px-3 py-1 rounded-full">
                     <ShieldCheck className="w-3.5 h-3.5" /> Valid
                   </span>
                 </div>
-                <p className="text-xs font-bold text-ink">{log.user_name}</p>
-                <p className="text-xs text-ink/80 leading-relaxed">{log.description}</p>
-                <p className="text-xs font-mono text-ink/65">{formatDateTimeIndo(log.timestamp)}</p>
+                <p className="text-xs font-bold text-text">{log.user_name}</p>
+                <p className="text-xs text-muted leading-relaxed">{log.description}</p>
+                <p className="text-xs font-mono text-muted">{formatDateTimeIndo(log.timestamp)}</p>
               </div>
             ))}
           </div>
@@ -139,7 +139,7 @@ export const AuditLogPage: React.FC = () => {
           <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-canvas text-ink/75 font-semibold">
+                <tr className="bg-surface-raised text-muted font-semibold border-b border-border">
                   <th className="py-3.5 px-4 w-12 text-center">No</th>
                   <th className="py-3.5 px-4">Waktu Kejadian (WIB)</th>
                   <th className="py-3.5 px-4">Pelaku Aktivitas</th>
@@ -148,22 +148,22 @@ export const AuditLogPage: React.FC = () => {
                   <th className="py-3.5 px-4 text-center">Integritas</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-canvas">
+              <tbody className="divide-y divide-border">
                 {paginated.map((log, i) => (
-                  <tr key={log.id || i} className="hover:bg-canvas/55 transition-colors">
-                    <td className="py-3.5 px-4 text-center tabular-nums text-ink/70 font-mono">
+                  <tr key={log.id || i} className="hover:bg-surface-raised/60 transition-colors">
+                    <td className="py-3.5 px-4 text-center tabular-nums text-muted font-mono">
                       {(safeCurrentPage - 1) * itemsPerPage + i + 1}
                     </td>
-                    <td className="py-3.5 px-4 font-mono whitespace-nowrap text-ink/80 tabular-nums">
+                    <td className="py-3.5 px-4 font-mono whitespace-nowrap text-muted tabular-nums">
                       {formatDateTimeIndo(log.timestamp)}
                     </td>
-                    <td className="py-3.5 px-4 font-semibold text-ink">{log.user_name}</td>
+                    <td className="py-3.5 px-4 font-semibold text-text">{log.user_name}</td>
                     <td className="py-3.5 px-4 whitespace-nowrap">
-                      <span className="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-canvas text-ink">
+                      <span className="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-surface-raised border border-border text-text">
                         {log.action}
                       </span>
                     </td>
-                    <td className="py-3.5 px-4 text-ink/80 leading-relaxed">{log.description}</td>
+                    <td className="py-3.5 px-4 text-muted leading-relaxed">{log.description}</td>
                     <td className="py-3.5 px-4 text-center whitespace-nowrap">
                       <span className="inline-flex items-center gap-1 text-lime-deep text-xs font-semibold bg-lime-soft px-3 py-1 rounded-full">
                         <ShieldCheck className="w-3.5 h-3.5" /> Valid
@@ -176,14 +176,14 @@ export const AuditLogPage: React.FC = () => {
           </div>
 
           {/* Pagination */}
-          <div className="p-4 border-t border-canvas flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-ink/75">
+          <div className="p-4 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-muted">
             <div>
               Menampilkan{' '}
-              <span className="font-semibold text-ink">
+              <span className="font-semibold text-text">
                 {(safeCurrentPage - 1) * itemsPerPage + 1} -{' '}
                 {Math.min(safeCurrentPage * itemsPerPage, filtered.length)}
               </span>{' '}
-              dari <span className="font-semibold text-ink">{filtered.length} catatan audit</span>
+              dari <span className="font-semibold text-text">{filtered.length} catatan audit</span>
             </div>
 
             <div className="flex items-center gap-1.5">
@@ -192,11 +192,11 @@ export const AuditLogPage: React.FC = () => {
                 onClick={() => setCurrentPage(Math.max(1, safeCurrentPage - 1))}
                 disabled={safeCurrentPage <= 1}
                 aria-label="Halaman audit sebelumnya"
-                className="p-2 rounded-full bg-canvas text-ink hover:bg-ink/10 disabled:opacity-40 cursor-pointer transition-colors"
+                className="p-2 rounded-full bg-surface-raised border border-border text-text hover:bg-panel disabled:opacity-40 cursor-pointer transition-colors"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
               </button>
-              <span className="px-3 font-semibold text-ink">
+              <span className="px-3 font-semibold text-text">
                 Hal. {safeCurrentPage} / {totalPages}
               </span>
               <button
@@ -204,7 +204,7 @@ export const AuditLogPage: React.FC = () => {
                 onClick={() => setCurrentPage(Math.min(totalPages, safeCurrentPage + 1))}
                 disabled={safeCurrentPage >= totalPages}
                 aria-label="Halaman audit berikutnya"
-                className="p-2 rounded-full bg-canvas text-ink hover:bg-ink/10 disabled:opacity-40 cursor-pointer transition-colors"
+                className="p-2 rounded-full bg-surface-raised border border-border text-text hover:bg-panel disabled:opacity-40 cursor-pointer transition-colors"
               >
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>

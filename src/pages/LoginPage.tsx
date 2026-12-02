@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { api } from '../services/api';
-import { School, Eye, EyeOff, AlertCircle, Info } from 'lucide-react';
+import { School, Eye, EyeOff, AlertCircle, Info, Sun, Moon, Monitor } from 'lucide-react';
 
 interface LoginPageProps {
   onSuccess: () => void;
@@ -9,6 +10,7 @@ interface LoginPageProps {
 
 export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
   const { login, sessionNotice, clearSessionNotice } = useAuth();
+  const { theme, setTheme } = useTheme();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -61,43 +63,70 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
     }
   };
 
+  const cycleTheme = () => {
+    const order: ('system' | 'light' | 'dark')[] = ['system', 'light', 'dark'];
+    const next = order[(order.indexOf(theme) + 1) % order.length];
+    setTheme(next);
+  };
+
+  const themeLabel =
+    theme === 'dark' ? 'Tema: Gelap' : theme === 'light' ? 'Tema: Terang' : 'Tema: Sistem';
+
   return (
-    <div className="min-h-screen w-full flex flex-col lg:flex-row bg-canvas font-sans selection:bg-lime selection:text-ink">
-      {/* Left Column: Solid Ink Brand Panel with Lime & Lilac School Illustration */}
-      <div className="lg:w-1/2 bg-ink text-white p-8 sm:p-12 lg:p-16 flex flex-col justify-between">
+    <div className="min-h-dvh w-full flex flex-col lg:flex-row bg-panel font-sans selection:bg-lime selection:text-ink-fixed overflow-x-hidden">
+      {/* Left Column: Solid Sidebar Brand Panel with Lime & Lilac School Illustration */}
+      <div className="lg:w-1/2 bg-sidebar border-b lg:border-b-0 lg:border-r border-sidebar-border text-[#f2f2ec] p-5 sm:p-10 lg:p-16 flex flex-col justify-between">
         {/* Brand Header */}
-        <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-full bg-ink-soft flex items-center justify-center shrink-0">
-            <School className="w-5 h-5 text-lime" />
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="w-11 h-11 rounded-full bg-sidebar-hover flex items-center justify-center shrink-0">
+              <School className="w-5 h-5 text-lime" />
+            </div>
+            <div className="min-w-0">
+              <h1 className="text-xl font-extrabold tracking-tight text-[#f2f2ec] leading-none">
+                SIMAS
+              </h1>
+              <p className="text-xs text-[#a8a8bd] font-medium mt-1 truncate">
+                {schoolName === 'SIMAS' ? 'Sistem Manajemen Surat Sekolah' : schoolName}
+              </p>
+            </div>
           </div>
-          <div className="min-w-0">
-            <h1 className="text-xl font-extrabold tracking-tight text-white leading-none">
-              SIMAS
-            </h1>
-            <p className="text-xs text-white/80 font-medium mt-1 truncate">
-              {schoolName === 'SIMAS' ? 'Sistem Manajemen Surat Sekolah' : schoolName}
-            </p>
-          </div>
+
+          <button
+            type="button"
+            onClick={cycleTheme}
+            aria-label={`Ubah tema tampilan (${themeLabel})`}
+            className="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sidebar-hover text-[#f2f2ec] text-xs font-semibold cursor-pointer shrink-0"
+          >
+            {theme === 'dark' ? (
+              <Moon className="w-3.5 h-3.5 text-lime" />
+            ) : theme === 'light' ? (
+              <Sun className="w-3.5 h-3.5 text-lime" />
+            ) : (
+              <Monitor className="w-3.5 h-3.5 text-lime" />
+            )}
+            <span>{theme === 'dark' ? 'Gelap' : theme === 'light' ? 'Terang' : 'Sistem'}</span>
+          </button>
         </div>
 
         {/* Center Copy */}
-        <div className="my-10 lg:my-0 max-w-lg">
-          <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-ink-soft text-lime text-xs font-semibold mb-4">
+        <div className="mt-5 mb-1 lg:my-0 max-w-lg">
+          <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-sidebar-hover text-lime text-xs font-semibold mb-3 lg:mb-4">
             Tata Persuratan Sekolah Digital
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#f2f2ec] leading-tight">
             Administrasi Surat
             <br />
             Lebih Tertib dan Cepat
           </h2>
-          <p className="text-sm text-white/80 leading-relaxed mt-4">
+          <p className="text-xs sm:text-sm text-[#a8a8bd] leading-relaxed mt-2.5 lg:mt-4">
             Kelola surat masuk, pengajuan surat keluar, disposisi pimpinan, persetujuan kepala sekolah, dan arsip digital sekolah dalam satu ruang kerja.
           </p>
         </div>
 
         {/* School Illustration in Lime & Lilac */}
-        <div className="mt-4 flex justify-center">
-          <div className="w-full max-w-md bg-ink-soft rounded-[1.5rem] p-6">
+        <div className="hidden lg:flex mt-4 justify-center">
+          <div className="w-full max-w-md bg-sidebar-hover border border-sidebar-border rounded-[1.5rem] p-6">
             <svg
               viewBox="0 0 360 164"
               fill="none"
@@ -178,12 +207,28 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
         </div>
       </div>
 
-      {/* Right Column: Cream Canvas + Borderless White Auth Card */}
-      <div className="lg:w-1/2 flex items-center justify-center p-6 sm:p-10 lg:p-14 bg-canvas">
-        <div className="w-full max-w-lg bg-white rounded-[1.5rem] p-7 sm:p-10 space-y-6">
+      {/* Right Column: Theme Panel + Auth Card */}
+      <div className="flex-1 lg:w-1/2 flex flex-col items-center justify-center p-4 sm:p-10 lg:p-14 bg-panel relative">
+        <button
+          type="button"
+          onClick={cycleTheme}
+          aria-label={`Ubah tema tampilan (${themeLabel})`}
+          className="hidden lg:inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface border border-border text-text hover:bg-surface-raised text-xs font-semibold transition-colors cursor-pointer absolute top-6 right-6"
+        >
+          {theme === 'dark' ? (
+            <Moon className="w-3.5 h-3.5 text-lilac-deep" />
+          ) : theme === 'light' ? (
+            <Sun className="w-3.5 h-3.5 text-peach-deep" />
+          ) : (
+            <Monitor className="w-3.5 h-3.5 text-muted" />
+          )}
+          <span>{themeLabel}</span>
+        </button>
+
+        <div className="w-full max-w-lg bg-surface border border-border rounded-[1.5rem] p-5 sm:p-10 space-y-5 sm:space-y-6">
           <div>
-            <h2 className="text-2xl font-bold text-ink">Selamat Datang</h2>
-            <p className="text-sm text-ink/75 mt-1.5">
+            <h2 className="text-2xl font-bold text-text">Selamat Datang</h2>
+            <p className="text-sm text-muted mt-1.5">
               Masuk dengan akun resmi sekolah untuk mengakses sistem persuratan.
             </p>
           </div>
@@ -212,7 +257,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
             <div>
               <label
                 htmlFor="login-username"
-                className="block text-sm font-semibold text-ink mb-1.5"
+                className="block text-sm font-semibold text-text mb-1.5"
               >
                 Username atau Email
               </label>
@@ -224,14 +269,14 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
                 value={username}
                 onChange={e => setUsername(e.target.value)}
                 placeholder="Masukkan username atau email sekolah"
-                className="w-full px-5 py-3 text-sm rounded-full bg-canvas text-ink border border-transparent focus:border-lilac-deep focus:bg-white focus:outline-none transition-colors placeholder:text-ink/55"
+                className="w-full px-5 py-3 text-sm rounded-full bg-surface-raised text-text border border-border focus:border-lilac-deep focus:bg-surface focus:outline-none transition-colors placeholder:text-muted"
               />
             </div>
 
             <div>
               <label
                 htmlFor="login-password"
-                className="block text-sm font-semibold text-ink mb-1.5"
+                className="block text-sm font-semibold text-text mb-1.5"
               >
                 Kata Sandi
               </label>
@@ -244,13 +289,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
                   value={password}
                   onChange={e => setPassword(e.target.value)}
                   placeholder="Masukkan kata sandi"
-                  className="w-full px-5 pr-12 py-3 text-sm rounded-full bg-canvas text-ink border border-transparent focus:border-lilac-deep focus:bg-white focus:outline-none transition-colors placeholder:text-ink/55"
+                  className="w-full px-5 pr-12 py-3 text-sm rounded-full bg-surface-raised text-text border border-border focus:border-lilac-deep focus:bg-surface focus:outline-none transition-colors placeholder:text-muted"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-ink/70 hover:text-ink w-8 h-8 rounded-full flex items-center justify-center hover:bg-white transition-colors cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted hover:text-text w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface transition-colors cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -258,12 +303,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
             </div>
 
             <div className="flex items-center justify-between gap-2 text-xs pt-1 flex-wrap">
-              <label className="flex items-center gap-2 cursor-pointer select-none text-ink font-medium">
+              <label className="flex items-center gap-2 cursor-pointer select-none text-text font-medium">
                 <input
                   type="checkbox"
                   checked={rememberMe}
                   onChange={e => setRememberMe(e.target.checked)}
-                  className="w-4 h-4 rounded accent-ink cursor-pointer"
+                  className="w-4 h-4 rounded accent-lilac-deep cursor-pointer"
                 />
                 <span>Pertahankan sesi di perangkat ini</span>
               </label>
@@ -278,7 +323,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
             </div>
 
             {showForgotHelp && (
-              <div className="p-3.5 rounded-[1rem] bg-lilac/40 text-ink text-xs leading-relaxed flex items-start gap-2.5">
+              <div className="p-3.5 rounded-[1rem] bg-lilac text-text text-xs leading-relaxed flex items-start gap-2.5">
                 <Info className="w-4 h-4 text-lilac-deep shrink-0 mt-0.5" />
                 <span>
                   Untuk keamanan data surat sekolah, pengaturan ulang kata sandi dilakukan oleh{' '}
@@ -290,7 +335,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 px-6 rounded-full bg-ink hover:bg-ink-soft text-white font-semibold text-sm transition-colors disabled:opacity-60 cursor-pointer"
+              className="w-full py-3.5 px-6 rounded-full bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-text font-semibold text-sm transition-colors disabled:opacity-60 cursor-pointer"
             >
               {loading ? 'Memverifikasi Akun...' : 'Masuk'}
             </button>
@@ -298,29 +343,29 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
 
           {/* Development-Only Quick Fill Panel */}
           {import.meta.env.DEV && (
-            <div className="pt-5 border-t border-ink/10">
-              <span className="text-xs font-semibold text-ink/75 block mb-2.5 text-center">
+            <div className="pt-5 border-t border-border">
+              <span className="text-xs font-semibold text-muted block mb-2.5 text-center">
                 Mode Pengembangan — Isi Cepat Akun Uji Coba
               </span>
-              <div className="grid grid-cols-3 gap-2 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                 <button
                   type="button"
                   onClick={() => handleQuickFill('admin')}
-                  className="py-2 px-3 rounded-full bg-canvas hover:bg-lime-soft text-ink font-semibold text-center transition-colors cursor-pointer"
+                  className="py-2 px-3 rounded-full bg-surface-raised border border-border hover:bg-lime-soft text-text font-semibold text-center transition-colors cursor-pointer"
                 >
                   Admin TU
                 </button>
                 <button
                   type="button"
                   onClick={() => handleQuickFill('principal')}
-                  className="py-2 px-3 rounded-full bg-canvas hover:bg-lime-soft text-ink font-semibold text-center transition-colors cursor-pointer"
+                  className="py-2 px-3 rounded-full bg-surface-raised border border-border hover:bg-lime-soft text-text font-semibold text-center transition-colors cursor-pointer"
                 >
                   Kepala Sekolah
                 </button>
                 <button
                   type="button"
                   onClick={() => handleQuickFill('staff')}
-                  className="py-2 px-3 rounded-full bg-canvas hover:bg-lime-soft text-ink font-semibold text-center transition-colors cursor-pointer"
+                  className="py-2 px-3 rounded-full bg-surface-raised border border-border hover:bg-lime-soft text-text font-semibold text-center transition-colors cursor-pointer"
                 >
                   Guru / Staf
                 </button>

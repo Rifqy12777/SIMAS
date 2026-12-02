@@ -113,7 +113,7 @@ export const UsersPage: React.FC = () => {
   const renderRoleBadge = (role: Role) => {
     if (role === 'admin') {
       return (
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-sky text-ink">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-sky text-sky-deep">
           <Shield className="w-3.5 h-3.5" /> Admin / TU
         </span>
       );
@@ -126,7 +126,7 @@ export const UsersPage: React.FC = () => {
       );
     }
     return (
-      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-canvas text-ink">
+      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-surface-raised border border-border text-text">
         <UserCheck className="w-3.5 h-3.5" /> Guru / Staf
       </span>
     );
@@ -136,13 +136,13 @@ export const UsersPage: React.FC = () => {
     <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+          <h2 className="text-xl sm:text-2xl font-bold text-text flex items-center gap-2.5">
             <span className="w-9 h-9 rounded-full bg-lilac text-lilac-deep flex items-center justify-center shrink-0">
               <Users className="w-4 h-4" />
             </span>
             <span>Manajemen Akun & Hak Akses Pengguna</span>
           </h2>
-          <p className="text-xs sm:text-sm text-ink/75 mt-1">
+          <p className="text-xs sm:text-sm text-muted mt-1">
             Pengelolaan kredensial, kontrol akses berbasis peran (RBAC), dan penugasan staf sekolah.
           </p>
         </div>
@@ -150,9 +150,9 @@ export const UsersPage: React.FC = () => {
         <button
           type="button"
           onClick={() => setShowAddModal(true)}
-          className="px-4 py-2.5 rounded-full bg-ink hover:bg-ink-soft text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer self-start sm:self-auto"
+          className="px-4 py-2.5 rounded-full bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-text text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer self-start sm:self-auto"
         >
-          <Plus className="w-4 h-4 text-lime" />
+          <Plus className="w-4 h-4" />
           <span>Tambah Pengguna Baru</span>
         </button>
       </div>
@@ -175,15 +175,15 @@ export const UsersPage: React.FC = () => {
           onAction={() => setShowAddModal(true)}
         />
       ) : (
-        <div className="bg-white rounded-[1.5rem] overflow-hidden">
+        <div className="bg-surface border border-border rounded-[1.5rem] overflow-hidden">
           {/* Mobile Cards */}
-          <div className="md:hidden divide-y divide-canvas">
+          <div className="md:hidden divide-y divide-border">
             {users.map(u => (
-              <div key={u.id} className="p-4 space-y-3">
+              <div key={u.id} className="p-4 space-y-3 hover:bg-surface-raised/50 transition-colors">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <div className="font-bold text-sm text-ink">{u.full_name}</div>
-                    <div className="text-xs font-mono text-ink/70 mt-0.5">
+                    <div className="font-bold text-sm text-text">{u.full_name}</div>
+                    <div className="text-xs font-mono text-muted mt-0.5">
                       {u.username} · NIP: {u.nip || '-'}
                     </div>
                   </div>
@@ -202,7 +202,7 @@ export const UsersPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setToggleTarget(u)}
-                    className="px-3.5 py-1.5 text-xs font-semibold rounded-full bg-canvas text-ink hover:bg-ink hover:text-white transition-colors cursor-pointer"
+                    className="px-3.5 py-1.5 text-xs font-semibold rounded-full bg-surface-raised border border-border text-text hover:bg-btn-primary hover:text-btn-primary-text transition-colors cursor-pointer"
                   >
                     {u.is_active ? 'Nonaktifkan' : 'Aktifkan'}
                   </button>
@@ -215,7 +215,7 @@ export const UsersPage: React.FC = () => {
           <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-canvas text-ink/75 font-semibold">
+                <tr className="bg-surface-raised text-muted font-semibold border-b border-border">
                   <th className="py-3.5 px-4 w-12 text-center">No</th>
                   <th className="py-3.5 px-4">Nama Lengkap & NIP</th>
                   <th className="py-3.5 px-4">Username & Email</th>
@@ -225,24 +225,24 @@ export const UsersPage: React.FC = () => {
                   <th className="py-3.5 px-4 text-center">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-canvas">
+              <tbody className="divide-y divide-border">
                 {users.map((u, i) => (
-                  <tr key={u.id} className="hover:bg-canvas/55 transition-colors">
-                    <td className="py-3.5 px-4 text-center tabular-nums text-ink/70 font-mono">
+                  <tr key={u.id} className="hover:bg-surface-raised/60 transition-colors">
+                    <td className="py-3.5 px-4 text-center tabular-nums text-muted font-mono">
                       {i + 1}
                     </td>
                     <td className="py-3.5 px-4">
-                      <div className="font-bold text-ink">{u.full_name}</div>
-                      <div className="text-xs text-ink/70 font-mono">
+                      <div className="font-bold text-text">{u.full_name}</div>
+                      <div className="text-xs text-muted font-mono">
                         NIP: {u.nip || '-'}
                       </div>
                     </td>
                     <td className="py-3.5 px-4">
-                      <div className="font-mono text-ink font-medium">{u.username}</div>
-                      <div className="text-xs text-ink/70">{u.email}</div>
+                      <div className="font-mono text-text font-medium">{u.username}</div>
+                      <div className="text-xs text-muted">{u.email}</div>
                     </td>
                     <td className="py-3.5 px-4 whitespace-nowrap">{renderRoleBadge(u.role)}</td>
-                    <td className="py-3.5 px-4 text-ink/80">{u.department || '-'}</td>
+                    <td className="py-3.5 px-4 text-muted">{u.department || '-'}</td>
                     <td className="py-3.5 px-4 whitespace-nowrap">
                       {u.is_active ? (
                         <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-lime-soft text-lime-deep font-semibold text-xs">
@@ -258,7 +258,7 @@ export const UsersPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setToggleTarget(u)}
-                        className="px-3.5 py-1.5 text-xs font-semibold rounded-full bg-canvas text-ink hover:bg-ink hover:text-white transition-colors cursor-pointer"
+                        className="px-3.5 py-1.5 text-xs font-semibold rounded-full bg-surface-raised border border-border text-text hover:bg-btn-primary hover:text-btn-primary-text transition-colors cursor-pointer"
                       >
                         {u.is_active ? 'Nonaktifkan' : 'Aktifkan'}
                       </button>
@@ -294,75 +294,75 @@ export const UsersPage: React.FC = () => {
 
       {/* Modal: Tambah Pengguna */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 bg-ink/60 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-[1.5rem] max-w-lg w-full overflow-hidden">
-            <div className="h-14 px-6 bg-canvas flex items-center justify-between shrink-0">
-              <h3 className="text-sm font-bold text-ink">Tambah Akun Pengguna Baru</h3>
+        <div className="fixed inset-0 z-50 bg-backdrop backdrop-blur-[2px] flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="bg-surface border border-border rounded-[1.5rem] max-w-lg w-full overflow-hidden my-auto max-h-[92dvh] flex flex-col">
+            <div className="h-14 px-4 sm:px-6 bg-surface-raised border-b border-border flex items-center justify-between shrink-0">
+              <h3 className="text-sm font-bold text-text">Tambah Akun Pengguna Baru</h3>
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
                 aria-label="Tutup modal tambah pengguna"
-                className="p-1.5 text-ink/70 hover:text-ink rounded-full hover:bg-white cursor-pointer transition-colors"
+                className="p-1.5 text-muted hover:text-text rounded-full hover:bg-surface cursor-pointer transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleAddSubmit} className="p-6 space-y-4 text-xs">
+            <form onSubmit={handleAddSubmit} className="p-4 sm:p-6 space-y-4 text-xs overflow-y-auto flex-1">
               <div>
-                <label className="block text-ink font-semibold mb-1.5">Nama Lengkap *</label>
+                <label className="block text-text font-semibold mb-1.5">Nama Lengkap *</label>
                 <input
                   type="text"
                   required
                   placeholder="Contoh: Dra. Hj. Ratna Sari, M.Pd."
                   value={formData.full_name}
                   onChange={e => setFormData({ ...formData, full_name: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-full bg-canvas text-ink border border-transparent focus:bg-white focus:outline-none focus:border-lilac-deep"
+                  className="w-full px-4 py-2.5 rounded-full bg-surface-raised text-text placeholder:text-muted/70 border border-border focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-ink font-semibold mb-1.5">Username *</label>
+                  <label className="block text-text font-semibold mb-1.5">Username *</label>
                   <input
                     type="text"
                     required
                     placeholder="ratna_sari"
                     value={formData.username}
                     onChange={e => setFormData({ ...formData, username: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-full bg-canvas text-ink border border-transparent focus:bg-white focus:outline-none focus:border-lilac-deep font-mono"
+                    className="w-full px-4 py-2.5 rounded-full bg-surface-raised text-text placeholder:text-muted/70 border border-border focus:bg-surface focus:outline-none focus:border-lilac-deep font-mono transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-ink font-semibold mb-1.5">NIP (Opsional)</label>
+                  <label className="block text-text font-semibold mb-1.5">NIP (Opsional)</label>
                   <input
                     type="text"
                     placeholder="19780102 200501 2 004"
                     value={formData.nip}
                     onChange={e => setFormData({ ...formData, nip: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-full bg-canvas text-ink border border-transparent focus:bg-white focus:outline-none focus:border-lilac-deep font-mono"
+                    className="w-full px-4 py-2.5 rounded-full bg-surface-raised text-text placeholder:text-muted/70 border border-border focus:bg-surface focus:outline-none focus:border-lilac-deep font-mono transition-colors"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-ink font-semibold mb-1.5">Email Sekolah *</label>
+                  <label className="block text-text font-semibold mb-1.5">Email Sekolah *</label>
                   <input
                     type="email"
                     required
                     placeholder="ratna@sekolah.sch.id"
                     value={formData.email}
                     onChange={e => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-full bg-canvas text-ink border border-transparent focus:bg-white focus:outline-none focus:border-lilac-deep"
+                    className="w-full px-4 py-2.5 rounded-full bg-surface-raised text-text placeholder:text-muted/70 border border-border focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-ink font-semibold mb-1.5">Peran (Role) *</label>
+                  <label className="block text-text font-semibold mb-1.5">Peran (Role) *</label>
                   <select
                     value={formData.role}
                     onChange={e => setFormData({ ...formData, role: e.target.value as Role })}
-                    className="w-full px-4 py-2.5 rounded-full bg-canvas text-ink border border-transparent focus:bg-white focus:outline-none focus:border-lilac-deep"
+                    className="w-full px-4 py-2.5 rounded-full bg-surface-raised text-text border border-border focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                   >
                     <option value="staff">Guru / Staf Pengajar</option>
                     <option value="principal">Kepala Sekolah</option>
@@ -373,44 +373,44 @@ export const UsersPage: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-ink font-semibold mb-1.5">Jabatan / Unit Kerja</label>
+                  <label className="block text-text font-semibold mb-1.5">Jabatan / Unit Kerja</label>
                   <input
                     type="text"
                     placeholder="Contoh: Guru Matematika"
                     value={formData.department}
                     onChange={e => setFormData({ ...formData, department: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-full bg-canvas text-ink border border-transparent focus:bg-white focus:outline-none focus:border-lilac-deep"
+                    className="w-full px-4 py-2.5 rounded-full bg-surface-raised text-text placeholder:text-muted/70 border border-border focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-ink font-semibold mb-1.5">Kata Sandi Awal (Opsional)</label>
+                  <label className="block text-text font-semibold mb-1.5">Kata Sandi Awal (Opsional)</label>
                   <input
                     type="password"
                     minLength={6}
                     placeholder="Minimal 6 karakter"
                     value={formData.password}
                     onChange={e => setFormData({ ...formData, password: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-full bg-canvas text-ink border border-transparent focus:bg-white focus:outline-none focus:border-lilac-deep"
+                    className="w-full px-4 py-2.5 rounded-full bg-surface-raised text-text placeholder:text-muted/70 border border-border focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                   />
-                  <span className="text-xs text-ink/70 mt-1.5 block">
+                  <span className="text-xs text-muted mt-1.5 block">
                     Kosongkan untuk membuat kata sandi acak otomatis di server.
                   </span>
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-canvas flex items-center justify-end gap-2">
+              <div className="pt-3 border-t border-border flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
                   disabled={submitting}
-                  className="px-4 py-2.5 rounded-full bg-canvas text-ink font-semibold hover:bg-ink/10 cursor-pointer disabled:opacity-50 transition-colors"
+                  className="px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text font-semibold hover:bg-panel cursor-pointer disabled:opacity-50 transition-colors"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2.5 rounded-full bg-ink text-white font-semibold hover:bg-ink-soft cursor-pointer disabled:opacity-50 transition-colors"
+                  className="px-5 py-2.5 rounded-full bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-text font-semibold cursor-pointer disabled:opacity-50 transition-colors"
                 >
                   {submitting ? 'Menyimpan...' : 'Simpan Pengguna'}
                 </button>

@@ -291,15 +291,15 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
   const activeSlipSettings = getActiveSettings();
 
   return (
-    <div className="p-5 sm:p-7 max-w-[1600px] mx-auto space-y-6">
+    <div className="p-4 sm:p-6 lg:p-7 max-w-[1600px] mx-auto space-y-6">
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-ink tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-extrabold text-text tracking-tight">
             Disposisi Surat Masuk
           </h1>
           <div className="flex flex-wrap items-center gap-2 mt-1">
-            <p className="text-xs sm:text-sm text-ink/75">
+            <p className="text-xs sm:text-sm text-muted">
               Teruskan arahan Kepala Sekolah kepada wakil/staf dan pantau penyelesaian tugas ({filteredDispositions.length} disposisi).
             </p>
             <HelperTooltip
@@ -322,19 +322,19 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
                 error(err.message || 'Gagal mengekspor lembar disposisi', 'Ekspor Gagal');
               }
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-ink hover:text-white text-ink text-xs font-semibold transition-colors cursor-pointer shrink-0 group"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface border border-border hover:bg-surface-raised text-text text-xs font-semibold transition-colors cursor-pointer shrink-0"
             title="Ekspor seluruh lembar disposisi ke file Excel (.xlsx)"
           >
-            <Download className="w-3.5 h-3.5 text-lime-deep group-hover:text-lime transition-colors" />
+            <Download className="w-3.5 h-3.5 text-lime-deep transition-colors" />
             <span className="hidden sm:inline">Ekspor Excel</span>
           </button>
           {(user?.role === 'principal' || user?.role === 'admin') && (
             <button
               type="button"
               onClick={() => setShowCreateModal(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ink hover:bg-ink-soft text-white text-xs font-semibold transition-colors cursor-pointer shrink-0"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-text text-xs font-semibold transition-colors cursor-pointer shrink-0"
             >
-              <Plus className="w-4 h-4 text-lime" />
+              <Plus className="w-4 h-4" />
               <span>Buat Lembar Disposisi</span>
             </button>
           )}
@@ -342,21 +342,21 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
       </div>
 
       {/* Filter & Search Strip */}
-      <div className="bg-white rounded-[1.5rem] p-4 sm:p-5 space-y-3">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="relative flex-1 min-w-[220px]">
-            <Search className="w-4 h-4 text-ink/55 absolute left-4 top-1/2 -translate-y-1/2" />
+      <div className="bg-surface border border-border rounded-[1.5rem] p-4 sm:p-5 space-y-3">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
+          <div className="relative w-full sm:flex-1 sm:min-w-[220px]">
+            <Search className="w-4 h-4 text-muted absolute left-4 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               aria-label="Cari disposisi"
               placeholder="Cari surat masuk, instruksi, atau penerima disposisi..."
-              className="w-full pl-10 pr-4 py-2.5 text-xs text-ink rounded-full bg-canvas border border-transparent focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 text-xs text-text placeholder:text-muted/70 rounded-full bg-surface-raised border border-border focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
             />
           </div>
 
-          <div className="relative min-w-[180px]">
+          <div className="relative w-full sm:w-auto sm:min-w-[180px]">
             <select
               value={statusFilter}
               aria-label="Filter status disposisi"
@@ -364,20 +364,20 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
                 setStatusFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full appearance-none pl-4 pr-9 py-2.5 text-xs rounded-full bg-canvas border border-transparent text-ink font-semibold focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors cursor-pointer"
+              className="w-full appearance-none pl-4 pr-9 py-2.5 text-xs rounded-full bg-surface-raised border border-border text-text font-semibold focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors cursor-pointer"
             >
               <option value="all">Semua Status Disposisi</option>
               <option value="dalam_proses">Sedang Diproses</option>
               <option value="selesai">Selesai Dikerjakan</option>
               <option value="terlambat">Lewat Tenggat Waktu</option>
             </select>
-            <ChevronDown className="w-3.5 h-3.5 text-ink/60 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <ChevronDown className="w-3.5 h-3.5 text-muted absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 pt-2.5 border-t border-canvas text-xs">
-          <span className="text-ink/75 font-semibold">Tanggal Terbit Disposisi:</span>
-          <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2.5 pt-2.5 border-t border-border text-xs">
+          <span className="text-muted font-semibold w-full sm:w-auto">Tanggal Terbit Disposisi:</span>
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto">
             <input
               type="date"
               aria-label="Tanggal mulai"
@@ -386,9 +386,9 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
                 setDateFrom(e.target.value);
                 setCurrentPage(1);
               }}
-              className="px-3.5 py-1.5 rounded-full bg-canvas border border-transparent text-xs text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+              className="flex-1 min-w-[130px] sm:flex-none px-3.5 py-1.5 rounded-full bg-surface-raised border border-border text-xs text-text focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
             />
-            <span className="text-ink/60">s.d.</span>
+            <span className="text-muted">s.d.</span>
             <input
               type="date"
               aria-label="Tanggal selesai"
@@ -397,7 +397,7 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
                 setDateTo(e.target.value);
                 setCurrentPage(1);
               }}
-              className="px-3.5 py-1.5 rounded-full bg-canvas border border-transparent text-xs text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+              className="flex-1 min-w-[130px] sm:flex-none px-3.5 py-1.5 rounded-full bg-surface-raised border border-border text-xs text-text focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
             />
           </div>
 
@@ -405,7 +405,7 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
             <button
               type="button"
               onClick={resetFilters}
-              className="ml-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-canvas hover:bg-ink/10 text-ink text-xs font-semibold cursor-pointer transition-colors"
+              className="sm:ml-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-raised border border-border hover:bg-panel text-text text-xs font-semibold cursor-pointer transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Filter</span>
@@ -451,12 +451,12 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
           }
         />
       ) : (
-        <div className="bg-white rounded-[1.5rem] overflow-hidden">
+        <div className="bg-surface border border-border rounded-[1.5rem] overflow-hidden">
           {/* Desktop Table */}
           <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-canvas/70 text-ink/75 font-bold border-b border-canvas uppercase tracking-wider">
+                <tr className="bg-surface-raised text-muted font-bold border-b border-border uppercase tracking-wider">
                   <th className="py-3.5 px-4 font-bold">No. Agenda Surat Masuk</th>
                   <th className="py-3.5 px-4 font-bold">Perihal & Pengirim</th>
                   <th className="py-3.5 px-4 font-bold">Instruksi Pimpinan</th>
@@ -466,31 +466,31 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
                   <th className="py-3.5 px-4 font-bold text-center">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-canvas">
+              <tbody className="divide-y divide-border">
                 {paginatedDispositions.map(d => {
                   const isOverdue = d.deadline && new Date(d.deadline) < new Date() && d.status !== 'selesai';
                   const agendaNum = d.incoming_letter?.agenda_number || 'AGD/2026/0000';
                   return (
-                    <tr key={d.id} className="hover:bg-canvas/50 transition-colors">
-                      <td className="py-3.5 px-4 font-mono font-bold text-ink tabular-nums">
+                    <tr key={d.id} className="hover:bg-surface-raised/60 transition-colors">
+                      <td className="py-3.5 px-4 font-mono font-bold text-text tabular-nums">
                         {agendaNum}
                       </td>
                       <td className="py-3.5 px-4 max-w-xs">
-                        <div className="font-semibold text-ink truncate" title={d.incoming_letter?.subject}>
+                        <div className="font-semibold text-text truncate" title={d.incoming_letter?.subject}>
                           {d.incoming_letter?.subject || 'Surat Masuk Dinas'}
                         </div>
-                        <div className="text-xs text-ink/70 truncate mt-0.5">
+                        <div className="text-xs text-muted truncate mt-0.5">
                           {d.incoming_letter?.sender_name}
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 text-ink/80 max-w-xs truncate" title={d.instruction}>
+                      <td className="py-3.5 px-4 text-muted max-w-xs truncate" title={d.instruction}>
                         {d.instruction}
                       </td>
                       <td className="py-3.5 px-4">
                         <div className="space-y-0.5">
                           {(d.recipients || []).map((r, i) => (
                             <div key={i} className="flex items-center gap-1.5">
-                              <span className="font-medium text-ink">
+                              <span className="font-medium text-text">
                                 {r.user?.full_name || r.recipient_role}
                               </span>
                               {r.status === 'selesai' && (
@@ -500,7 +500,7 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
                           ))}
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 text-ink/75 tabular-nums whitespace-nowrap">
+                      <td className="py-3.5 px-4 text-muted tabular-nums whitespace-nowrap">
                         {d.deadline ? formatDateIndo(d.deadline) : 'Segera'}
                       </td>
                       <td className="py-3.5 px-4 whitespace-nowrap">
@@ -523,9 +523,9 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
                           <button
                             type="button"
                             onClick={() => setSelectedDisposition(d)}
-                            className="px-3 py-1.5 rounded-full bg-ink hover:bg-ink-soft text-white text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5"
+                            className="px-3 py-1.5 rounded-full bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-text text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5"
                           >
-                            <MessageSquare className="w-3.5 h-3.5 text-lime" />
+                            <MessageSquare className="w-3.5 h-3.5" />
                             <span>Progres</span>
                           </button>
                           <button
@@ -535,7 +535,7 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
                               setSelectedDisposition(d);
                               setShowPrintSlip(true);
                             }}
-                            className="p-2 text-ink/75 hover:text-ink rounded-full bg-canvas hover:bg-ink/10 transition-colors cursor-pointer"
+                            className="p-2 text-muted hover:text-text rounded-full bg-surface-raised border border-border hover:bg-panel transition-colors cursor-pointer"
                             title="Pratinjau Lembar Disposisi"
                           >
                             <Printer className="w-4 h-4" />
@@ -544,7 +544,7 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
                             type="button"
                             aria-label={`Unduh PDF lembar disposisi ${agendaNum}`}
                             onClick={() => handleDownloadSlip(d)}
-                            className="p-2 text-lime-deep rounded-full bg-lime-soft hover:bg-lime transition-colors cursor-pointer"
+                            className="p-2 text-lime-deep rounded-full bg-lime-soft hover:bg-lime hover:text-ink-fixed transition-colors cursor-pointer"
                             title="Unduh PDF Lembar Disposisi"
                           >
                             <Download className="w-4 h-4" />
@@ -554,7 +554,7 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
                               type="button"
                               aria-label={`Hapus disposisi ${agendaNum}`}
                               onClick={() => setDeleteTarget({ id: d.id, agendaNum })}
-                              className="p-2 text-peach-deep rounded-full bg-peach hover:bg-peach-deep hover:text-white transition-colors cursor-pointer"
+                              className="p-2 text-peach-deep rounded-full bg-peach hover:bg-[#b4531f] hover:text-white transition-colors cursor-pointer"
                               title="Hapus Disposisi"
                             >
                               <Trash2 className="w-4 h-4" />
@@ -570,14 +570,14 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
           </div>
 
           {/* Mobile Card View */}
-          <div className="md:hidden divide-y divide-canvas">
+          <div className="md:hidden divide-y divide-border">
             {paginatedDispositions.map(d => {
               const isOverdue = d.deadline && new Date(d.deadline) < new Date() && d.status !== 'selesai';
               const agendaNum = d.incoming_letter?.agenda_number || 'AGD/2026/0000';
               return (
-                <div key={d.id} className="p-4 space-y-3 hover:bg-canvas/40 transition-colors">
+                <div key={d.id} className="p-4 space-y-3 hover:bg-surface-raised/50 transition-colors">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono font-bold text-xs text-ink bg-canvas px-2.5 py-1 rounded-full">
+                    <span className="font-mono font-bold text-xs text-text bg-surface-raised border border-border px-2.5 py-1 rounded-full">
                       {agendaNum}
                     </span>
                     {d.status === 'selesai' ? (
@@ -596,20 +596,20 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
                   </div>
 
                   <div>
-                    <div className="text-sm font-bold text-ink leading-snug">
+                    <div className="text-sm font-bold text-text leading-snug">
                       {d.incoming_letter?.subject || 'Surat Masuk Dinas'}
                     </div>
-                    <p className="text-xs text-ink/75 mt-1 line-clamp-2">{d.instruction}</p>
-                    <div className="text-xs text-ink/70 mt-1">
+                    <p className="text-xs text-muted mt-1 line-clamp-2">{d.instruction}</p>
+                    <div className="text-xs text-muted mt-1">
                       Batas waktu: {d.deadline ? formatDateIndo(d.deadline) : 'Segera'}
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-end gap-2 pt-2 border-t border-canvas">
+                  <div className="flex items-center justify-end gap-2 pt-2 border-t border-border">
                     <button
                       type="button"
                       onClick={() => handleDownloadSlip(d)}
-                      className="px-3 py-1.5 rounded-full bg-canvas hover:bg-ink/10 text-ink text-xs font-semibold flex items-center gap-1 cursor-pointer transition-colors"
+                      className="px-3 py-1.5 rounded-full bg-surface-raised border border-border hover:bg-panel text-text text-xs font-semibold flex items-center gap-1 cursor-pointer transition-colors"
                     >
                       <Download className="w-3.5 h-3.5 text-lime-deep" />
                       <span>PDF</span>
@@ -617,9 +617,9 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
                     <button
                       type="button"
                       onClick={() => setSelectedDisposition(d)}
-                      className="px-3.5 py-1.5 rounded-full bg-ink hover:bg-ink-soft text-white text-xs font-semibold flex items-center gap-1 cursor-pointer transition-colors"
+                      className="px-3.5 py-1.5 rounded-full bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-text text-xs font-semibold flex items-center gap-1 cursor-pointer transition-colors"
                     >
-                      <MessageSquare className="w-3.5 h-3.5 text-lime" />
+                      <MessageSquare className="w-3.5 h-3.5" />
                       <span>Progres</span>
                     </button>
                   </div>
@@ -629,14 +629,14 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
           </div>
 
           {/* Pagination Footer */}
-          <div className="p-4 border-t border-canvas flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-ink/75">
+          <div className="p-4 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-muted">
             <div>
               Menampilkan{' '}
-              <span className="font-bold text-ink">
+              <span className="font-bold text-text">
                 {filteredDispositions.length === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1} -{' '}
                 {Math.min(currentPage * itemsPerPage, filteredDispositions.length)}
               </span>{' '}
-              dari <span className="font-bold text-ink">{filteredDispositions.length} disposisi</span>
+              dari <span className="font-bold text-text">{filteredDispositions.length} disposisi</span>
             </div>
 
             <div className="flex items-center gap-1.5">
@@ -645,7 +645,7 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
                 aria-label="Halaman sebelumnya"
                 onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                 disabled={currentPage <= 1}
-                className="w-8 h-8 rounded-full flex items-center justify-center bg-canvas text-ink hover:bg-ink/10 disabled:opacity-40 cursor-pointer transition-colors"
+                className="w-8 h-8 rounded-full flex items-center justify-center bg-surface-raised border border-border text-text hover:bg-panel disabled:opacity-40 cursor-pointer transition-colors"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -657,8 +657,8 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
                   onClick={() => setCurrentPage(p)}
                   className={`w-8 h-8 rounded-full text-xs font-bold transition-colors cursor-pointer ${
                     currentPage === p
-                      ? 'bg-ink text-lime'
-                      : 'bg-canvas text-ink hover:bg-ink/10'
+                      ? 'bg-lime text-ink-fixed'
+                      : 'bg-surface-raised border border-border text-text hover:bg-panel'
                   }`}
                 >
                   {p}
@@ -669,7 +669,7 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
                 aria-label="Halaman berikutnya"
                 onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                 disabled={currentPage >= totalPages}
-                className="w-8 h-8 rounded-full flex items-center justify-center bg-canvas text-ink hover:bg-ink/10 disabled:opacity-40 cursor-pointer transition-colors"
+                className="w-8 h-8 rounded-full flex items-center justify-center bg-surface-raised border border-border text-text hover:bg-panel disabled:opacity-40 cursor-pointer transition-colors"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -681,36 +681,36 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
       {/* Modal 1: Buat Disposisi Baru */}
       {showCreateModal && (
         <div
-          className="fixed inset-0 z-50 bg-ink/60 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-backdrop backdrop-blur-[2px] flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Terbitkan Lembar Disposisi Kepala Sekolah"
         >
-          <div className="bg-white rounded-[1.5rem] max-w-lg w-full overflow-hidden my-8">
-            <div className="h-14 px-6 bg-canvas border-b border-canvas flex items-center justify-between shrink-0">
-              <h3 className="text-sm font-bold text-ink flex items-center gap-2">
-                <span className="w-7 h-7 rounded-full bg-lilac flex items-center justify-center">
+          <div className="bg-surface border border-border rounded-[1.5rem] max-w-lg w-full overflow-hidden my-auto max-h-[92dvh] flex flex-col">
+            <div className="h-14 px-4 sm:px-6 bg-surface-raised border-b border-border flex items-center justify-between shrink-0">
+              <h3 className="text-sm font-bold text-text flex items-center gap-2 min-w-0">
+                <span className="w-7 h-7 rounded-full bg-lilac flex items-center justify-center shrink-0">
                   <FileCheck className="w-4 h-4 text-lilac-deep" />
                 </span>
-                Terbitkan Lembar Disposisi Kepala Sekolah
+                <span className="truncate">Terbitkan Lembar Disposisi Kepala Sekolah</span>
               </h3>
               <button
                 type="button"
                 aria-label="Tutup modal disposisi"
                 onClick={() => setShowCreateModal(false)}
-                className="p-1.5 text-ink/60 hover:text-ink hover:bg-white rounded-full cursor-pointer transition-colors"
+                className="p-1.5 text-muted hover:text-text hover:bg-surface rounded-full cursor-pointer transition-colors shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateSubmit} className="p-6 space-y-4 text-xs">
+            <form onSubmit={handleCreateSubmit} className="p-4 sm:p-6 space-y-4 text-xs overflow-y-auto">
               <div>
-                <label className="block text-ink font-semibold mb-1.5">Pilih Surat Masuk *</label>
+                <label className="block text-text font-semibold mb-1.5">Pilih Surat Masuk *</label>
                 <select
                   value={formData.incoming_letter_id}
                   onChange={e => setFormData({ ...formData, incoming_letter_id: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-full bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                  className="w-full px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                 >
                   {incomingLetters.map(l => (
                     <option key={l.id} value={l.id}>
@@ -721,10 +721,10 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
               </div>
 
               <div>
-                <label className="block text-ink font-semibold mb-1.5">
+                <label className="block text-text font-semibold mb-1.5">
                   Penerima Disposisi (Pilih Staf) *
                 </label>
-                <div className="max-h-36 overflow-y-auto bg-canvas rounded-[1rem] divide-y divide-white/80 p-1.5">
+                <div className="max-h-36 overflow-y-auto bg-surface-raised border border-border rounded-[1rem] divide-y divide-border p-1.5">
                   {usersList
                     .filter(u => u.role === 'staff' || u.role === 'admin')
                     .map(u => {
@@ -732,7 +732,7 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
                       return (
                         <label
                           key={u.id}
-                          className="flex items-center gap-2.5 p-2 hover:bg-white rounded-[0.75rem] cursor-pointer transition-colors"
+                          className="flex items-center gap-2.5 p-2 hover:bg-surface rounded-[0.75rem] cursor-pointer transition-colors"
                         >
                           <input
                             type="checkbox"
@@ -750,11 +750,11 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
                                 });
                               }
                             }}
-                            className="rounded accent-ink text-lilac-deep focus:ring-lilac-deep"
+                            className="rounded accent-lilac-deep text-lilac-deep focus:ring-lilac-deep"
                           />
                           <div>
-                            <span className="font-semibold text-ink block">{u.full_name}</span>
-                            <span className="text-xs text-ink/70 block">{u.department}</span>
+                            <span className="font-semibold text-text block">{u.full_name}</span>
+                            <span className="text-xs text-muted block">{u.department}</span>
                           </div>
                         </label>
                       );
@@ -763,24 +763,24 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
               </div>
 
               <div>
-                <label className="block text-ink font-semibold mb-1.5">Instruksi Kepala Sekolah *</label>
+                <label className="block text-text font-semibold mb-1.5">Instruksi Kepala Sekolah *</label>
                 <textarea
                   rows={3}
                   required
                   placeholder="Contoh: Tindak lanjuti undangan rakor, siapkan materi paparan evaluasi dan hadir mewakili sekolah..."
                   value={formData.instruction}
                   onChange={e => setFormData({ ...formData, instruction: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-[1rem] bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                  className="w-full px-4 py-2.5 rounded-[1rem] bg-surface-raised border border-border text-text placeholder:text-muted/70 focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-ink font-semibold mb-1.5">Tingkat Prioritas</label>
+                  <label className="block text-text font-semibold mb-1.5">Tingkat Prioritas</label>
                   <select
                     value={formData.priority}
                     onChange={e => setFormData({ ...formData, priority: e.target.value as Urgency })}
-                    className="w-full px-4 py-2.5 rounded-full bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                    className="w-full px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                   >
                     <option value="biasa">Biasa</option>
                     <option value="penting">Penting</option>
@@ -788,29 +788,29 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
                   </select>
                 </div>
                 <div>
-                  <label className="block text-ink font-semibold mb-1.5">Batas Waktu (Deadline)</label>
+                  <label className="block text-text font-semibold mb-1.5">Batas Waktu (Deadline)</label>
                   <input
                     type="date"
                     value={formData.deadline}
                     onChange={e => setFormData({ ...formData, deadline: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-full bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                    className="w-full px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                   />
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-canvas flex items-center justify-end gap-2">
+              <div className="pt-3 border-t border-border flex items-center justify-end gap-2">
                 <button
                   type="button"
                   disabled={submitting}
                   onClick={() => setShowCreateModal(false)}
-                  className="px-4 py-2 rounded-full bg-canvas hover:bg-ink/10 text-ink font-semibold cursor-pointer disabled:opacity-50 transition-colors"
+                  className="px-4 py-2 rounded-full bg-surface-raised border border-border hover:bg-panel text-text font-semibold cursor-pointer disabled:opacity-50 transition-colors"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 rounded-full bg-ink hover:bg-ink-soft text-white font-semibold cursor-pointer disabled:opacity-60 transition-colors"
+                  className="px-5 py-2 rounded-full bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-text font-semibold cursor-pointer disabled:opacity-60 transition-colors"
                 >
                   {submitting ? 'Menerbitkan...' : 'Terbitkan Disposisi'}
                 </button>
@@ -823,18 +823,18 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
       {/* Modal 2: Detail Disposisi & Update Progres Tindak Lanjut */}
       {selectedDisposition && !showPrintSlip && (
         <div
-          className="fixed inset-0 z-50 bg-ink/60 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-backdrop backdrop-blur-[2px] flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Progres Tindak Lanjut Disposisi"
         >
-          <div className="bg-white rounded-[1.5rem] max-w-xl w-full p-6 space-y-4 my-8 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-3 border-b border-canvas">
+          <div className="bg-surface border border-border rounded-[1.5rem] max-w-xl w-full p-4 sm:p-6 space-y-4 my-auto max-h-[92dvh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-3 border-b border-border">
               <div>
-                <span className="font-mono text-xs font-bold text-ink px-3 py-1 rounded-full bg-sky">
+                <span className="font-mono text-xs font-bold text-sky-deep px-3 py-1 rounded-full bg-sky">
                   {selectedDisposition.incoming_letter?.agenda_number}
                 </span>
-                <h3 className="text-sm font-bold text-ink mt-2">
+                <h3 className="text-sm font-bold text-text mt-2">
                   Progres Tindak Lanjut Disposisi
                 </h3>
               </div>
@@ -842,25 +842,25 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
                 type="button"
                 aria-label="Tutup modal progres disposisi"
                 onClick={() => setSelectedDisposition(null)}
-                className="p-1.5 text-ink/60 hover:text-ink hover:bg-canvas rounded-full cursor-pointer transition-colors"
+                className="p-1.5 text-muted hover:text-text hover:bg-surface-raised rounded-full cursor-pointer transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="p-4 bg-canvas rounded-[1.25rem] space-y-1.5">
+              <div className="p-4 bg-surface-raised border border-border rounded-[1.25rem] space-y-1.5">
                 <div>
-                  <span className="text-ink/70">Perihal:</span>{' '}
-                  <strong className="text-ink">{selectedDisposition.incoming_letter?.subject}</strong>
+                  <span className="text-muted">Perihal:</span>{' '}
+                  <strong className="text-text">{selectedDisposition.incoming_letter?.subject}</strong>
                 </div>
                 <div>
-                  <span className="text-ink/70">Pengirim:</span>{' '}
-                  <strong className="text-ink">{selectedDisposition.incoming_letter?.sender_name}</strong>
+                  <span className="text-muted">Pengirim:</span>{' '}
+                  <strong className="text-text">{selectedDisposition.incoming_letter?.sender_name}</strong>
                 </div>
                 <div>
-                  <span className="text-ink/70">Instruksi Kepala Sekolah:</span>
-                  <p className="mt-1.5 font-medium text-ink p-3 bg-white rounded-[1rem]">
+                  <span className="text-muted">Instruksi Kepala Sekolah:</span>
+                  <p className="mt-1.5 font-medium text-text p-3 bg-surface border border-border rounded-[1rem]">
                     "{selectedDisposition.instruction}"
                   </p>
                 </div>
@@ -868,20 +868,20 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
 
               {/* Riwayat Update Progres */}
               <div>
-                <h4 className="font-bold text-ink mb-2">Riwayat Catatan Progres:</h4>
+                <h4 className="font-bold text-text mb-2">Riwayat Catatan Progres:</h4>
                 <div className="space-y-2 max-h-44 overflow-y-auto p-1">
                   {(selectedDisposition.updates || []).length === 0 ? (
-                    <div className="p-3.5 bg-canvas text-ink/70 rounded-[1rem] text-center text-xs">
+                    <div className="p-3.5 bg-surface-raised border border-border text-muted rounded-[1rem] text-center text-xs">
                       Belum ada laporan tindak lanjut dari staf.
                     </div>
                   ) : (
                     selectedDisposition.updates.map((u, idx) => (
-                      <div key={idx} className="p-3.5 rounded-[1rem] bg-canvas space-y-1.5">
-                        <div className="flex items-center justify-between text-xs text-ink/70">
-                          <span className="font-semibold text-ink">{u.user?.full_name || 'Staf Penerima'}</span>
+                      <div key={idx} className="p-3.5 rounded-[1rem] bg-surface-raised border border-border space-y-1.5">
+                        <div className="flex items-center justify-between text-xs text-muted">
+                          <span className="font-semibold text-text">{u.user?.full_name || 'Staf Penerima'}</span>
                           <span>{formatDateIndo(u.created_at)}</span>
                         </div>
-                        <p className="text-ink leading-snug">{u.note}</p>
+                        <p className="text-text leading-snug">{u.note}</p>
                         {u.attachment_path && (
                           <a
                             href={u.attachment_path}
@@ -900,9 +900,9 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
               </div>
 
               {/* Form Tambah Progres */}
-              <form onSubmit={handleAddProgress} className="pt-3 border-t border-canvas space-y-3">
+              <form onSubmit={handleAddProgress} className="pt-3 border-t border-border space-y-3">
                 <div>
-                  <label className="block font-semibold text-ink mb-1.5">
+                  <label className="block font-semibold text-text mb-1.5">
                     Tambah Catatan Tindak Lanjut / Pelaksanaan Tugas:
                   </label>
                   <textarea
@@ -911,7 +911,7 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
                     placeholder="Tuliskan keterangan penyelesaian tugas atau hasil koordinasi..."
                     value={progressNote}
                     onChange={e => setProgressNote(e.target.value)}
-                    className="w-full p-3 rounded-[1rem] bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                    className="w-full p-3 rounded-[1rem] bg-surface-raised border border-border text-text placeholder:text-muted/70 focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                   />
                 </div>
 
@@ -929,21 +929,21 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
                   }}
                 />
 
-                <label className="flex items-center gap-2 cursor-pointer select-none text-ink font-medium">
+                <label className="flex items-center gap-2 cursor-pointer select-none text-text font-medium">
                   <input
                     type="checkbox"
                     checked={markComplete}
                     onChange={e => setMarkComplete(e.target.checked)}
-                    className="rounded accent-ink text-lilac-deep focus:ring-lilac-deep"
+                    className="rounded accent-lilac-deep text-lilac-deep focus:ring-lilac-deep"
                   />
                   <span>Tandai bahwa tugas disposisi ini telah selesai seluruhnya</span>
                 </label>
 
-                <div className="flex items-center justify-end gap-2 pt-1">
+                <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
                   <button
                     type="button"
                     onClick={() => setShowPrintSlip(true)}
-                    className="px-4 py-2 rounded-full bg-canvas hover:bg-ink/10 text-ink text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
+                    className="px-4 py-2 rounded-full bg-surface-raised border border-border hover:bg-panel text-text text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
                   >
                     <Printer className="w-3.5 h-3.5" />
                     <span>Cetak Lembar Disposisi</span>
@@ -951,7 +951,7 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="px-5 py-2 rounded-full bg-ink hover:bg-ink-soft text-white text-xs font-semibold cursor-pointer disabled:opacity-60 transition-colors"
+                    className="px-5 py-2 rounded-full bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-text text-xs font-semibold cursor-pointer disabled:opacity-60 transition-colors"
                   >
                     {submitting ? 'Menyimpan...' : 'Simpan Progres'}
                   </button>
@@ -965,21 +965,21 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
       {/* Modal 3: Lembar Disposisi Resmi Siap Cetak */}
       {selectedDisposition && showPrintSlip && (
         <div
-          className="fixed inset-0 z-50 bg-ink/60 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-backdrop backdrop-blur-[2px] flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Pratinjau Lembar Disposisi Resmi"
         >
-          <div className="bg-white rounded-[1.5rem] max-w-2xl w-full p-6 space-y-4 my-8">
-            <div className="flex items-center justify-between pb-3 border-b border-canvas no-print">
-              <h3 className="text-sm font-bold text-ink">
+          <div className="bg-surface border border-border rounded-[1.5rem] max-w-2xl w-full p-4 sm:p-6 space-y-4 my-auto max-h-[92dvh] overflow-y-auto">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-border no-print">
+              <h3 className="text-sm font-bold text-text">
                 Lembar Disposisi Resmi Kepala Sekolah
               </h3>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => handleDownloadSlip(selectedDisposition)}
-                  className="px-4 py-1.5 rounded-full bg-lime hover:bg-lime-soft text-ink text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
+                  className="px-3.5 sm:px-4 py-1.5 rounded-full bg-lime hover:opacity-90 text-ink-fixed text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Unduh PDF</span>
@@ -987,16 +987,16 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="px-4 py-1.5 rounded-full bg-ink hover:bg-ink-soft text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
+                  className="px-3.5 sm:px-4 py-1.5 rounded-full bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-text text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
-                  <Printer className="w-3.5 h-3.5 text-lime" />
+                  <Printer className="w-3.5 h-3.5" />
                   <span>Cetak</span>
                 </button>
                 <button
                   type="button"
                   aria-label="Tutup pratinjau lembar disposisi"
                   onClick={() => setShowPrintSlip(false)}
-                  className="p-1.5 text-ink/60 hover:text-ink hover:bg-canvas rounded-full cursor-pointer transition-colors"
+                  className="p-1.5 text-muted hover:text-text hover:bg-surface-raised rounded-full cursor-pointer transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1004,7 +1004,7 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
             </div>
 
             {/* Slip Paper View (Strict monochrome black-and-white per official document standard) */}
-            <div className="p-6 border-2 border-slate-900 rounded bg-white text-slate-900 text-xs space-y-4">
+            <div className="p-4 sm:p-6 border-2 border-slate-900 rounded bg-white text-slate-900 text-xs space-y-4">
               <div className="text-center border-b-2 border-slate-900 pb-3">
                 <h4 className="font-extrabold uppercase tracking-wide text-slate-900">
                   {activeSlipSettings.governing_body || 'PEMERINTAH PROVINSI DAERAH KHUSUS IBUKOTA JAKARTA'} ·{' '}
@@ -1018,7 +1018,7 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 border border-slate-400 p-3 bg-white">
+              <div className="grid grid-cols-1 sm:grid-cols-2 print:grid-cols-2 gap-3 border border-slate-400 p-3 bg-white">
                 <div>
                   <span className="text-slate-700 block">Surat dari:</span>
                   <strong className="block text-black">{selectedDisposition.incoming_letter?.sender_name}</strong>
@@ -1044,7 +1044,7 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
                 <strong className="block text-black">{selectedDisposition.incoming_letter?.subject}</strong>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 border border-slate-400 p-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 print:grid-cols-2 gap-3 border border-slate-400 p-3">
                 <div>
                   <span className="text-slate-700 block">Diteruskan Kepada Yth:</span>
                   <div className="mt-1 space-y-1 font-semibold text-black">
@@ -1069,7 +1069,7 @@ export const DispositionsPage: React.FC<DispositionsPageProps> = ({ initialIncom
               </div>
 
               <div className="flex justify-end pt-4">
-                <div className="text-center w-60 space-y-1 text-black">
+                <div className="text-center w-full max-w-[240px] print:w-60 space-y-1 text-black">
                   <div className="text-xs">Kepala Sekolah,</div>
                   <div className="py-2">
                     <span className="text-xs font-bold text-black border border-slate-900 px-2 py-0.5 rounded bg-slate-100 block uppercase">

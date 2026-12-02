@@ -31,28 +31,28 @@ export const LogoutConfirmModal: React.FC<LogoutConfirmModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="logout-confirm-title"
-      className="fixed inset-0 z-50 bg-ink/60 backdrop-blur-[2px] flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-backdrop backdrop-blur-[2px] flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto"
     >
       <div
         onClick={e => e.stopPropagation()}
-        className="bg-white rounded-[1.5rem] max-w-sm w-full overflow-hidden p-6 text-center"
+        className="bg-surface border border-border rounded-[1.5rem] max-w-sm w-full overflow-y-auto max-h-[92dvh] my-auto p-5 sm:p-6 text-center"
       >
         <div className="w-12 h-12 rounded-full bg-peach text-peach-deep flex items-center justify-center mx-auto mb-4">
           <LogOut className="w-6 h-6" />
         </div>
 
-        <h3 id="logout-confirm-title" className="text-base font-bold text-ink">
+        <h3 id="logout-confirm-title" className="text-base font-bold text-text">
           Konfirmasi Keluar Sesi
         </h3>
-        <p className="text-xs text-ink/80 mt-2 leading-relaxed">
-          Apakah Anda yakin ingin keluar dari akun <strong className="text-ink">{userName || 'Anda'}</strong>? Sesi kerja Anda akan diakhiri dengan aman.
+        <p className="text-xs text-muted mt-2 leading-relaxed">
+          Apakah Anda yakin ingin keluar dari akun <strong className="text-text">{userName || 'Anda'}</strong>? Sesi kerja Anda akan diakhiri dengan aman.
         </p>
 
         <div className="mt-6 flex items-center gap-3">
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 py-2.5 px-4 rounded-full bg-canvas text-ink hover:bg-ink/10 text-xs font-semibold cursor-pointer transition-colors"
+            className="flex-1 py-2.5 px-4 rounded-full bg-surface-raised border border-border text-text hover:bg-panel text-xs font-semibold cursor-pointer transition-colors"
           >
             Batal
           </button>
@@ -62,7 +62,7 @@ export const LogoutConfirmModal: React.FC<LogoutConfirmModalProps> = ({
               onConfirm();
               onClose();
             }}
-            className="flex-1 py-2.5 px-4 rounded-full bg-peach-deep hover:bg-peach-deep/90 text-white text-xs font-semibold cursor-pointer transition-colors"
+            className="flex-1 py-2.5 px-4 rounded-full bg-[#b4531f] hover:bg-[#994318] text-white text-xs font-semibold cursor-pointer transition-colors"
           >
             Ya, Keluar
           </button>

@@ -216,28 +216,28 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div
           onClick={() => setIsMobileOpen(false)}
           aria-hidden="true"
-          className="fixed inset-0 bg-ink/70 backdrop-blur-[2px] z-40 md:hidden transition-opacity"
+          className="fixed inset-0 bg-backdrop backdrop-blur-[2px] z-40 md:hidden transition-opacity"
         />
       )}
 
       <aside
         aria-label="Navigasi Utama SIMAS"
-        className={`fixed md:static inset-y-0 left-0 z-50 bg-ink text-white flex flex-col transition-all duration-200 ease-in-out shrink-0 select-none ${
+        className={`fixed md:static inset-y-0 left-0 z-50 bg-sidebar text-[#f2f2ec] border-r border-sidebar-border md:border-r-0 md:rounded-[1.75rem] md:mr-3 md:border md:border-sidebar-border flex flex-col transition-all duration-200 ease-in-out shrink-0 select-none ${
           isMobileOpen ? 'translate-x-0 w-72' : '-translate-x-full md:translate-x-0'
         } ${collapsed ? 'md:w-20' : 'md:w-64'}`}
       >
         {/* Brand Header */}
         <div className="h-16 flex items-center justify-between px-4">
           <div className="flex items-center gap-3 overflow-hidden">
-            <div className="w-10 h-10 rounded-full bg-ink-soft flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-full bg-sidebar-hover flex items-center justify-center shrink-0">
               <School className="w-5 h-5 text-lime" />
             </div>
             {(!collapsed || isMobileOpen) && (
               <div className="truncate">
-                <span className="text-base font-extrabold text-white tracking-tight block leading-none">
+                <span className="text-base font-extrabold text-[#f2f2ec] tracking-tight block leading-none">
                   SIMAS
                 </span>
-                <span className="text-xs text-white/80 font-medium tracking-tight block mt-1 truncate">
+                <span className="text-xs text-[#f2f2ec]/75 font-medium tracking-tight block mt-1 truncate">
                   {schoolShortName}
                 </span>
               </div>
@@ -248,7 +248,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             type="button"
             onClick={() => setCollapsed(!collapsed)}
             aria-label={collapsed ? 'Perluas sidebar navigasi' : 'Ciutkan sidebar navigasi'}
-            className="hidden md:flex w-8 h-8 items-center justify-center text-white/80 hover:text-white rounded-full hover:bg-ink-soft transition-colors cursor-pointer shrink-0"
+            className="hidden md:flex w-8 h-8 items-center justify-center text-[#f2f2ec]/75 hover:text-[#f2f2ec] rounded-full hover:bg-sidebar-hover transition-colors cursor-pointer shrink-0"
             title={collapsed ? 'Perluas Sidebar' : 'Ciutkan Sidebar'}
           >
             {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
@@ -258,7 +258,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             type="button"
             onClick={() => setIsMobileOpen(false)}
             aria-label="Tutup menu navigasi"
-            className="md:hidden w-8 h-8 flex items-center justify-center text-white/80 hover:text-white rounded-full hover:bg-ink-soft transition-colors cursor-pointer shrink-0"
+            className="md:hidden w-8 h-8 flex items-center justify-center text-[#f2f2ec]/75 hover:text-[#f2f2ec] rounded-full hover:bg-sidebar-hover transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -275,11 +275,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
             return (
               <div key={gIdx} className="space-y-1">
                 {!collapsed || isMobileOpen ? (
-                  <div className="px-3 pb-1 text-xs font-semibold text-white/75">
+                  <div className="px-3 pb-1 text-xs font-semibold text-[#a8a8bd]">
                     {group.groupTitle}
                   </div>
                 ) : (
-                  <div className="w-8 mx-auto border-t border-white/15 my-2" />
+                  <div className="w-8 mx-auto border-t border-sidebar-border my-2" />
                 )}
 
                 {filteredItems.map(item => {
@@ -297,15 +297,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       onClick={() => handleItemClick(item.id)}
                       className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-sm transition-colors group cursor-pointer ${
                         isActive
-                          ? 'bg-lime text-ink font-semibold'
-                          : 'text-white/85 hover:text-white hover:bg-ink-soft font-medium'
+                          ? 'bg-lime text-ink-fixed font-semibold'
+                          : 'text-[#f2f2ec]/85 hover:text-[#f2f2ec] hover:bg-sidebar-hover font-medium'
                       }`}
                       title={collapsed && !isMobileOpen ? item.label : undefined}
                       aria-current={isActive ? 'page' : undefined}
                     >
                       <Icon
                         className={`w-4 h-4 shrink-0 ${
-                          isActive ? 'text-ink' : 'text-white/75 group-hover:text-white'
+                          isActive ? 'text-ink-fixed' : 'text-[#f2f2ec]/75 group-hover:text-[#f2f2ec]'
                         }`}
                       />
 
@@ -315,7 +315,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           {item.badge && (
                             <span
                               className={`text-xs px-2 py-0.5 rounded-full font-bold tabular-nums shrink-0 ${
-                                item.badgeColor || 'bg-peach text-peach-deep'
+                                isActive
+                                  ? 'bg-ink-fixed text-lime'
+                                  : item.badgeColor || 'bg-peach text-peach-deep'
                               }`}
                             >
                               {item.badge}
@@ -332,25 +334,25 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </nav>
 
         {/* Bottom Section: Profil Saya & Keluar */}
-        <div className="p-3 space-y-1.5">
+        <div className="p-3 space-y-1.5 border-t border-sidebar-border">
           <button
             type="button"
             onClick={() => {
               onOpenProfile();
               if (isMobileOpen) setIsMobileOpen(false);
             }}
-            className="w-full flex items-center gap-3 px-2.5 py-2 rounded-full text-sm text-white/90 hover:text-white hover:bg-ink-soft transition-colors cursor-pointer group"
+            className="w-full flex items-center gap-3 px-2.5 py-2 rounded-full text-sm text-[#f2f2ec]/90 hover:text-[#f2f2ec] hover:bg-sidebar-hover transition-colors cursor-pointer group"
             title={collapsed && !isMobileOpen ? 'Profil Saya' : undefined}
           >
-            <div className="w-8 h-8 rounded-full bg-ink-soft text-lime flex items-center justify-center font-bold text-xs shrink-0 group-hover:bg-lime group-hover:text-ink transition-colors">
+            <div className="w-8 h-8 rounded-full bg-sidebar-hover text-lime flex items-center justify-center font-bold text-xs shrink-0 group-hover:bg-lime group-hover:text-ink-fixed transition-colors">
               <User className="w-4 h-4" />
             </div>
             {(!collapsed || isMobileOpen) && (
               <div className="text-left truncate flex-1 min-w-0">
-                <span className="font-semibold text-white block text-xs truncate">
+                <span className="font-semibold text-[#f2f2ec] block text-xs truncate">
                   Profil Saya
                 </span>
-                <span className="text-xs text-white/75 block truncate">
+                <span className="text-xs text-[#a8a8bd] block truncate">
                   {getRoleName(user?.role)}
                 </span>
               </div>
@@ -363,10 +365,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
               onOpenLogout();
               if (isMobileOpen) setIsMobileOpen(false);
             }}
-            className="w-full flex items-center gap-3 px-2.5 py-2 rounded-full text-sm text-peach hover:bg-peach hover:text-peach-deep transition-colors cursor-pointer group"
+            className="w-full flex items-center gap-3 px-2.5 py-2 rounded-full text-sm text-[#fdba8c] hover:bg-[#fdba8c]/15 hover:text-[#fdba8c] transition-colors cursor-pointer group"
             title={collapsed && !isMobileOpen ? 'Keluar' : undefined}
           >
-            <div className="w-8 h-8 rounded-full bg-ink-soft text-peach flex items-center justify-center font-bold text-xs shrink-0 group-hover:bg-peach-deep group-hover:text-white transition-colors">
+            <div className="w-8 h-8 rounded-full bg-sidebar-hover text-[#fdba8c] flex items-center justify-center font-bold text-xs shrink-0 group-hover:bg-[#fdba8c] group-hover:text-ink-fixed transition-colors">
               <LogOut className="w-4 h-4" />
             </div>
             {(!collapsed || isMobileOpen) && (

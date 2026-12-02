@@ -162,11 +162,11 @@ export const ReportsPage: React.FC = () => {
       {/* Top Header */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-ink">
+          <h1 className="text-xl sm:text-2xl font-bold text-text">
             Laporan Administrasi & Rekapitulasi Persuratan
           </h1>
           <div className="flex flex-wrap items-center gap-2 mt-1">
-            <p className="text-xs sm:text-sm text-ink/75">
+            <p className="text-xs sm:text-sm text-muted">
               Rekapitulasi berkala surat masuk, surat keluar, disposisi, dan evaluasi tata naskah dinas.
             </p>
             <HelperTooltip
@@ -177,21 +177,21 @@ export const ReportsPage: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex items-center gap-2 bg-white rounded-full px-4 py-2">
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-surface border border-border rounded-2xl sm:rounded-full px-3.5 sm:px-4 py-2 w-full sm:w-auto">
             <input
               type="date"
               value={dateFrom}
               onChange={e => setDateFrom(e.target.value)}
               aria-label="Tanggal mulai laporan"
-              className="text-xs text-ink font-semibold bg-transparent focus:outline-none"
+              className="flex-1 min-w-[125px] sm:flex-none text-xs text-text font-semibold bg-transparent focus:outline-none"
             />
-            <span className="text-xs text-ink/60">s/d</span>
+            <span className="text-xs text-muted">s/d</span>
             <input
               type="date"
               value={dateTo}
               onChange={e => setDateTo(e.target.value)}
               aria-label="Tanggal akhir laporan"
-              className="text-xs text-ink font-semibold bg-transparent focus:outline-none"
+              className="flex-1 min-w-[125px] sm:flex-none text-xs text-text font-semibold bg-transparent focus:outline-none"
             />
           </div>
 
@@ -199,7 +199,7 @@ export const ReportsPage: React.FC = () => {
             <button
               type="button"
               onClick={resetDateFilter}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white hover:bg-ink/10 text-ink text-xs font-semibold cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-surface border border-border hover:bg-surface-raised text-text text-xs font-semibold cursor-pointer transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Filter</span>
@@ -212,22 +212,22 @@ export const ReportsPage: React.FC = () => {
               onClick={() => setShowExportMenu(!showExportMenu)}
               disabled={exporting || loading}
               aria-expanded={showExportMenu}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ink hover:bg-ink-soft text-white text-xs font-semibold transition-colors cursor-pointer shrink-0 disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-text text-xs font-semibold transition-colors cursor-pointer shrink-0 disabled:opacity-50"
             >
-              <Download className="w-3.5 h-3.5 text-lime" />
+              <Download className="w-3.5 h-3.5" />
               <span>{exporting ? 'Mengekspor...' : 'Ekspor Laporan'}</span>
               <ChevronDown className="w-3.5 h-3.5 opacity-80" />
             </button>
 
             {showExportMenu && (
-              <div className="absolute right-0 mt-2 w-56 bg-white rounded-[1.25rem] ring-1 ring-ink/10 shadow-lg py-2 z-30">
-                <div className="px-4 py-1.5 text-xs font-bold text-ink/65">
+              <div className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-56 max-w-[calc(100vw-2rem)] bg-surface border border-border rounded-[1.25rem] shadow-lg py-2 z-30">
+                <div className="px-4 py-1.5 text-xs font-bold text-muted">
                   Pilih format unduhan
                 </div>
                 <button
                   type="button"
                   onClick={handleExportExcel}
-                  className="w-full flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-ink hover:bg-canvas transition-colors text-left cursor-pointer"
+                  className="w-full flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-text hover:bg-surface-raised transition-colors text-left cursor-pointer"
                 >
                   <FileSpreadsheet className="w-4 h-4 text-lime-deep" />
                   <span>Unduh Excel (.xlsx)</span>
@@ -235,7 +235,7 @@ export const ReportsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleExportPDF}
-                  className="w-full flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-ink hover:bg-canvas transition-colors text-left cursor-pointer"
+                  className="w-full flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-text hover:bg-surface-raised transition-colors text-left cursor-pointer"
                 >
                   <FileDown className="w-4 h-4 text-peach-deep" />
                   <span>Unduh PDF Buku Agenda</span>
@@ -247,14 +247,14 @@ export const ReportsPage: React.FC = () => {
       </div>
 
       {/* Tabs Header */}
-      <div className="bg-white rounded-[1.5rem] p-2 flex items-center gap-1.5 text-xs font-semibold overflow-x-auto">
+      <div className="bg-surface border border-border rounded-[1.5rem] p-2 flex items-center gap-1.5 text-xs font-semibold overflow-x-auto">
         <button
           type="button"
           onClick={() => setActiveTab('rekap_masuk')}
           className={`px-4 py-2 rounded-full whitespace-nowrap transition-colors cursor-pointer ${
             activeTab === 'rekap_masuk'
-              ? 'bg-ink text-white'
-              : 'text-ink/75 hover:text-ink hover:bg-canvas'
+              ? 'bg-lime text-ink-fixed font-bold'
+              : 'text-muted hover:text-text hover:bg-surface-raised'
           }`}
         >
           Rekap Surat Masuk ({totalIn})
@@ -264,8 +264,8 @@ export const ReportsPage: React.FC = () => {
           onClick={() => setActiveTab('rekap_keluar')}
           className={`px-4 py-2 rounded-full whitespace-nowrap transition-colors cursor-pointer ${
             activeTab === 'rekap_keluar'
-              ? 'bg-ink text-white'
-              : 'text-ink/75 hover:text-ink hover:bg-canvas'
+              ? 'bg-lime text-ink-fixed font-bold'
+              : 'text-muted hover:text-text hover:bg-surface-raised'
           }`}
         >
           Rekap Surat Keluar ({totalOut})
@@ -275,8 +275,8 @@ export const ReportsPage: React.FC = () => {
           onClick={() => setActiveTab('jenis')}
           className={`px-4 py-2 rounded-full whitespace-nowrap transition-colors cursor-pointer ${
             activeTab === 'jenis'
-              ? 'bg-ink text-white'
-              : 'text-ink/75 hover:text-ink hover:bg-canvas'
+              ? 'bg-lime text-ink-fixed font-bold'
+              : 'text-muted hover:text-text hover:bg-surface-raised'
           }`}
         >
           Klasifikasi & Jenis Surat
@@ -286,8 +286,8 @@ export const ReportsPage: React.FC = () => {
           onClick={() => setActiveTab('status')}
           className={`px-4 py-2 rounded-full whitespace-nowrap transition-colors cursor-pointer ${
             activeTab === 'status'
-              ? 'bg-ink text-white'
-              : 'text-ink/75 hover:text-ink hover:bg-canvas'
+              ? 'bg-lime text-ink-fixed font-bold'
+              : 'text-muted hover:text-text hover:bg-surface-raised'
           }`}
         >
           Analisis Status & Tindak Lanjut
@@ -297,8 +297,8 @@ export const ReportsPage: React.FC = () => {
           onClick={() => setActiveTab('disposisi')}
           className={`px-4 py-2 rounded-full whitespace-nowrap transition-colors cursor-pointer ${
             activeTab === 'disposisi'
-              ? 'bg-ink text-white'
-              : 'text-ink/75 hover:text-ink hover:bg-canvas'
+              ? 'bg-lime text-ink-fixed font-bold'
+              : 'text-muted hover:text-text hover:bg-surface-raised'
           }`}
         >
           Rekap Disposisi ({filteredDispositions.length})
@@ -308,8 +308,8 @@ export const ReportsPage: React.FC = () => {
           onClick={() => setActiveTab('persetujuan')}
           className={`px-4 py-2 rounded-full whitespace-nowrap transition-colors cursor-pointer ${
             activeTab === 'persetujuan'
-              ? 'bg-ink text-white'
-              : 'text-ink/75 hover:text-ink hover:bg-canvas'
+              ? 'bg-lime text-ink-fixed font-bold'
+              : 'text-muted hover:text-text hover:bg-surface-raised'
           }`}
         >
           Persetujuan & Tanda Tangan
@@ -321,12 +321,12 @@ export const ReportsPage: React.FC = () => {
         <StatCardSkeleton count={4} />
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-          <div className="bg-white rounded-[1.5rem] p-5">
-            <div className="flex items-center gap-2 text-xs font-semibold text-ink/75">
-              <span className="w-2.5 h-2.5 rounded-full bg-sky" />
+          <div className="bg-surface border border-border rounded-[1.5rem] p-5">
+            <div className="flex items-center gap-2 text-xs font-semibold text-muted">
+              <span className="w-2.5 h-2.5 rounded-full bg-sky-deep" />
               <span>Surat Masuk</span>
             </div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-ink mt-2">
+            <div className="text-2xl sm:text-3xl font-extrabold text-text mt-2">
               {totalIn}
             </div>
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-lime-deep bg-lime-soft px-3 py-1 rounded-full mt-3">
@@ -335,12 +335,12 @@ export const ReportsPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-white rounded-[1.5rem] p-5">
-            <div className="flex items-center gap-2 text-xs font-semibold text-ink/75">
+          <div className="bg-surface border border-border rounded-[1.5rem] p-5">
+            <div className="flex items-center gap-2 text-xs font-semibold text-muted">
               <span className="w-2.5 h-2.5 rounded-full bg-lime" />
               <span>Surat Keluar</span>
             </div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-ink mt-2">
+            <div className="text-2xl sm:text-3xl font-extrabold text-text mt-2">
               {totalOut}
             </div>
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-lime-deep bg-lime-soft px-3 py-1 rounded-full mt-3">
@@ -349,12 +349,12 @@ export const ReportsPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-white rounded-[1.5rem] p-5">
-            <div className="flex items-center gap-2 text-xs font-semibold text-ink/75">
+          <div className="bg-surface border border-border rounded-[1.5rem] p-5">
+            <div className="flex items-center gap-2 text-xs font-semibold text-muted">
               <span className="w-2.5 h-2.5 rounded-full bg-lilac-deep" />
               <span>Disposisi Pimpinan</span>
             </div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-ink mt-2">
+            <div className="text-2xl sm:text-3xl font-extrabold text-text mt-2">
               {filteredDispositions.length}
             </div>
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-lilac-deep bg-lilac px-3 py-1 rounded-full mt-3">
@@ -363,15 +363,15 @@ export const ReportsPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-white rounded-[1.5rem] p-5">
-            <div className="flex items-center gap-2 text-xs font-semibold text-ink/75">
+          <div className="bg-surface border border-border rounded-[1.5rem] p-5">
+            <div className="flex items-center gap-2 text-xs font-semibold text-muted">
               <span className="w-2.5 h-2.5 rounded-full bg-peach-deep" />
               <span>Klasifikasi Terdaftar</span>
             </div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-ink mt-2">
+            <div className="text-2xl sm:text-3xl font-extrabold text-text mt-2">
               {letterTypes.length}
             </div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink bg-canvas px-3 py-1 rounded-full mt-3">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-text bg-surface-raised border border-border px-3 py-1 rounded-full mt-3">
               <span>Standar Naskah Dinas Sekolah</span>
             </div>
           </div>
@@ -379,7 +379,7 @@ export const ReportsPage: React.FC = () => {
       )}
 
       {/* Tab Specific Content Table */}
-      <div className="bg-white rounded-[1.5rem] overflow-hidden p-5 sm:p-6">
+      <div className="bg-surface border border-border rounded-[1.5rem] overflow-hidden p-5 sm:p-6">
         {loading ? (
           <TableSkeleton rows={5} cols={6} />
         ) : (
@@ -387,11 +387,11 @@ export const ReportsPage: React.FC = () => {
             {activeTab === 'rekap_masuk' && (
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-sm font-bold text-ink">Buku Agenda Rekapitulasi Surat Masuk</h3>
+                  <h3 className="text-sm font-bold text-text">Buku Agenda Rekapitulasi Surat Masuk</h3>
                   <button
                     type="button"
                     onClick={handleExportExcel}
-                    className="px-4 py-2 rounded-full bg-canvas text-ink hover:bg-ink hover:text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
+                    className="px-4 py-2 rounded-full bg-surface-raised border border-border text-text hover:bg-btn-primary hover:text-btn-primary-text text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
                   >
                     <FileSpreadsheet className="w-3.5 h-3.5" />
                     <span>Unduh XLSX</span>
@@ -409,7 +409,7 @@ export const ReportsPage: React.FC = () => {
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs border-collapse">
                       <thead>
-                        <tr className="bg-canvas text-ink/75 font-semibold">
+                        <tr className="bg-surface-raised text-muted font-semibold border-b border-border">
                           <th className="py-3 px-4 rounded-l-xl">No. Agenda</th>
                           <th className="py-3 px-4">Nomor Surat Asal</th>
                           <th className="py-3 px-4">Pengirim</th>
@@ -418,16 +418,16 @@ export const ReportsPage: React.FC = () => {
                           <th className="py-3 px-4 rounded-r-xl">Status</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-canvas">
+                      <tbody className="divide-y divide-border">
                         {filteredIncoming.map(l => (
-                          <tr key={l.id} className="hover:bg-canvas/55 transition-colors">
-                            <td className="py-3 px-4 font-mono font-bold text-ink">{l.agenda_number}</td>
-                            <td className="py-3 px-4 font-mono text-ink/80">{l.letter_number}</td>
-                            <td className="py-3 px-4 font-semibold text-ink">{l.sender_name}</td>
-                            <td className="py-3 px-4 text-ink/80 max-w-xs truncate">{l.subject}</td>
-                            <td className="py-3 px-4 text-ink/70 whitespace-nowrap">{formatDateIndo(l.received_date)}</td>
+                          <tr key={l.id} className="hover:bg-surface-raised/60 transition-colors">
+                            <td className="py-3 px-4 font-mono font-bold text-text">{l.agenda_number}</td>
+                            <td className="py-3 px-4 font-mono text-muted">{l.letter_number}</td>
+                            <td className="py-3 px-4 font-semibold text-text">{l.sender_name}</td>
+                            <td className="py-3 px-4 text-muted max-w-xs truncate">{l.subject}</td>
+                            <td className="py-3 px-4 text-muted whitespace-nowrap">{formatDateIndo(l.received_date)}</td>
                             <td className="py-3 px-4 whitespace-nowrap">
-                              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-sky text-ink capitalize">
+                              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-sky text-sky-deep capitalize">
                                 {l.status.replace(/_/g, ' ')}
                               </span>
                             </td>
@@ -443,11 +443,11 @@ export const ReportsPage: React.FC = () => {
             {activeTab === 'rekap_keluar' && (
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-sm font-bold text-ink">Buku Agenda Rekapitulasi Surat Keluar</h3>
+                  <h3 className="text-sm font-bold text-text">Buku Agenda Rekapitulasi Surat Keluar</h3>
                   <button
                     type="button"
                     onClick={handleExportExcel}
-                    className="px-4 py-2 rounded-full bg-canvas text-ink hover:bg-ink hover:text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
+                    className="px-4 py-2 rounded-full bg-surface-raised border border-border text-text hover:bg-btn-primary hover:text-btn-primary-text text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
                   >
                     <FileSpreadsheet className="w-3.5 h-3.5" />
                     <span>Unduh XLSX</span>
@@ -465,7 +465,7 @@ export const ReportsPage: React.FC = () => {
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs border-collapse">
                       <thead>
-                        <tr className="bg-canvas text-ink/75 font-semibold">
+                        <tr className="bg-surface-raised text-muted font-semibold border-b border-border">
                           <th className="py-3 px-4 rounded-l-xl">No. Surat Resmi</th>
                           <th className="py-3 px-4">Draft Nomor</th>
                           <th className="py-3 px-4">Tujuan / Penerima</th>
@@ -474,14 +474,14 @@ export const ReportsPage: React.FC = () => {
                           <th className="py-3 px-4 rounded-r-xl">Status</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-canvas">
+                      <tbody className="divide-y divide-border">
                         {filteredOutgoing.map(l => (
-                          <tr key={l.id} className="hover:bg-canvas/55 transition-colors">
-                            <td className="py-3 px-4 font-mono font-bold text-ink">{l.reference_number || '-'}</td>
-                            <td className="py-3 px-4 font-mono text-ink/80">{l.draft_number}</td>
-                            <td className="py-3 px-4 font-semibold text-ink">{l.recipient_name}</td>
-                            <td className="py-3 px-4 text-ink/80 max-w-xs truncate">{l.subject}</td>
-                            <td className="py-3 px-4 text-ink/70 whitespace-nowrap">{l.issued_date ? formatDateIndo(l.issued_date) : '-'}</td>
+                          <tr key={l.id} className="hover:bg-surface-raised/60 transition-colors">
+                            <td className="py-3 px-4 font-mono font-bold text-text">{l.reference_number || '-'}</td>
+                            <td className="py-3 px-4 font-mono text-muted">{l.draft_number}</td>
+                            <td className="py-3 px-4 font-semibold text-text">{l.recipient_name}</td>
+                            <td className="py-3 px-4 text-muted max-w-xs truncate">{l.subject}</td>
+                            <td className="py-3 px-4 text-muted whitespace-nowrap">{l.issued_date ? formatDateIndo(l.issued_date) : '-'}</td>
                             <td className="py-3 px-4 whitespace-nowrap">
                               <span className="px-3 py-1 rounded-full text-xs font-semibold bg-lime-soft text-lime-deep capitalize">
                                 {l.status.replace(/_/g, ' ')}
@@ -498,21 +498,21 @@ export const ReportsPage: React.FC = () => {
 
             {activeTab === 'jenis' && (
               <div className="space-y-4">
-                <h3 className="text-sm font-bold text-ink">Klasifikasi & Pola Surat Dinas Sekolah</h3>
+                <h3 className="text-sm font-bold text-text">Klasifikasi & Pola Surat Dinas Sekolah</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                   {letterTypes.map(t => {
                     const countIn = filteredIncoming.filter(l => l.letter_type_id === t.id).length;
                     const countOut = filteredOutgoing.filter(l => l.letter_type_id === t.id).length;
                     return (
-                      <div key={t.id} className="p-4 rounded-[1.25rem] bg-canvas space-y-2">
+                      <div key={t.id} className="p-4 rounded-[1.25rem] bg-surface-raised border border-border space-y-2">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-bold text-ink text-xs sm:text-sm">{t.name}</span>
-                          <span className="font-mono text-xs font-bold px-2.5 py-0.5 bg-ink text-lime rounded-full shrink-0">
+                          <span className="font-bold text-text text-xs sm:text-sm">{t.name}</span>
+                          <span className="font-mono text-xs font-bold px-2.5 py-0.5 bg-lime text-ink-fixed rounded-full shrink-0">
                             {t.code}
                           </span>
                         </div>
-                        <p className="text-xs text-ink/75 leading-snug">{t.description}</p>
-                        <div className="pt-2 border-t border-ink/10 flex items-center justify-between text-xs text-ink font-semibold">
+                        <p className="text-xs text-muted leading-snug">{t.description}</p>
+                        <div className="pt-2 border-t border-border flex items-center justify-between text-xs text-text font-semibold">
                           <span>Surat Masuk: {countIn}</span>
                           <span>Surat Keluar: {countOut}</span>
                         </div>
@@ -525,36 +525,36 @@ export const ReportsPage: React.FC = () => {
 
             {activeTab === 'status' && (
               <div className="space-y-4">
-                <h3 className="text-sm font-bold text-ink">Matriks Status Tindak Lanjut Persuratan</h3>
+                <h3 className="text-sm font-bold text-text">Matriks Status Tindak Lanjut Persuratan</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-5 rounded-[1.25rem] bg-canvas space-y-2.5">
-                    <span className="font-bold text-ink text-xs block border-b border-ink/10 pb-2">
+                  <div className="p-5 rounded-[1.25rem] bg-surface-raised border border-border space-y-2.5">
+                    <span className="font-bold text-text text-xs block border-b border-border pb-2">
                       Surat Masuk Berdasarkan Status
                     </span>
                     <div className="space-y-1.5 text-xs">
                       {['baru_diterima', 'menunggu_disposisi', 'didisposisikan', 'sedang_ditindaklanjuti', 'selesai'].map(st => {
                         const cnt = filteredIncoming.filter(l => l.status === st).length;
                         return (
-                          <div key={st} className="flex justify-between py-1.5 border-b border-ink/10 last:border-b-0 text-ink/80">
+                          <div key={st} className="flex justify-between py-1.5 border-b border-border last:border-b-0 text-muted">
                             <span className="capitalize">{st.replace(/_/g, ' ')}</span>
-                            <strong className="text-ink">{cnt} surat</strong>
+                            <strong className="text-text">{cnt} surat</strong>
                           </div>
                         );
                       })}
                     </div>
                   </div>
 
-                  <div className="p-5 rounded-[1.25rem] bg-canvas space-y-2.5">
-                    <span className="font-bold text-ink text-xs block border-b border-ink/10 pb-2">
+                  <div className="p-5 rounded-[1.25rem] bg-surface-raised border border-border space-y-2.5">
+                    <span className="font-bold text-text text-xs block border-b border-border pb-2">
                       Surat Keluar Berdasarkan Status
                     </span>
                     <div className="space-y-1.5 text-xs">
                       {['draft', 'diajukan', 'diperiksa_tu', 'menunggu_persetujuan', 'disetujui', 'diterbitkan', 'perlu_revisi'].map(st => {
                         const cnt = filteredOutgoing.filter(l => l.status === st).length;
                         return (
-                          <div key={st} className="flex justify-between py-1.5 border-b border-ink/10 last:border-b-0 text-ink/80">
+                          <div key={st} className="flex justify-between py-1.5 border-b border-border last:border-b-0 text-muted">
                             <span className="capitalize">{st.replace(/_/g, ' ')}</span>
-                            <strong className="text-ink">{cnt} surat</strong>
+                            <strong className="text-text">{cnt} surat</strong>
                           </div>
                         );
                       })}
@@ -567,11 +567,11 @@ export const ReportsPage: React.FC = () => {
             {activeTab === 'disposisi' && (
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-sm font-bold text-ink">Rekapitulasi Lembar Disposisi Kepala Sekolah</h3>
+                  <h3 className="text-sm font-bold text-text">Rekapitulasi Lembar Disposisi Kepala Sekolah</h3>
                   <button
                     type="button"
                     onClick={handleExportExcel}
-                    className="px-4 py-2 rounded-full bg-canvas text-ink hover:bg-ink hover:text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
+                    className="px-4 py-2 rounded-full bg-surface-raised border border-border text-text hover:bg-btn-primary hover:text-btn-primary-text text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
                   >
                     <FileSpreadsheet className="w-3.5 h-3.5" />
                     <span>Unduh XLSX</span>
@@ -589,7 +589,7 @@ export const ReportsPage: React.FC = () => {
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs border-collapse">
                       <thead>
-                        <tr className="bg-canvas text-ink/75 font-semibold">
+                        <tr className="bg-surface-raised text-muted font-semibold border-b border-border">
                           <th className="py-3 px-4 rounded-l-xl">ID Disposisi</th>
                           <th className="py-3 px-4">Surat Masuk</th>
                           <th className="py-3 px-4">Instruksi Pimpinan</th>
@@ -598,16 +598,16 @@ export const ReportsPage: React.FC = () => {
                           <th className="py-3 px-4 rounded-r-xl">Status</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-canvas">
+                      <tbody className="divide-y divide-border">
                         {filteredDispositions.map(d => (
-                          <tr key={d.id} className="hover:bg-canvas/55 transition-colors">
-                            <td className="py-3 px-4 font-mono font-bold text-ink">{d.id}</td>
-                            <td className="py-3 px-4 max-w-xs truncate text-ink">{d.incoming_letter?.subject || '-'}</td>
-                            <td className="py-3 px-4 max-w-xs truncate text-ink/80">{d.instruction}</td>
-                            <td className="py-3 px-4 font-semibold text-ink">
+                          <tr key={d.id} className="hover:bg-surface-raised/60 transition-colors">
+                            <td className="py-3 px-4 font-mono font-bold text-text">{d.id}</td>
+                            <td className="py-3 px-4 max-w-xs truncate text-text">{d.incoming_letter?.subject || '-'}</td>
+                            <td className="py-3 px-4 max-w-xs truncate text-muted">{d.instruction}</td>
+                            <td className="py-3 px-4 font-semibold text-text">
                               {(d.recipients || []).map(r => r.user?.full_name || r.recipient_role).join(', ')}
                             </td>
-                            <td className="py-3 px-4 text-ink/70 whitespace-nowrap">{d.deadline ? formatDateIndo(d.deadline) : '-'}</td>
+                            <td className="py-3 px-4 text-muted whitespace-nowrap">{d.deadline ? formatDateIndo(d.deadline) : '-'}</td>
                             <td className="py-3 px-4 whitespace-nowrap">
                               <span className="px-3 py-1 rounded-full text-xs font-semibold bg-lilac text-lilac-deep capitalize">
                                 {d.status.replace(/_/g, ' ')}
@@ -624,7 +624,7 @@ export const ReportsPage: React.FC = () => {
 
             {activeTab === 'persetujuan' && (
               <div className="space-y-4">
-                <h3 className="text-sm font-bold text-ink">Rekapitulasi Persetujuan & Penandatanganan</h3>
+                <h3 className="text-sm font-bold text-text">Rekapitulasi Persetujuan & Penandatanganan</h3>
                 {filteredOutgoing.length === 0 ? (
                   <EmptyState
                     icon={FileText}
@@ -637,7 +637,7 @@ export const ReportsPage: React.FC = () => {
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs border-collapse">
                       <thead>
-                        <tr className="bg-canvas text-ink/75 font-semibold">
+                        <tr className="bg-surface-raised text-muted font-semibold border-b border-border">
                           <th className="py-3 px-4 rounded-l-xl">No. Draft</th>
                           <th className="py-3 px-4">Perihal</th>
                           <th className="py-3 px-4">Pengaju</th>
@@ -646,13 +646,13 @@ export const ReportsPage: React.FC = () => {
                           <th className="py-3 px-4 rounded-r-xl">Status</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-canvas">
+                      <tbody className="divide-y divide-border">
                         {filteredOutgoing.map(l => (
-                          <tr key={l.id} className="hover:bg-canvas/55 transition-colors">
-                            <td className="py-3 px-4 font-mono font-bold text-ink">{l.draft_number}</td>
-                            <td className="py-3 px-4 font-semibold text-ink">{l.subject}</td>
-                            <td className="py-3 px-4 text-ink/80">{l.creator?.full_name || 'Staf'}</td>
-                            <td className="py-3 px-4 text-ink/80">
+                          <tr key={l.id} className="hover:bg-surface-raised/60 transition-colors">
+                            <td className="py-3 px-4 font-mono font-bold text-text">{l.draft_number}</td>
+                            <td className="py-3 px-4 font-semibold text-text">{l.subject}</td>
+                            <td className="py-3 px-4 text-muted">{l.creator?.full_name || 'Staf'}</td>
+                            <td className="py-3 px-4 text-muted">
                               {l.approver?.full_name ||
                                 (l.status === 'disetujui' || l.status === 'diterbitkan'
                                   ? settings?.principal_name || 'Kepala Sekolah'
@@ -660,7 +660,7 @@ export const ReportsPage: React.FC = () => {
                             </td>
                             <td className="py-3 px-4 font-mono font-bold text-lilac-deep">{l.reference_number || '-'}</td>
                             <td className="py-3 px-4 whitespace-nowrap">
-                              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-canvas text-ink capitalize">
+                              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-surface-raised border border-border text-text capitalize">
                                 {l.status.replace(/_/g, ' ')}
                               </span>
                             </td>

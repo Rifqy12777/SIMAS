@@ -50,7 +50,7 @@ export const WorkflowStepper: React.FC<WorkflowStepperProps> = ({ status, compac
         isCompleted,
         isCurrent,
         circleClass: 'bg-lime-soft text-lime-deep',
-        titleClass: 'text-ink font-semibold'
+        titleClass: 'text-text font-semibold'
       };
     }
 
@@ -66,16 +66,16 @@ export const WorkflowStepper: React.FC<WorkflowStepperProps> = ({ status, compac
       return {
         isCompleted,
         isCurrent,
-        circleClass: 'bg-ink text-lime',
-        titleClass: 'text-ink font-bold'
+        circleClass: 'bg-btn-primary text-btn-primary-text',
+        titleClass: 'text-text font-bold'
       };
     }
 
     return {
       isCompleted,
       isCurrent,
-      circleClass: 'bg-canvas text-ink/70',
-      titleClass: 'text-ink/75 font-medium'
+      circleClass: 'bg-surface-raised border border-border text-muted',
+      titleClass: 'text-muted font-medium'
     };
   };
 
@@ -92,7 +92,7 @@ export const WorkflowStepper: React.FC<WorkflowStepperProps> = ({ status, compac
               {idx < STEPS.length - 1 && (
                 <div
                   className={`absolute top-4 left-[58%] w-[84%] h-0.5 rounded-full ${
-                    currentIdx > idx ? 'bg-lime-deep/60' : 'bg-ink/15'
+                    currentIdx > idx ? 'bg-lime-deep/60' : 'bg-border'
                   }`}
                   aria-hidden="true"
                 />
@@ -112,7 +112,7 @@ export const WorkflowStepper: React.FC<WorkflowStepperProps> = ({ status, compac
               </div>
               <span className={`mt-1.5 text-xs leading-tight ${titleClass}`}>{step.label}</span>
               {!compact && (
-                <span className="text-xs text-ink/70 hidden md:block mt-0.5">{step.hint}</span>
+                <span className="text-xs text-muted hidden md:block mt-0.5">{step.hint}</span>
               )}
             </div>
           );
@@ -130,7 +130,7 @@ export const WorkflowStepper: React.FC<WorkflowStepperProps> = ({ status, compac
               {idx < STEPS.length - 1 && (
                 <div
                   className={`absolute left-4 top-8 bottom-0 w-0.5 -translate-x-1/2 ${
-                    currentIdx > idx ? 'bg-lime-deep/60' : 'bg-ink/15'
+                    currentIdx > idx ? 'bg-lime-deep/60' : 'bg-border'
                   }`}
                   aria-hidden="true"
                 />
@@ -150,7 +150,7 @@ export const WorkflowStepper: React.FC<WorkflowStepperProps> = ({ status, compac
               </div>
               <div className="pt-1 min-w-0">
                 <span className={`text-xs block leading-tight ${titleClass}`}>{step.label}</span>
-                {!compact && <span className="text-xs text-ink/70 block mt-0.5">{step.hint}</span>}
+                {!compact && <span className="text-xs text-muted block mt-0.5">{step.hint}</span>}
               </div>
             </div>
           );

@@ -60,17 +60,17 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     <ToastContext.Provider value={{ showToast, success, error, info, warning }}>
       {children}
       {/* Toast Notification Container */}
-      <div className="fixed top-5 right-5 z-[9999] flex flex-col gap-2.5 max-w-md w-full px-4 sm:px-0 pointer-events-none">
+      <div className="fixed top-3 inset-x-3 sm:inset-x-auto sm:top-5 sm:right-5 z-[9999] flex flex-col gap-2.5 sm:max-w-md sm:w-full pointer-events-none">
         {toasts.map(t => (
           <div
             key={t.id}
             role="status"
-            className={`pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-full shadow-lg transition-transform duration-200 ${
+            className={`pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl sm:rounded-full shadow-lg border transition-transform duration-200 ${
               t.type === 'success'
-                ? 'bg-lime-soft text-lime-deep'
+                ? 'bg-toast-success text-lime-deep border-lime-deep/25'
                 : t.type === 'error' || t.type === 'warning'
-                ? 'bg-peach text-peach-deep'
-                : 'bg-lilac text-lilac-deep'
+                ? 'bg-toast-error text-peach-deep border-peach-deep/25'
+                : 'bg-toast-info text-lilac-deep border-lilac-deep/25'
             }`}
           >
             <div className="shrink-0">

@@ -145,11 +145,11 @@ export const ArchivesPage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-ink">
+          <h1 className="text-xl sm:text-2xl font-bold text-text">
             Arsip Dokumen & Naskah Digital
           </h1>
           <div className="flex flex-wrap items-center gap-2 mt-1">
-            <p className="text-xs sm:text-sm text-ink/75">
+            <p className="text-xs sm:text-sm text-muted">
               Penyimpanan terpusat dokumen persuratan sekolah dengan retensi data terintegrasi ({filteredArchives.length} berkas).
             </p>
             <HelperTooltip
@@ -175,29 +175,29 @@ export const ArchivesPage: React.FC = () => {
             }
           }}
           disabled={filteredArchives.length === 0}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white hover:bg-ink hover:text-white text-ink text-xs font-semibold transition-colors cursor-pointer shrink-0 disabled:opacity-50 self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface border border-border hover:bg-surface-raised text-text text-xs font-semibold transition-colors cursor-pointer shrink-0 disabled:opacity-50 self-start sm:self-auto"
         >
-          <Download className="w-4 h-4" />
+          <Download className="w-4 h-4 text-lime-deep" />
           <span>Ekspor Rekap Arsip (.xlsx)</span>
         </button>
       </div>
 
       {/* Filter Strip */}
-      <div className="bg-white rounded-[1.5rem] p-4 space-y-3">
+      <div className="bg-surface border border-border rounded-[1.5rem] p-4 space-y-3">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="relative flex-1 min-w-[220px]">
-            <Search className="w-4 h-4 text-ink/55 absolute left-4 top-1/2 -translate-y-1/2" />
+          <div className="relative w-full sm:flex-1 sm:min-w-[220px]">
+            <Search className="w-4 h-4 text-muted absolute left-4 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Cari nomor agenda, nomor surat, perihal, atau instansi..."
               aria-label="Cari dokumen arsip"
-              className="w-full pl-10 pr-4 py-2.5 text-xs rounded-full bg-canvas text-ink border border-transparent focus:bg-white focus:outline-none focus:border-lilac-deep"
+              className="w-full pl-10 pr-4 py-2.5 text-xs rounded-full bg-surface-raised text-text placeholder:text-muted/70 border border-border focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
             />
           </div>
 
-          <div className="relative min-w-[150px]">
+          <div className="relative w-full sm:w-auto sm:min-w-[150px]">
             <select
               value={typeFilter}
               onChange={e => {
@@ -205,16 +205,16 @@ export const ArchivesPage: React.FC = () => {
                 setCurrentPage(1);
               }}
               aria-label="Filter tipe arsip"
-              className="w-full appearance-none pl-4 pr-9 py-2.5 text-xs rounded-full bg-canvas text-ink font-semibold border border-transparent focus:bg-white focus:outline-none focus:border-lilac-deep"
+              className="w-full appearance-none pl-4 pr-9 py-2.5 text-xs rounded-full bg-surface-raised text-text font-semibold border border-border focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors cursor-pointer"
             >
               <option value="all">Semua Arsip</option>
               <option value="masuk">Surat Masuk</option>
               <option value="keluar">Surat Keluar</option>
             </select>
-            <ChevronDown className="w-3.5 h-3.5 text-ink/60 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <ChevronDown className="w-3.5 h-3.5 text-muted absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
 
-          <div className="relative min-w-[135px]">
+          <div className="relative w-full sm:w-auto sm:min-w-[135px]">
             <select
               value={yearFilter}
               onChange={e => {
@@ -222,7 +222,7 @@ export const ArchivesPage: React.FC = () => {
                 setCurrentPage(1);
               }}
               aria-label="Filter tahun arsip"
-              className="w-full appearance-none pl-4 pr-9 py-2.5 text-xs rounded-full bg-canvas text-ink font-semibold border border-transparent focus:bg-white focus:outline-none focus:border-lilac-deep"
+              className="w-full appearance-none pl-4 pr-9 py-2.5 text-xs rounded-full bg-surface-raised text-text font-semibold border border-border focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors cursor-pointer"
             >
               <option value="all">Semua Tahun</option>
               {availableYears.map(yr => (
@@ -231,10 +231,10 @@ export const ArchivesPage: React.FC = () => {
                 </option>
               ))}
             </select>
-            <ChevronDown className="w-3.5 h-3.5 text-ink/60 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <ChevronDown className="w-3.5 h-3.5 text-muted absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto">
             <input
               type="date"
               value={dateFrom}
@@ -243,9 +243,9 @@ export const ArchivesPage: React.FC = () => {
                 setCurrentPage(1);
               }}
               aria-label="Tanggal mulai arsip"
-              className="px-3.5 py-2 text-xs rounded-full bg-canvas text-ink border border-transparent focus:bg-white focus:outline-none focus:border-lilac-deep"
+              className="flex-1 min-w-[130px] sm:flex-none px-3.5 py-2 text-xs rounded-full bg-surface-raised text-text border border-border focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
             />
-            <span className="text-xs text-ink/65">s/d</span>
+            <span className="text-xs text-muted">s/d</span>
             <input
               type="date"
               value={dateTo}
@@ -254,7 +254,7 @@ export const ArchivesPage: React.FC = () => {
                 setCurrentPage(1);
               }}
               aria-label="Tanggal akhir arsip"
-              className="px-3.5 py-2 text-xs rounded-full bg-canvas text-ink border border-transparent focus:bg-white focus:outline-none focus:border-lilac-deep"
+              className="flex-1 min-w-[130px] sm:flex-none px-3.5 py-2 text-xs rounded-full bg-surface-raised text-text border border-border focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
             />
           </div>
 
@@ -262,7 +262,7 @@ export const ArchivesPage: React.FC = () => {
             <button
               type="button"
               onClick={handleResetFilters}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-canvas text-ink hover:bg-ink/10 text-xs font-semibold cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text hover:bg-panel text-xs font-semibold cursor-pointer transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Filter</span>
@@ -294,44 +294,44 @@ export const ArchivesPage: React.FC = () => {
           onAction={hasActiveFilters ? handleResetFilters : undefined}
         />
       ) : (
-        <div className="bg-white rounded-[1.5rem] overflow-hidden">
+        <div className="bg-surface border border-border rounded-[1.5rem] overflow-hidden">
           {/* Mobile Cards View */}
-          <div className="md:hidden divide-y divide-canvas">
+          <div className="md:hidden divide-y divide-border">
             {paginatedArchives.map(rec => (
-              <div key={`${rec.source_type}-${rec.id}`} className="p-4 space-y-2.5">
+              <div key={`${rec.source_type}-${rec.id}`} className="p-4 space-y-2.5 hover:bg-surface-raised/50 transition-colors">
                 <div className="flex items-center justify-between gap-2">
                   <span
                     className={`px-3 py-1 rounded-full text-xs font-semibold ${
                       rec.source_type === 'masuk'
-                        ? 'bg-sky text-ink'
+                        ? 'bg-sky text-sky-deep'
                         : 'bg-lime-soft text-lime-deep'
                     }`}
                   >
                     {rec.source_type === 'masuk' ? 'Surat Masuk' : 'Surat Keluar'}
                   </span>
-                  <span className="text-xs font-mono text-ink/70">{rec.year}</span>
+                  <span className="text-xs font-mono text-muted">{rec.year}</span>
                 </div>
                 <div>
-                  <p className="text-xs font-mono font-bold text-ink">
+                  <p className="text-xs font-mono font-bold text-text">
                     {rec.agenda_number} · {rec.letter_number}
                   </p>
-                  <p className="text-sm font-semibold text-ink mt-0.5">{rec.subject}</p>
-                  <p className="text-xs text-ink/75 mt-0.5">{rec.sender_or_recipient}</p>
+                  <p className="text-sm font-semibold text-text mt-0.5">{rec.subject}</p>
+                  <p className="text-xs text-muted mt-0.5">{rec.sender_or_recipient}</p>
                 </div>
-                <div className="flex items-center justify-between pt-2 border-t border-canvas">
-                  <span className="text-xs text-ink/70">{formatDateIndo(rec.date)}</span>
+                <div className="flex items-center justify-between pt-2 border-t border-border">
+                  <span className="text-xs text-muted">{formatDateIndo(rec.date)}</span>
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => setSelectedArchive(rec)}
-                      className="px-3.5 py-1.5 rounded-full bg-canvas text-ink text-xs font-semibold hover:bg-ink/10 cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-full bg-surface-raised border border-border text-text text-xs font-semibold hover:bg-panel cursor-pointer transition-colors"
                     >
                       Detail
                     </button>
                     <button
                       type="button"
                       onClick={() => handleDownload(rec)}
-                      className="px-3.5 py-1.5 rounded-full bg-ink text-white text-xs font-semibold hover:bg-ink-soft cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-full bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-text text-xs font-semibold cursor-pointer transition-colors"
                     >
                       Unduh
                     </button>
@@ -345,7 +345,7 @@ export const ArchivesPage: React.FC = () => {
           <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-canvas text-ink/75 font-semibold">
+                <tr className="bg-surface-raised text-muted font-semibold border-b border-border">
                   <th className="py-3.5 px-4">Tipe</th>
                   <th className="py-3.5 px-4">No. Agenda / Draft</th>
                   <th className="py-3.5 px-4">Nomor Surat</th>
@@ -356,36 +356,36 @@ export const ArchivesPage: React.FC = () => {
                   <th className="py-3.5 px-4 text-center">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-canvas">
+              <tbody className="divide-y divide-border">
                 {paginatedArchives.map(rec => (
-                  <tr key={`${rec.source_type}-${rec.id}`} className="hover:bg-canvas/55 transition-colors">
+                  <tr key={`${rec.source_type}-${rec.id}`} className="hover:bg-surface-raised/60 transition-colors">
                     <td className="py-3.5 px-4 whitespace-nowrap">
                       <span
                         className={`px-3 py-1 rounded-full text-xs font-semibold ${
                           rec.source_type === 'masuk'
-                            ? 'bg-sky text-ink'
+                            ? 'bg-sky text-sky-deep'
                             : 'bg-lime-soft text-lime-deep'
                         }`}
                       >
                         {rec.source_type === 'masuk' ? 'Surat Masuk' : 'Surat Keluar'}
                       </span>
                     </td>
-                    <td className="py-3.5 px-4 font-mono font-bold text-ink tabular-nums">
+                    <td className="py-3.5 px-4 font-mono font-bold text-text tabular-nums">
                       {rec.agenda_number}
                     </td>
-                    <td className="py-3.5 px-4 font-mono text-ink/80 tabular-nums">
+                    <td className="py-3.5 px-4 font-mono text-muted tabular-nums">
                       {rec.letter_number}
                     </td>
-                    <td className="py-3.5 px-4 font-medium text-ink/80">
+                    <td className="py-3.5 px-4 font-medium text-muted">
                       {rec.type_name}
                     </td>
-                    <td className="py-3.5 px-4 font-semibold text-ink max-w-xs truncate" title={rec.subject}>
+                    <td className="py-3.5 px-4 font-semibold text-text max-w-xs truncate" title={rec.subject}>
                       {rec.subject}
                     </td>
-                    <td className="py-3.5 px-4 text-ink/80 max-w-xs truncate">
+                    <td className="py-3.5 px-4 text-muted max-w-xs truncate">
                       {rec.sender_or_recipient}
                     </td>
-                    <td className="py-3.5 px-4 text-ink/75 font-mono tabular-nums">
+                    <td className="py-3.5 px-4 text-muted font-mono tabular-nums">
                       {rec.year}
                     </td>
                     <td className="py-3.5 px-4 text-center whitespace-nowrap">
@@ -394,7 +394,7 @@ export const ArchivesPage: React.FC = () => {
                           type="button"
                           onClick={() => setSelectedArchive(rec)}
                           aria-label={`Lihat detail arsip ${rec.letter_number}`}
-                          className="p-2 text-ink/70 hover:text-ink hover:bg-canvas rounded-full transition-colors cursor-pointer"
+                          className="p-2 text-muted hover:text-text hover:bg-surface-raised rounded-full transition-colors cursor-pointer"
                           title="Lihat Detail Arsip"
                         >
                           <Eye className="w-4 h-4" />
@@ -403,7 +403,7 @@ export const ArchivesPage: React.FC = () => {
                           type="button"
                           onClick={() => handleDownload(rec)}
                           aria-label={`Unduh arsip ${rec.letter_number}`}
-                          className="p-2 text-ink/70 hover:text-lime-deep hover:bg-lime-soft rounded-full transition-colors cursor-pointer"
+                          className="p-2 text-muted hover:text-ink-fixed hover:bg-lime rounded-full transition-colors cursor-pointer"
                           title="Unduh Salinan Digital"
                         >
                           <Download className="w-4 h-4" />
@@ -417,14 +417,14 @@ export const ArchivesPage: React.FC = () => {
           </div>
 
           {/* Pagination Footer */}
-          <div className="p-4 border-t border-canvas flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-ink/75">
+          <div className="p-4 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-muted">
             <div>
               Menampilkan{' '}
-              <span className="font-semibold text-ink">
+              <span className="font-semibold text-text">
                 {filteredArchives.length === 0 ? 0 : (safeCurrentPage - 1) * itemsPerPage + 1} -{' '}
                 {Math.min(safeCurrentPage * itemsPerPage, filteredArchives.length)}
               </span>{' '}
-              dari <span className="font-semibold text-ink">{filteredArchives.length} dokumen arsip</span>
+              dari <span className="font-semibold text-text">{filteredArchives.length} dokumen arsip</span>
             </div>
 
             <div className="flex items-center gap-1.5">
@@ -433,7 +433,7 @@ export const ArchivesPage: React.FC = () => {
                 onClick={() => setCurrentPage(Math.max(1, safeCurrentPage - 1))}
                 disabled={safeCurrentPage <= 1}
                 aria-label="Halaman sebelumnya"
-                className="p-2 rounded-full bg-canvas text-ink hover:bg-ink/10 disabled:opacity-40 cursor-pointer transition-colors"
+                className="p-2 rounded-full bg-surface-raised border border-border text-text hover:bg-panel disabled:opacity-40 cursor-pointer transition-colors"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
               </button>
@@ -445,8 +445,8 @@ export const ArchivesPage: React.FC = () => {
                   aria-label={`Halaman ${p}`}
                   className={`w-8 h-8 rounded-full text-xs font-bold transition-colors cursor-pointer ${
                     safeCurrentPage === p
-                      ? 'bg-ink text-lime'
-                      : 'bg-canvas text-ink hover:bg-ink/10'
+                      ? 'bg-lime text-ink-fixed'
+                      : 'bg-surface-raised border border-border text-text hover:bg-panel'
                   }`}
                 >
                   {p}
@@ -457,7 +457,7 @@ export const ArchivesPage: React.FC = () => {
                 onClick={() => setCurrentPage(Math.min(totalPages, safeCurrentPage + 1))}
                 disabled={safeCurrentPage >= totalPages}
                 aria-label="Halaman berikutnya"
-                className="p-2 rounded-full bg-canvas text-ink hover:bg-ink/10 disabled:opacity-40 cursor-pointer transition-colors"
+                className="p-2 rounded-full bg-surface-raised border border-border text-text hover:bg-panel disabled:opacity-40 cursor-pointer transition-colors"
               >
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
@@ -468,14 +468,14 @@ export const ArchivesPage: React.FC = () => {
 
       {/* Modal: Pratinjau Detail Dokumen Arsip */}
       {selectedArchive && (
-        <div className="fixed inset-0 z-50 bg-ink/60 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-[1.5rem] max-w-lg w-full p-6 space-y-4 my-8">
-            <div className="flex items-center justify-between pb-3 border-b border-canvas">
-              <div>
-                <span className="font-mono text-xs font-bold text-lilac-deep">
+        <div className="fixed inset-0 z-50 bg-backdrop backdrop-blur-[2px] flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="bg-surface border border-border rounded-[1.5rem] max-w-lg w-full p-4 sm:p-6 space-y-4 my-auto max-h-[92dvh] overflow-y-auto">
+            <div className="flex items-center justify-between gap-3 pb-3 border-b border-border">
+              <div className="min-w-0">
+                <span className="font-mono text-xs font-bold text-lilac-deep block truncate">
                   {selectedArchive.agenda_number} · {selectedArchive.letter_number}
                 </span>
-                <h3 className="text-sm font-bold text-ink mt-0.5">
+                <h3 className="text-sm font-bold text-text mt-0.5">
                   Detail Berkas Arsip Digital
                 </h3>
               </div>
@@ -483,32 +483,32 @@ export const ArchivesPage: React.FC = () => {
                 type="button"
                 onClick={() => setSelectedArchive(null)}
                 aria-label="Tutup pratinjau arsip"
-                className="p-2 text-ink/70 hover:text-ink rounded-full hover:bg-canvas cursor-pointer transition-colors"
+                className="p-2 text-muted hover:text-text rounded-full hover:bg-surface-raised cursor-pointer transition-colors shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="p-4 bg-canvas rounded-[1.25rem] space-y-2">
+              <div className="p-4 bg-surface-raised border border-border rounded-[1.25rem] space-y-2">
                 <div className="flex justify-between gap-2">
-                  <span className="text-ink/70">Tipe Berkas:</span>
-                  <span className="font-bold text-ink capitalize">{selectedArchive.source_type}</span>
+                  <span className="text-muted">Tipe Berkas:</span>
+                  <span className="font-bold text-text capitalize">{selectedArchive.source_type}</span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-ink/70">Klasifikasi:</span>
-                  <span className="font-semibold text-ink">{selectedArchive.type_name}</span>
+                  <span className="text-muted">Klasifikasi:</span>
+                  <span className="font-semibold text-text">{selectedArchive.type_name}</span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-ink/70">Pihak Terkait:</span>
-                  <span className="font-semibold text-ink text-right">{selectedArchive.sender_or_recipient}</span>
+                  <span className="text-muted">Pihak Terkait:</span>
+                  <span className="font-semibold text-text text-right">{selectedArchive.sender_or_recipient}</span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-ink/70">Tanggal Pencatatan:</span>
-                  <span className="text-ink font-medium">{formatDateIndo(selectedArchive.date)}</span>
+                  <span className="text-muted">Tanggal Pencatatan:</span>
+                  <span className="text-text font-medium">{formatDateIndo(selectedArchive.date)}</span>
                 </div>
                 <div className="flex justify-between gap-2 items-center">
-                  <span className="text-ink/70">Status Dokumen:</span>
+                  <span className="text-muted">Status Dokumen:</span>
                   <span className="px-2.5 py-0.5 rounded-full bg-lime-soft text-lime-deep font-semibold capitalize">
                     {selectedArchive.status.replace(/_/g, ' ')}
                   </span>
@@ -516,32 +516,32 @@ export const ArchivesPage: React.FC = () => {
               </div>
 
               <div>
-                <span className="text-ink/70 block mb-1.5 font-semibold">Perihal Surat:</span>
-                <p className="p-3.5 bg-canvas rounded-[1.25rem] font-semibold text-ink">
+                <span className="text-muted block mb-1.5 font-semibold">Perihal Surat:</span>
+                <p className="p-3.5 bg-surface-raised border border-border rounded-[1.25rem] font-semibold text-text">
                   {selectedArchive.subject}
                 </p>
               </div>
 
               <div className="p-3.5 bg-sky rounded-[1.25rem] flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <span className="w-9 h-9 rounded-full bg-white text-ink flex items-center justify-center shrink-0">
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="w-9 h-9 rounded-full bg-surface text-text flex items-center justify-center shrink-0">
                     <FileText className="w-4 h-4" />
                   </span>
-                  <div>
-                    <span className="font-bold text-ink block">
+                  <div className="min-w-0">
+                    <span className="font-bold text-sky-deep block truncate">
                       {selectedArchive.file_name || `Arsip_${selectedArchive.agenda_number.replace(/\//g, '_')}.pdf`}
                     </span>
-                    <span className="text-xs text-ink/75 block">Tersimpan dalam arsip digital sekolah</span>
+                    <span className="text-xs text-sky-deep/80 block">Tersimpan dalam arsip digital sekolah</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="pt-3 border-t border-canvas flex items-center justify-end gap-2">
+            <div className="pt-3 border-t border-border flex flex-wrap items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setSelectedArchive(null)}
-                className="px-4 py-2.5 rounded-full bg-canvas text-ink text-xs font-semibold hover:bg-ink/10 cursor-pointer transition-colors"
+                className="px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text text-xs font-semibold hover:bg-panel cursor-pointer transition-colors"
               >
                 Tutup
               </button>
@@ -551,9 +551,9 @@ export const ArchivesPage: React.FC = () => {
                   handleDownload(selectedArchive);
                   setSelectedArchive(null);
                 }}
-                className="px-5 py-2.5 rounded-full bg-ink hover:bg-ink-soft text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="px-5 py-2.5 rounded-full bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-text text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
               >
-                <Download className="w-3.5 h-3.5 text-lime" />
+                <Download className="w-3.5 h-3.5" />
                 <span>Unduh Dokumen Asli</span>
               </button>
             </div>

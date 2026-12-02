@@ -65,27 +65,27 @@ export const FileAttachmentField: React.FC<FileAttachmentFieldProps> = ({
 
   return (
     <div className="space-y-2">
-      <label className="block text-sm font-semibold text-ink">{label}</label>
+      <label className="block text-sm font-semibold text-text">{label}</label>
 
       {!fileName ? (
-        <div className="border-2 border-dashed border-ink/20 hover:border-ink/40 rounded-[1.5rem] p-4 sm:p-5 bg-canvas transition-colors">
+        <div className="border-2 border-dashed border-border hover:border-muted rounded-[1.5rem] p-4 sm:p-5 bg-surface-raised transition-colors">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-sky text-ink flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-full bg-sky text-sky-deep flex items-center justify-center shrink-0">
                 <Upload className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-ink">
+                <p className="text-sm font-semibold text-text">
                   Pilih pindaian surat atau dokumen pendukung
                 </p>
-                <p className="text-xs text-ink/75 mt-0.5">{helperText}</p>
+                <p className="text-xs text-muted mt-0.5">{helperText}</p>
               </div>
             </div>
             <button
               type="button"
               disabled={uploading}
               onClick={() => inputRef.current?.click()}
-              className="px-4 py-2 bg-ink hover:bg-ink-soft text-white text-xs font-semibold rounded-full transition-colors shrink-0 disabled:opacity-60 cursor-pointer"
+              className="px-4 py-2 bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-text text-xs font-semibold rounded-full transition-colors shrink-0 disabled:opacity-60 cursor-pointer"
             >
               {uploading ? 'Mengunggah...' : 'Pilih Berkas'}
             </button>
@@ -93,11 +93,11 @@ export const FileAttachmentField: React.FC<FileAttachmentFieldProps> = ({
 
           {uploading && (
             <div className="mt-4 space-y-1.5">
-              <div className="flex items-center justify-between text-xs text-ink font-semibold">
+              <div className="flex items-center justify-between text-xs text-text font-semibold">
                 <span>Mengunggah berkas...</span>
                 <span className="tabular-nums">{progress}%</span>
               </div>
-              <div className="w-full h-2.5 bg-ink/15 rounded-full overflow-hidden">
+              <div className="w-full h-2.5 bg-border rounded-full overflow-hidden">
                 <div
                   className="h-full bg-lime rounded-full transition-all duration-150"
                   style={{ width: `${progress}%` }}
@@ -107,13 +107,13 @@ export const FileAttachmentField: React.FC<FileAttachmentFieldProps> = ({
           )}
         </div>
       ) : (
-        <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 bg-lime-soft rounded-[1.5rem]">
+        <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 bg-lime-soft border border-lime-deep/20 rounded-[1.5rem]">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-full bg-white text-lime-deep flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-full bg-surface text-lime-deep flex items-center justify-center shrink-0">
               <FileText className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-ink truncate">{fileName}</p>
+              <p className="text-sm font-semibold text-text truncate">{fileName}</p>
               <div className="flex flex-wrap items-center gap-2 text-xs text-lime-deep font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                 <span>Terunggah</span>
@@ -136,7 +136,7 @@ export const FileAttachmentField: React.FC<FileAttachmentFieldProps> = ({
                       href={filePath}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="underline font-semibold text-lilac-deep hover:text-ink"
+                      className="underline font-semibold text-lilac-deep hover:text-text"
                     >
                       Lihat berkas
                     </a>
@@ -150,7 +150,7 @@ export const FileAttachmentField: React.FC<FileAttachmentFieldProps> = ({
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="px-3.5 py-1.5 text-xs font-semibold text-ink bg-white rounded-full hover:bg-canvas cursor-pointer transition-colors"
+              className="px-3.5 py-1.5 text-xs font-semibold text-text bg-surface border border-border rounded-full hover:bg-panel cursor-pointer transition-colors"
             >
               Ganti
             </button>
@@ -159,7 +159,7 @@ export const FileAttachmentField: React.FC<FileAttachmentFieldProps> = ({
                 type="button"
                 onClick={onClear}
                 aria-label="Hapus lampiran berkas"
-                className="w-8 h-8 flex items-center justify-center text-ink/80 hover:text-peach-deep hover:bg-peach rounded-full cursor-pointer transition-colors"
+                className="w-8 h-8 flex items-center justify-center text-muted hover:text-peach-deep hover:bg-peach rounded-full cursor-pointer transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>

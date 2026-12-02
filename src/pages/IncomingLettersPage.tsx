@@ -176,7 +176,7 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
       case 'baru_diterima':
         return {
           label: 'Baru Diterima',
-          cls: 'bg-sky text-ink',
+          cls: 'bg-sky text-sky-deep',
           nextStep: 'Registrasi buku agenda'
         };
       case 'menunggu_disposisi':
@@ -194,7 +194,7 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
       case 'sedang_ditindaklanjuti':
         return {
           label: 'Ditindaklanjuti',
-          cls: 'bg-sky text-ink',
+          cls: 'bg-sky text-sky-deep',
           nextStep: 'Dalam proses pelaksanaan'
         };
       case 'selesai':
@@ -206,13 +206,13 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
       case 'diarsipkan':
         return {
           label: 'Diarsipkan',
-          cls: 'bg-canvas text-ink',
+          cls: 'bg-surface-raised border border-border text-text',
           nextStep: 'Tersimpan dalam arsip'
         };
       default:
         return {
           label: String(status).replace(/_/g, ' '),
-          cls: 'bg-canvas text-ink',
+          cls: 'bg-surface-raised border border-border text-text',
           nextStep: '-'
         };
     }
@@ -404,15 +404,15 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
   };
 
   return (
-    <div className="p-5 sm:p-7 max-w-[1600px] mx-auto space-y-6">
+    <div className="p-4 sm:p-6 lg:p-7 max-w-[1600px] mx-auto space-y-6">
       {/* Top Header: Title & Action Buttons */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-ink tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-extrabold text-text tracking-tight">
             Surat Masuk
           </h1>
           <div className="flex flex-wrap items-center gap-2 mt-1">
-            <p className="text-xs sm:text-sm text-ink/75">
+            <p className="text-xs sm:text-sm text-muted">
               Catat surat yang diterima sekolah ke buku agenda dan teruskan ke pimpinan ({filteredLetters.length} dokumen).
             </p>
             <HelperTooltip
@@ -430,16 +430,16 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
           <button
             type="button"
             onClick={handleExportExcel}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-ink hover:text-white text-ink text-xs font-semibold transition-colors cursor-pointer group"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface border border-border hover:bg-btn-primary hover:text-btn-primary-text text-text text-xs font-semibold transition-colors cursor-pointer group"
             title="Ekspor rekapitulasi surat masuk format Excel (.xlsx)"
           >
-            <Download className="w-3.5 h-3.5 text-lime-deep group-hover:text-lime transition-colors" />
+            <Download className="w-3.5 h-3.5 text-lime-deep group-hover:text-btn-primary-text transition-colors" />
             <span>Ekspor Excel</span>
           </button>
           <button
             type="button"
             onClick={handleExportPDF}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-ink hover:text-white text-ink text-xs font-semibold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface border border-border hover:bg-btn-primary hover:text-btn-primary-text text-text text-xs font-semibold transition-colors cursor-pointer"
             title="Ekspor buku agenda resmi format PDF"
           >
             <Download className="w-3.5 h-3.5" />
@@ -449,9 +449,9 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
             <button
               type="button"
               onClick={() => setShowCreateModal(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ink hover:bg-ink-soft text-white text-xs font-semibold transition-colors cursor-pointer shrink-0"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-text text-xs font-semibold transition-colors cursor-pointer shrink-0"
             >
-              <Plus className="w-4 h-4 text-lime" />
+              <Plus className="w-4 h-4" />
               <span>Catat Surat Masuk</span>
             </button>
           )}
@@ -459,21 +459,21 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
       </div>
 
       {/* Filter & Search Strip */}
-      <div className="bg-white rounded-[1.5rem] p-4 sm:p-5 space-y-3">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="relative flex-1 min-w-[220px]">
-            <Search className="w-4 h-4 text-ink/55 absolute left-4 top-1/2 -translate-y-1/2" />
+      <div className="bg-surface border border-border rounded-[1.5rem] p-4 sm:p-5 space-y-3">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
+          <div className="relative w-full sm:flex-1 sm:min-w-[220px]">
+            <Search className="w-4 h-4 text-muted absolute left-4 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               aria-label="Cari surat masuk"
               placeholder="Cari no. agenda, nomor surat, pengirim, atau perihal..."
-              className="w-full pl-10 pr-4 py-2.5 text-xs text-ink rounded-full bg-canvas border border-transparent focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 text-xs text-text placeholder:text-muted rounded-full bg-surface-raised border border-border focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
             />
           </div>
 
-          <div className="relative min-w-[165px]">
+          <div className="relative w-full sm:w-auto sm:min-w-[165px]">
             <select
               value={typeFilter}
               aria-label="Filter jenis surat"
@@ -481,7 +481,7 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                 setTypeFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full appearance-none pl-4 pr-9 py-2.5 text-xs rounded-full bg-canvas border border-transparent text-ink font-semibold focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors cursor-pointer"
+              className="w-full appearance-none pl-4 pr-9 py-2.5 text-xs rounded-full bg-surface-raised border border-border text-text font-semibold focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors cursor-pointer"
             >
               <option value="all">Semua Jenis Surat</option>
               {letterTypes.map(t => (
@@ -490,10 +490,10 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                 </option>
               ))}
             </select>
-            <ChevronDown className="w-3.5 h-3.5 text-ink/60 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <ChevronDown className="w-3.5 h-3.5 text-muted absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
 
-          <div className="relative min-w-[165px]">
+          <div className="relative w-full sm:w-auto sm:min-w-[165px]">
             <select
               value={statusFilter}
               aria-label="Filter status surat masuk"
@@ -501,7 +501,7 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                 setStatusFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full appearance-none pl-4 pr-9 py-2.5 text-xs rounded-full bg-canvas border border-transparent text-ink font-semibold focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors cursor-pointer"
+              className="w-full appearance-none pl-4 pr-9 py-2.5 text-xs rounded-full bg-surface-raised border border-border text-text font-semibold focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors cursor-pointer"
             >
               <option value="all">Semua Status</option>
               <option value="baru_diterima">Baru Diterima</option>
@@ -511,10 +511,10 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
               <option value="selesai">Selesai</option>
               <option value="diarsipkan">Diarsipkan</option>
             </select>
-            <ChevronDown className="w-3.5 h-3.5 text-ink/60 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <ChevronDown className="w-3.5 h-3.5 text-muted absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
 
-          <div className="relative min-w-[145px]">
+          <div className="relative w-full sm:w-auto sm:min-w-[145px]">
             <select
               value={urgencyFilter}
               aria-label="Filter tingkat urgensi"
@@ -522,20 +522,20 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                 setUrgencyFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full appearance-none pl-4 pr-9 py-2.5 text-xs rounded-full bg-canvas border border-transparent text-ink font-semibold focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors cursor-pointer"
+              className="w-full appearance-none pl-4 pr-9 py-2.5 text-xs rounded-full bg-surface-raised border border-border text-text font-semibold focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors cursor-pointer"
             >
               <option value="all">Semua Urgensi</option>
               <option value="biasa">Biasa</option>
               <option value="penting">Penting</option>
               <option value="segera">Segera</option>
             </select>
-            <ChevronDown className="w-3.5 h-3.5 text-ink/60 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <ChevronDown className="w-3.5 h-3.5 text-muted absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 pt-2.5 border-t border-canvas text-xs">
-          <span className="text-ink/75 font-semibold">Rentang Tanggal Diterima:</span>
-          <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2.5 pt-2.5 border-t border-border text-xs">
+          <span className="text-muted font-semibold w-full sm:w-auto">Rentang Tanggal Diterima:</span>
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto">
             <input
               type="date"
               aria-label="Tanggal mulai"
@@ -544,9 +544,9 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                 setDateFrom(e.target.value);
                 setCurrentPage(1);
               }}
-              className="px-3.5 py-1.5 rounded-full bg-canvas border border-transparent text-xs text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+              className="flex-1 min-w-[130px] sm:flex-none px-3.5 py-1.5 rounded-full bg-surface-raised border border-border text-xs text-text focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
             />
-            <span className="text-ink/60">s.d.</span>
+            <span className="text-muted">s.d.</span>
             <input
               type="date"
               aria-label="Tanggal selesai"
@@ -555,7 +555,7 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                 setDateTo(e.target.value);
                 setCurrentPage(1);
               }}
-              className="px-3.5 py-1.5 rounded-full bg-canvas border border-transparent text-xs text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+              className="flex-1 min-w-[130px] sm:flex-none px-3.5 py-1.5 rounded-full bg-surface-raised border border-border text-xs text-text focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
             />
           </div>
 
@@ -563,7 +563,7 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
             <button
               type="button"
               onClick={resetFilters}
-              className="ml-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-canvas hover:bg-ink/10 text-ink text-xs font-semibold cursor-pointer transition-colors"
+              className="sm:ml-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-raised border border-border hover:bg-panel text-text text-xs font-semibold cursor-pointer transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Filter</span>
@@ -607,12 +607,12 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
           }
         />
       ) : (
-        <div className="bg-white rounded-[1.5rem] overflow-hidden">
+        <div className="bg-surface border border-border rounded-[1.5rem] overflow-hidden">
           {/* DESKTOP & TABLET VIEW */}
           <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-canvas/70 text-ink/75 font-bold border-b border-canvas text-xs uppercase tracking-wider">
+                <tr className="bg-surface-raised text-muted font-bold border-b border-border text-xs uppercase tracking-wider">
                   <th className="py-3.5 px-4 font-bold w-[17%]">No. Agenda</th>
                   <th className="py-3.5 px-4 font-bold w-[20%]">Pengirim</th>
                   <th className="py-3.5 px-4 font-bold">Perihal</th>
@@ -621,18 +621,18 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                   <th className="py-3.5 px-4 font-bold text-center w-[15%]">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-canvas">
+              <tbody className="divide-y divide-border">
                 {paginatedLetters.map(l => {
                   const badge = getStatusBadge(l.status);
                   return (
-                    <tr key={l.id} className="hover:bg-canvas/50 transition-colors group">
+                    <tr key={l.id} className="hover:bg-surface-raised transition-colors group">
                       {/* 1. Nomor Agenda & Nomor Asal */}
                       <td className="py-3.5 px-4 align-top">
-                        <div className="font-mono font-bold text-ink text-xs">
+                        <div className="font-mono font-bold text-text text-xs">
                           {l.agenda_number}
                         </div>
                         <div
-                          className="text-xs text-ink/65 font-mono mt-0.5 truncate max-w-[165px]"
+                          className="text-xs text-muted font-mono mt-0.5 truncate max-w-[165px]"
                           title={l.letter_number}
                         >
                           {l.letter_number}
@@ -641,11 +641,11 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
 
                       {/* 2. Pengirim & Instansi */}
                       <td className="py-3.5 px-4 align-top">
-                        <div className="font-bold text-ink text-xs leading-snug">
+                        <div className="font-bold text-text text-xs leading-snug">
                           {l.sender_name}
                         </div>
                         {l.sender_organization && l.sender_organization !== l.sender_name && (
-                          <div className="text-xs text-ink/70 mt-0.5 truncate max-w-[190px]">
+                          <div className="text-xs text-muted mt-0.5 truncate max-w-[190px]">
                             {l.sender_organization}
                           </div>
                         )}
@@ -668,23 +668,23 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                           <button
                             type="button"
                             onClick={() => setSelectedLetter(l)}
-                            className="text-left font-semibold text-ink hover:text-lilac-deep transition-colors leading-relaxed cursor-pointer"
+                            className="text-left font-semibold text-text hover:text-lilac-deep transition-colors leading-relaxed cursor-pointer"
                           >
                             {l.subject}
                           </button>
                         </div>
                         {l.file_name && (
-                          <div className="flex items-center gap-1 text-xs text-ink/70 mt-1">
-                            <Paperclip className="w-3.5 h-3.5 text-ink/55" />
+                          <div className="flex items-center gap-1 text-xs text-muted mt-1">
+                            <Paperclip className="w-3.5 h-3.5 text-muted shrink-0" />
                             <span className="truncate max-w-[260px]">{l.file_name}</span>
                           </div>
                         )}
                       </td>
 
                       {/* 4. Tanggal Diterima */}
-                      <td className="py-3.5 px-4 align-top text-ink/80 tabular-nums whitespace-nowrap">
+                      <td className="py-3.5 px-4 align-top text-text tabular-nums whitespace-nowrap">
                         <div className="font-semibold">{formatDateIndo(l.received_date)}</div>
-                        <div className="text-xs text-ink/65 mt-0.5">
+                        <div className="text-xs text-muted mt-0.5">
                           Surat: {formatDateIndo(l.letter_date)}
                         </div>
                       </td>
@@ -705,7 +705,7 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                             type="button"
                             onClick={() => setSelectedLetter(l)}
                             aria-label={`Lihat detail surat ${l.agenda_number}`}
-                            className="p-2 text-ink bg-sky hover:bg-ink hover:text-white rounded-full transition-colors cursor-pointer"
+                            className="p-2 text-sky-deep bg-sky hover:bg-btn-primary hover:text-btn-primary-text rounded-full transition-colors cursor-pointer"
                             title="Lihat Detail Lengkap Surat"
                           >
                             <Eye className="w-4 h-4" />
@@ -716,7 +716,7 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                               type="button"
                               onClick={() => openDispositionForLetter(l)}
                               aria-label={`Terbitkan disposisi untuk surat ${l.agenda_number}`}
-                              className="p-2 text-lilac-deep bg-lilac hover:bg-lilac-deep hover:text-white rounded-full transition-colors cursor-pointer"
+                              className="p-2 text-lilac-deep bg-lilac hover:bg-[#5b3fc4] hover:text-white rounded-full transition-colors cursor-pointer"
                               title="Terbitkan / Buat Disposisi"
                             >
                               <GitBranch className="w-4 h-4" />
@@ -727,7 +727,7 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                             type="button"
                             onClick={() => handleDownloadLetterFile(l)}
                             aria-label={`Unduh berkas surat ${l.agenda_number}`}
-                            className="p-2 text-lime-deep bg-lime-soft hover:bg-lime rounded-full transition-colors cursor-pointer"
+                            className="p-2 text-lime-deep bg-lime-soft hover:bg-lime hover:text-ink-fixed rounded-full transition-colors cursor-pointer"
                             title="Unduh Berkas Surat"
                           >
                             <Download className="w-4 h-4" />
@@ -739,7 +739,7 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                                 type="button"
                                 onClick={() => setEditingLetter({ ...l })}
                                 aria-label={`Edit surat ${l.agenda_number}`}
-                                className="p-2 text-ink bg-canvas hover:bg-ink hover:text-white rounded-full transition-colors cursor-pointer"
+                                className="p-2 text-text bg-surface-raised border border-border hover:bg-btn-primary hover:text-btn-primary-text rounded-full transition-colors cursor-pointer"
                                 title="Edit Data Surat"
                               >
                                 <Pencil className="w-4 h-4" />
@@ -748,7 +748,7 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                                 type="button"
                                 onClick={() => setDeleteTarget({ id: l.id, agendaNum: l.agenda_number })}
                                 aria-label={`Hapus surat ${l.agenda_number}`}
-                                className="p-2 text-peach-deep bg-peach hover:bg-peach-deep hover:text-white rounded-full transition-colors cursor-pointer"
+                                className="p-2 text-peach-deep bg-peach hover:bg-[#b4531f] hover:text-white rounded-full transition-colors cursor-pointer"
                                 title="Hapus Surat Masuk"
                               >
                                 <Trash2 className="w-4 h-4" />
@@ -765,13 +765,13 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
           </div>
 
           {/* SMARTPHONE / MOBILE CARD VIEW */}
-          <div className="md:hidden divide-y divide-canvas">
+          <div className="md:hidden divide-y divide-border">
             {paginatedLetters.map(l => {
               const badge = getStatusBadge(l.status);
               return (
-                <div key={l.id} className="p-4 space-y-3 hover:bg-canvas/40 transition-colors">
+                <div key={l.id} className="p-4 space-y-3 hover:bg-surface-raised transition-colors">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono font-bold text-xs text-ink bg-canvas px-2.5 py-1 rounded-full">
+                    <span className="font-mono font-bold text-xs text-text bg-surface-raised border border-border px-2.5 py-1 rounded-full">
                       {l.agenda_number}
                     </span>
                     <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${badge.cls}`}>
@@ -780,20 +780,20 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                   </div>
 
                   <div>
-                    <div className="text-xs font-bold text-ink">{l.sender_name}</div>
-                    <div className="text-sm font-semibold text-ink mt-1 leading-snug">
+                    <div className="text-xs font-bold text-text">{l.sender_name}</div>
+                    <div className="text-sm font-semibold text-text mt-1 leading-snug">
                       {l.subject}
                     </div>
-                    <div className="text-xs text-ink/70 mt-1 font-mono">
+                    <div className="text-xs text-muted mt-1 font-mono">
                       No: {l.letter_number} · Diterima: {formatDateIndo(l.received_date)}
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-end gap-2 pt-2 border-t border-canvas">
+                  <div className="flex items-center justify-end gap-2 pt-2 border-t border-border">
                     <button
                       type="button"
                       onClick={() => handleDownloadLetterFile(l)}
-                      className="px-3 py-1.5 rounded-full bg-canvas hover:bg-ink/10 text-ink text-xs font-semibold flex items-center gap-1 cursor-pointer transition-colors"
+                      className="px-3 py-1.5 rounded-full bg-surface-raised border border-border hover:bg-panel text-text text-xs font-semibold flex items-center gap-1 cursor-pointer transition-colors"
                     >
                       <Download className="w-3.5 h-3.5 text-lime-deep" />
                       <span>Unduh</span>
@@ -803,7 +803,7 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                       <button
                         type="button"
                         onClick={() => openDispositionForLetter(l)}
-                        className="px-3 py-1.5 rounded-full bg-lilac text-lilac-deep hover:bg-lilac-deep hover:text-white text-xs font-semibold flex items-center gap-1 cursor-pointer transition-colors"
+                        className="px-3 py-1.5 rounded-full bg-lilac text-lilac-deep hover:bg-[#5b3fc4] hover:text-white text-xs font-semibold flex items-center gap-1 cursor-pointer transition-colors"
                       >
                         <GitBranch className="w-3.5 h-3.5" />
                         <span>Disposisi</span>
@@ -813,9 +813,9 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                     <button
                       type="button"
                       onClick={() => setSelectedLetter(l)}
-                      className="px-3.5 py-1.5 rounded-full bg-ink hover:bg-ink-soft text-white text-xs font-semibold flex items-center gap-1 cursor-pointer transition-colors"
+                      className="px-3.5 py-1.5 rounded-full bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-text text-xs font-semibold flex items-center gap-1 cursor-pointer transition-colors"
                     >
-                      <Eye className="w-3.5 h-3.5 text-lime" />
+                      <Eye className="w-3.5 h-3.5" />
                       <span>Detail</span>
                     </button>
                   </div>
@@ -825,14 +825,14 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
           </div>
 
           {/* Pagination Footer */}
-          <div className="p-4 border-t border-canvas flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-ink/75">
+          <div className="p-4 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-muted">
             <div>
               Menampilkan{' '}
-              <span className="font-bold text-ink">
+              <span className="font-bold text-text">
                 {filteredLetters.length === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1} -{' '}
                 {Math.min(currentPage * itemsPerPage, filteredLetters.length)}
               </span>{' '}
-              dari <span className="font-bold text-ink">{filteredLetters.length} data surat</span>
+              dari <span className="font-bold text-text">{filteredLetters.length} data surat</span>
             </div>
 
             <div className="flex items-center gap-1.5">
@@ -841,7 +841,7 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                 aria-label="Halaman sebelumnya"
                 onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                 disabled={currentPage <= 1}
-                className="w-8 h-8 rounded-full flex items-center justify-center bg-canvas text-ink hover:bg-ink/10 disabled:opacity-40 cursor-pointer transition-colors"
+                className="w-8 h-8 rounded-full flex items-center justify-center bg-surface-raised border border-border text-text hover:bg-panel disabled:opacity-40 cursor-pointer transition-colors"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -853,8 +853,8 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                   onClick={() => setCurrentPage(p)}
                   className={`w-8 h-8 rounded-full text-xs font-bold transition-colors cursor-pointer ${
                     currentPage === p
-                      ? 'bg-ink text-lime'
-                      : 'bg-canvas text-ink hover:bg-ink/10'
+                      ? 'bg-lime text-ink-fixed'
+                      : 'bg-surface-raised border border-border text-text hover:bg-panel'
                   }`}
                 >
                   {p}
@@ -865,7 +865,7 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                 aria-label="Halaman berikutnya"
                 onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                 disabled={currentPage >= totalPages}
-                className="w-8 h-8 rounded-full flex items-center justify-center bg-canvas text-ink hover:bg-ink/10 disabled:opacity-40 cursor-pointer transition-colors"
+                className="w-8 h-8 rounded-full flex items-center justify-center bg-surface-raised border border-border text-text hover:bg-panel disabled:opacity-40 cursor-pointer transition-colors"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -877,16 +877,16 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
       {/* Modal 1: Catat Surat Masuk Baru */}
       {showCreateModal && (
         <div
-          className="fixed inset-0 z-50 bg-ink/60 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-backdrop backdrop-blur-[2px] flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Catat Surat Masuk ke Buku Agenda"
         >
-          <div className="bg-white rounded-[1.5rem] max-w-xl w-full overflow-hidden my-8">
-            <div className="h-14 px-6 bg-canvas border-b border-canvas flex items-center justify-between shrink-0">
-              <h3 className="text-sm font-bold text-ink flex items-center gap-2">
+          <div className="bg-surface border border-border rounded-[1.5rem] max-w-xl w-full overflow-hidden my-auto max-h-[92dvh] flex flex-col">
+            <div className="h-14 px-6 bg-surface-raised border-b border-border flex items-center justify-between shrink-0">
+              <h3 className="text-sm font-bold text-text flex items-center gap-2">
                 <span className="w-7 h-7 rounded-full bg-sky flex items-center justify-center">
-                  <FileText className="w-4 h-4 text-ink" />
+                  <FileText className="w-4 h-4 text-sky-deep" />
                 </span>
                 Catat Surat Masuk ke Buku Agenda
               </h3>
@@ -894,7 +894,7 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                 type="button"
                 onClick={() => setShowCreateModal(false)}
                 aria-label="Tutup form catat surat masuk"
-                className="p-1.5 text-ink/60 hover:text-ink hover:bg-white rounded-full cursor-pointer transition-colors"
+                className="p-1.5 text-muted hover:text-text hover:bg-surface rounded-full cursor-pointer transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -903,22 +903,22 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
             <form onSubmit={handleCreateSubmit} className="p-6 space-y-4 text-xs max-h-[80vh] overflow-y-auto">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-ink font-semibold mb-1.5">Nomor Surat Asal *</label>
+                  <label className="block text-text font-semibold mb-1.5">Nomor Surat Asal *</label>
                   <input
                     type="text"
                     required
                     placeholder="Contoh: 421.3/892/Disdik/2026"
                     value={formData.letter_number}
                     onChange={e => setFormData({ ...formData, letter_number: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-full bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                    className="w-full px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text placeholder:text-muted focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-ink font-semibold mb-1.5">Jenis / Klasifikasi Surat</label>
+                  <label className="block text-text font-semibold mb-1.5">Jenis / Klasifikasi Surat</label>
                   <select
                     value={formData.letter_type_id}
                     onChange={e => setFormData({ ...formData, letter_type_id: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-full bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                    className="w-full px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                   >
                     {letterTypes.map(t => (
                       <option key={t.id} value={t.id}>
@@ -931,56 +931,56 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-ink font-semibold mb-1.5">Tanggal Surat *</label>
+                  <label className="block text-text font-semibold mb-1.5">Tanggal Surat *</label>
                   <input
                     type="date"
                     required
                     value={formData.letter_date}
                     onChange={e => setFormData({ ...formData, letter_date: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-full bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                    className="w-full px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-ink font-semibold mb-1.5">Tanggal Diterima Sekolah *</label>
+                  <label className="block text-text font-semibold mb-1.5">Tanggal Diterima Sekolah *</label>
                   <input
                     type="date"
                     required
                     value={formData.received_date}
                     onChange={e => setFormData({ ...formData, received_date: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-full bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                    className="w-full px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-ink font-semibold mb-1.5">Instansi / Pengirim Surat *</label>
+                <label className="block text-text font-semibold mb-1.5">Instansi / Pengirim Surat *</label>
                 <input
                   type="text"
                   required
                   placeholder="Contoh: Dinas Pendidikan Provinsi DKI Jakarta"
                   value={formData.sender_name}
                   onChange={e => setFormData({ ...formData, sender_name: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-full bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                  className="w-full px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text placeholder:text-muted focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-ink font-semibold mb-1.5">Unit / Bagian Pengirim</label>
+                  <label className="block text-text font-semibold mb-1.5">Unit / Bagian Pengirim</label>
                   <input
                     type="text"
                     placeholder="Contoh: Bidang Pembinaan SMK"
                     value={formData.sender_organization}
                     onChange={e => setFormData({ ...formData, sender_organization: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-full bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                    className="w-full px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text placeholder:text-muted focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-ink font-semibold mb-1.5">Tingkat Urgensi</label>
+                  <label className="block text-text font-semibold mb-1.5">Tingkat Urgensi</label>
                   <select
                     value={formData.urgency}
                     onChange={e => setFormData({ ...formData, urgency: e.target.value as Urgency })}
-                    className="w-full px-4 py-2.5 rounded-full bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                    className="w-full px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                   >
                     <option value="biasa">Biasa</option>
                     <option value="penting">Penting</option>
@@ -990,25 +990,25 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
               </div>
 
               <div>
-                <label className="block text-ink font-semibold mb-1.5">Perihal Surat *</label>
+                <label className="block text-text font-semibold mb-1.5">Perihal Surat *</label>
                 <input
                   type="text"
                   required
                   placeholder="Contoh: Undangan Rapat Evaluasi Kurikulum Merdeka"
                   value={formData.subject}
                   onChange={e => setFormData({ ...formData, subject: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-full bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                  className="w-full px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text placeholder:text-muted focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-ink font-semibold mb-1.5">Ringkasan Isi Pokok Surat</label>
+                <label className="block text-text font-semibold mb-1.5">Ringkasan Isi Pokok Surat</label>
                 <textarea
                   rows={2}
                   placeholder="Ringkasan isi surat..."
                   value={formData.summary}
                   onChange={e => setFormData({ ...formData, summary: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-[1rem] bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                  className="w-full px-4 py-2.5 rounded-[1rem] bg-surface-raised border border-border text-text placeholder:text-muted focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                 />
               </div>
 
@@ -1038,7 +1038,7 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
               />
 
               <div>
-                <label className="block text-ink font-semibold mb-1.5">
+                <label className="block text-text font-semibold mb-1.5">
                   Catatan Internal / Lokasi Fisik Arsip
                 </label>
                 <input
@@ -1046,23 +1046,23 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                   placeholder="Contoh: Berkas fisik di Ordner Disdik 2026 Rak A2"
                   value={formData.internal_notes}
                   onChange={e => setFormData({ ...formData, internal_notes: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-full bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                  className="w-full px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text placeholder:text-muted focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                 />
               </div>
 
-              <div className="pt-3 border-t border-canvas flex items-center justify-end gap-2">
+              <div className="pt-3 border-t border-border flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setShowCreateModal(false)}
                   disabled={submitting}
-                  className="px-4 py-2 rounded-full bg-canvas hover:bg-ink/10 text-ink font-semibold cursor-pointer disabled:opacity-50 transition-colors"
+                  className="px-4 py-2 rounded-full bg-surface-raised border border-border hover:bg-panel text-text font-semibold cursor-pointer disabled:opacity-50 transition-colors"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 rounded-full bg-ink hover:bg-ink-soft text-white font-semibold cursor-pointer disabled:opacity-60 transition-colors"
+                  className="px-5 py-2 rounded-full bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-text font-semibold cursor-pointer disabled:opacity-60 transition-colors"
                 >
                   {submitting ? 'Menyimpan...' : 'Simpan & Terbitkan No. Agenda'}
                 </button>
@@ -1075,79 +1075,79 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
       {/* Modal 2: Detail Surat Masuk */}
       {selectedLetter && (
         <div
-          className="fixed inset-0 z-50 bg-ink/60 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-backdrop backdrop-blur-[2px] flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Detail Surat Masuk"
         >
-          <div className="bg-white rounded-[1.5rem] max-w-2xl w-full p-6 space-y-4 my-8">
-            <div className="flex items-center justify-between pb-3 border-b border-canvas">
+          <div className="bg-surface border border-border rounded-[1.5rem] max-w-2xl w-full p-4 sm:p-6 space-y-4 my-auto max-h-[92dvh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-3 border-b border-border">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-bold px-3 py-1 rounded-full bg-sky text-ink">
+                <span className="font-mono text-xs font-bold px-3 py-1 rounded-full bg-sky text-sky-deep">
                   {selectedLetter.agenda_number}
                 </span>
-                <span className="text-sm font-bold text-ink">Detail Surat Masuk</span>
+                <span className="text-sm font-bold text-text">Detail Surat Masuk</span>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedLetter(null)}
                 aria-label="Tutup detail surat masuk"
-                className="p-1.5 text-ink/60 hover:text-ink hover:bg-canvas rounded-full cursor-pointer transition-colors"
+                className="p-1.5 text-muted hover:text-text hover:bg-surface-raised rounded-full cursor-pointer transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="bg-canvas p-4 rounded-[1.25rem] space-y-2">
+              <div className="bg-surface-raised border border-border p-4 rounded-[1.25rem] space-y-2">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                  <span className="text-ink/70 font-medium">Nomor Surat Asal:</span>
-                  <span className="font-bold font-mono text-ink">{selectedLetter.letter_number}</span>
+                  <span className="text-muted font-medium">Nomor Surat Asal:</span>
+                  <span className="font-bold font-mono text-text">{selectedLetter.letter_number}</span>
                 </div>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                  <span className="text-ink/70 font-medium">Pengirim:</span>
-                  <span className="font-semibold text-ink">
+                  <span className="text-muted font-medium">Pengirim:</span>
+                  <span className="font-semibold text-text">
                     {selectedLetter.sender_name}{' '}
                     {selectedLetter.sender_organization && `(${selectedLetter.sender_organization})`}
                   </span>
                 </div>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                  <span className="text-ink/70 font-medium">Tanggal Surat:</span>
-                  <span className="text-ink">{formatDateIndo(selectedLetter.letter_date)}</span>
+                  <span className="text-muted font-medium">Tanggal Surat:</span>
+                  <span className="text-text">{formatDateIndo(selectedLetter.letter_date)}</span>
                 </div>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                  <span className="text-ink/70 font-medium">Tanggal Diterima Sekolah:</span>
-                  <span className="text-ink font-semibold">{formatDateIndo(selectedLetter.received_date)}</span>
+                  <span className="text-muted font-medium">Tanggal Diterima Sekolah:</span>
+                  <span className="text-text font-semibold">{formatDateIndo(selectedLetter.received_date)}</span>
                 </div>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                  <span className="text-ink/70 font-medium">Tingkat Urgensi:</span>
-                  <span className="uppercase font-bold text-ink">{selectedLetter.urgency}</span>
+                  <span className="text-muted font-medium">Tingkat Urgensi:</span>
+                  <span className="uppercase font-bold text-text">{selectedLetter.urgency}</span>
                 </div>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                  <span className="text-ink/70 font-medium">Status Administrasi:</span>
+                  <span className="text-muted font-medium">Status Administrasi:</span>
                   <span className={`px-2.5 py-0.5 rounded-full font-semibold ${getStatusBadge(selectedLetter.status).cls}`}>
                     {getStatusBadge(selectedLetter.status).label}
                   </span>
                 </div>
                 {selectedLetter.file_name && (
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pt-2 border-t border-white">
-                    <span className="text-ink/70 font-medium">Lampiran Digital:</span>
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pt-2 border-t border-border">
+                    <span className="text-muted font-medium">Lampiran Digital:</span>
                     <span className="font-semibold text-lime-deep">{selectedLetter.file_name}</span>
                   </div>
                 )}
               </div>
 
               <div>
-                <h4 className="font-bold text-ink mb-1">Perihal:</h4>
-                <p className="text-ink p-3.5 bg-canvas rounded-[1rem] font-semibold">
+                <h4 className="font-bold text-text mb-1">Perihal:</h4>
+                <p className="text-text p-3.5 bg-surface-raised border border-border rounded-[1rem] font-semibold">
                   {selectedLetter.subject}
                 </p>
               </div>
 
               {selectedLetter.summary && (
                 <div>
-                  <h4 className="font-bold text-ink mb-1">Ringkasan Isi Pokok:</h4>
-                  <p className="text-ink/85 leading-relaxed p-3.5 bg-canvas rounded-[1rem]">
+                  <h4 className="font-bold text-text mb-1">Ringkasan Isi Pokok:</h4>
+                  <p className="text-text leading-relaxed p-3.5 bg-surface-raised border border-border rounded-[1rem]">
                     {selectedLetter.summary}
                   </p>
                 </div>
@@ -1155,19 +1155,19 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
 
               {selectedLetter.internal_notes && (
                 <div>
-                  <h4 className="font-bold text-ink mb-1">Catatan Fisik / Arsip:</h4>
-                  <p className="text-peach-deep p-3 bg-peach/60 rounded-[1rem] text-xs font-medium">
+                  <h4 className="font-bold text-text mb-1">Catatan Fisik / Arsip:</h4>
+                  <p className="text-peach-deep p-3 bg-peach rounded-[1rem] text-xs font-medium">
                     {selectedLetter.internal_notes}
                   </p>
                 </div>
               )}
             </div>
 
-            <div className="pt-3 border-t border-canvas flex flex-wrap items-center justify-end gap-2">
+            <div className="pt-3 border-t border-border flex flex-wrap items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => handleDownloadLetterFile(selectedLetter)}
-                className="px-4 py-2 rounded-full bg-canvas hover:bg-ink/10 text-ink text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="px-4 py-2 rounded-full bg-surface-raised border border-border hover:bg-panel text-text text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <Download className="w-4 h-4 text-lime-deep" />
                 <span>Unduh Berkas Surat</span>
@@ -1177,9 +1177,9 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                 <button
                   type="button"
                   onClick={() => openDispositionForLetter(selectedLetter)}
-                  className="px-4 py-2 rounded-full bg-ink hover:bg-ink-soft text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
+                  className="px-4 py-2 rounded-full bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-text text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
-                  <GitBranch className="w-3.5 h-3.5 text-lime" />
+                  <GitBranch className="w-3.5 h-3.5" />
                   <span>Terbitkan Disposisi Digital</span>
                 </button>
               )}
@@ -1191,18 +1191,18 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
       {/* Modal 3: Terbitkan Disposisi Digital untuk Surat Ini */}
       {showDispositionModal && targetLetterForDisp && (
         <div
-          className="fixed inset-0 z-50 bg-ink/60 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-backdrop backdrop-blur-[2px] flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Lembar Disposisi Kepala Sekolah"
         >
-          <div className="bg-white rounded-[1.5rem] max-w-lg w-full overflow-hidden my-8">
-            <div className="h-14 px-6 bg-canvas border-b border-canvas flex items-center justify-between shrink-0">
-              <h3 className="text-sm font-bold text-ink flex items-center gap-2">
-                <span className="w-7 h-7 rounded-full bg-lilac flex items-center justify-center">
+          <div className="bg-surface border border-border rounded-[1.5rem] max-w-lg w-full overflow-hidden my-auto max-h-[92dvh] flex flex-col">
+            <div className="h-14 px-4 sm:px-6 bg-surface-raised border-b border-border flex items-center justify-between shrink-0">
+              <h3 className="text-sm font-bold text-text flex items-center gap-2 min-w-0">
+                <span className="w-7 h-7 rounded-full bg-lilac flex items-center justify-center shrink-0">
                   <GitBranch className="w-4 h-4 text-lilac-deep" />
                 </span>
-                Lembar Disposisi Kepala Sekolah
+                <span className="truncate">Lembar Disposisi Kepala Sekolah</span>
               </h3>
               <button
                 type="button"
@@ -1211,26 +1211,26 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                   setShowDispositionModal(false);
                   setTargetLetterForDisp(null);
                 }}
-                className="p-1.5 text-ink/60 hover:text-ink hover:bg-white rounded-full cursor-pointer transition-colors"
+                className="p-1.5 text-muted hover:text-text hover:bg-surface rounded-full cursor-pointer transition-colors shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateDispositionSubmit} className="p-6 space-y-4 text-xs">
-              <div className="p-3.5 bg-lilac/40 rounded-[1.25rem] space-y-1">
+            <form onSubmit={handleCreateDispositionSubmit} className="p-4 sm:p-6 space-y-4 text-xs overflow-y-auto">
+              <div className="p-3.5 bg-lilac rounded-[1.25rem] space-y-1">
                 <div className="font-mono text-xs font-bold text-lilac-deep">
                   {targetLetterForDisp.agenda_number} · {targetLetterForDisp.letter_number}
                 </div>
-                <div className="font-semibold text-ink">{targetLetterForDisp.subject}</div>
-                <div className="text-ink/75 text-xs">Pengirim: {targetLetterForDisp.sender_name}</div>
+                <div className="font-semibold text-text">{targetLetterForDisp.subject}</div>
+                <div className="text-muted text-xs">Pengirim: {targetLetterForDisp.sender_name}</div>
               </div>
 
               <div>
-                <label className="block text-ink font-semibold mb-1.5">
+                <label className="block text-text font-semibold mb-1.5">
                   Pilih Staf Penerima Disposisi *
                 </label>
-                <div className="max-h-36 overflow-y-auto bg-canvas rounded-[1rem] divide-y divide-white/80 p-1.5">
+                <div className="max-h-36 overflow-y-auto bg-surface-raised border border-border rounded-[1rem] divide-y divide-border p-1.5">
                   {usersList
                     .filter(u => u.role === 'staff' || u.role === 'admin')
                     .map(u => {
@@ -1238,7 +1238,7 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                       return (
                         <label
                           key={u.id}
-                          className="flex items-center gap-2.5 p-2 hover:bg-white rounded-[0.75rem] cursor-pointer transition-colors"
+                          className="flex items-center gap-2.5 p-2 hover:bg-surface rounded-[0.75rem] cursor-pointer transition-colors"
                         >
                           <input
                             type="checkbox"
@@ -1256,11 +1256,11 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                                 });
                               }
                             }}
-                            className="rounded accent-ink text-lilac-deep focus:ring-lilac-deep"
+                            className="rounded accent-lilac-deep"
                           />
                           <div>
-                            <span className="font-semibold text-ink block">{u.full_name}</span>
-                            <span className="text-xs text-ink/70 block">{u.department}</span>
+                            <span className="font-semibold text-text block">{u.full_name}</span>
+                            <span className="text-xs text-muted block">{u.department}</span>
                           </div>
                         </label>
                       );
@@ -1269,24 +1269,24 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
               </div>
 
               <div>
-                <label className="block text-ink font-semibold mb-1.5">Instruksi Kepala Sekolah *</label>
+                <label className="block text-text font-semibold mb-1.5">Instruksi Kepala Sekolah *</label>
                 <textarea
                   rows={3}
                   required
                   placeholder="Instruksi tindak lanjut surat..."
                   value={dispFormData.instruction}
                   onChange={e => setDispFormData({ ...dispFormData, instruction: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-[1rem] bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                  className="w-full px-4 py-2.5 rounded-[1rem] bg-surface-raised border border-border text-text placeholder:text-muted focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-ink font-semibold mb-1.5">Tingkat Prioritas</label>
+                  <label className="block text-text font-semibold mb-1.5">Tingkat Prioritas</label>
                   <select
                     value={dispFormData.priority}
                     onChange={e => setDispFormData({ ...dispFormData, priority: e.target.value as Urgency })}
-                    className="w-full px-4 py-2.5 rounded-full bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                    className="w-full px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                   >
                     <option value="biasa">Biasa</option>
                     <option value="penting">Penting</option>
@@ -1294,17 +1294,17 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-ink font-semibold mb-1.5">Batas Waktu (Deadline)</label>
+                  <label className="block text-text font-semibold mb-1.5">Batas Waktu (Deadline)</label>
                   <input
                     type="date"
                     value={dispFormData.deadline}
                     onChange={e => setDispFormData({ ...dispFormData, deadline: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-full bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                    className="w-full px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                   />
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-canvas flex items-center justify-end gap-2">
+              <div className="pt-3 border-t border-border flex items-center justify-end gap-2">
                 <button
                   type="button"
                   disabled={submitting}
@@ -1312,14 +1312,14 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                     setShowDispositionModal(false);
                     setTargetLetterForDisp(null);
                   }}
-                  className="px-4 py-2 rounded-full bg-canvas hover:bg-ink/10 text-ink font-semibold cursor-pointer disabled:opacity-50 transition-colors"
+                  className="px-4 py-2 rounded-full bg-surface-raised border border-border hover:bg-panel text-text font-semibold cursor-pointer disabled:opacity-50 transition-colors"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 rounded-full bg-ink hover:bg-ink-soft text-white font-semibold cursor-pointer disabled:opacity-60 transition-colors"
+                  className="px-5 py-2 rounded-full bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-text font-semibold cursor-pointer disabled:opacity-60 transition-colors"
                 >
                   {submitting ? 'Menerbitkan...' : 'Terbitkan & Kirim Notifikasi'}
                 </button>
@@ -1332,47 +1332,47 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
       {/* Modal 4: Edit Data Surat Masuk */}
       {editingLetter && (
         <div
-          className="fixed inset-0 z-50 bg-ink/60 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-backdrop backdrop-blur-[2px] flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Edit Data Surat Masuk"
         >
-          <div className="bg-white rounded-[1.5rem] max-w-xl w-full overflow-hidden my-8">
-            <div className="h-14 px-6 bg-canvas border-b border-canvas flex items-center justify-between shrink-0">
-              <h3 className="text-sm font-bold text-ink flex items-center gap-2">
-                <span className="w-7 h-7 rounded-full bg-peach flex items-center justify-center">
+          <div className="bg-surface border border-border rounded-[1.5rem] max-w-xl w-full overflow-hidden my-auto max-h-[92dvh] flex flex-col">
+            <div className="h-14 px-4 sm:px-6 bg-surface-raised border-b border-border flex items-center justify-between shrink-0">
+              <h3 className="text-sm font-bold text-text flex items-center gap-2 min-w-0">
+                <span className="w-7 h-7 rounded-full bg-peach flex items-center justify-center shrink-0">
                   <Pencil className="w-4 h-4 text-peach-deep" />
                 </span>
-                Edit Data Surat Masuk [{editingLetter.agenda_number}]
+                <span className="truncate">Edit Data Surat Masuk [{editingLetter.agenda_number}]</span>
               </h3>
               <button
                 type="button"
                 aria-label="Tutup form edit surat masuk"
                 onClick={() => setEditingLetter(null)}
-                className="p-1.5 text-ink/60 hover:text-ink hover:bg-white rounded-full cursor-pointer transition-colors"
+                className="p-1.5 text-muted hover:text-text hover:bg-surface rounded-full cursor-pointer transition-colors shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleEditSubmit} className="p-6 space-y-4 text-xs max-h-[80vh] overflow-y-auto">
+            <form onSubmit={handleEditSubmit} className="p-4 sm:p-6 space-y-4 text-xs overflow-y-auto">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-ink font-semibold mb-1.5">Nomor Surat Asal *</label>
+                  <label className="block text-text font-semibold mb-1.5">Nomor Surat Asal *</label>
                   <input
                     type="text"
                     required
                     value={editingLetter.letter_number}
                     onChange={e => setEditingLetter({ ...editingLetter, letter_number: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-full bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                    className="w-full px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-ink font-semibold mb-1.5">Jenis / Klasifikasi Surat</label>
+                  <label className="block text-text font-semibold mb-1.5">Jenis / Klasifikasi Surat</label>
                   <select
                     value={editingLetter.letter_type_id}
                     onChange={e => setEditingLetter({ ...editingLetter, letter_type_id: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-full bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                    className="w-full px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                   >
                     {letterTypes.map(t => (
                       <option key={t.id} value={t.id}>
@@ -1385,54 +1385,54 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-ink font-semibold mb-1.5">Tanggal Surat *</label>
+                  <label className="block text-text font-semibold mb-1.5">Tanggal Surat *</label>
                   <input
                     type="date"
                     required
                     value={editingLetter.letter_date}
                     onChange={e => setEditingLetter({ ...editingLetter, letter_date: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-full bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                    className="w-full px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-ink font-semibold mb-1.5">Tanggal Diterima *</label>
+                  <label className="block text-text font-semibold mb-1.5">Tanggal Diterima *</label>
                   <input
                     type="date"
                     required
                     value={editingLetter.received_date}
                     onChange={e => setEditingLetter({ ...editingLetter, received_date: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-full bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                    className="w-full px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-ink font-semibold mb-1.5">Pengirim / Instansi *</label>
+                <label className="block text-text font-semibold mb-1.5">Pengirim / Instansi *</label>
                 <input
                   type="text"
                   required
                   value={editingLetter.sender_name}
                   onChange={e => setEditingLetter({ ...editingLetter, sender_name: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-full bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                  className="w-full px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-ink font-semibold mb-1.5">Unit Pengirim</label>
+                  <label className="block text-text font-semibold mb-1.5">Unit Pengirim</label>
                   <input
                     type="text"
                     value={editingLetter.sender_organization || ''}
                     onChange={e => setEditingLetter({ ...editingLetter, sender_organization: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-full bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                    className="w-full px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-ink font-semibold mb-1.5">Tingkat Urgensi</label>
+                  <label className="block text-text font-semibold mb-1.5">Tingkat Urgensi</label>
                   <select
                     value={editingLetter.urgency}
                     onChange={e => setEditingLetter({ ...editingLetter, urgency: e.target.value as Urgency })}
-                    className="w-full px-4 py-2.5 rounded-full bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                    className="w-full px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                   >
                     <option value="biasa">Biasa</option>
                     <option value="penting">Penting</option>
@@ -1443,11 +1443,11 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-ink font-semibold mb-1.5">Status Administrasi</label>
+                  <label className="block text-text font-semibold mb-1.5">Status Administrasi</label>
                   <select
                     value={editingLetter.status}
                     onChange={e => setEditingLetter({ ...editingLetter, status: e.target.value as IncomingStatus })}
-                    className="w-full px-4 py-2.5 rounded-full bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                    className="w-full px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                   >
                     <option value="baru_diterima">Baru Diterima</option>
                     <option value="menunggu_disposisi">Menunggu Disposisi</option>
@@ -1458,34 +1458,34 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-ink font-semibold mb-1.5">Lokasi Fisik Arsip</label>
+                  <label className="block text-text font-semibold mb-1.5">Lokasi Fisik Arsip</label>
                   <input
                     type="text"
                     value={editingLetter.internal_notes || ''}
                     onChange={e => setEditingLetter({ ...editingLetter, internal_notes: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-full bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                    className="w-full px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-ink font-semibold mb-1.5">Perihal Surat *</label>
+                <label className="block text-text font-semibold mb-1.5">Perihal Surat *</label>
                 <input
                   type="text"
                   required
                   value={editingLetter.subject}
                   onChange={e => setEditingLetter({ ...editingLetter, subject: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-full bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                  className="w-full px-4 py-2.5 rounded-full bg-surface-raised border border-border text-text focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-ink font-semibold mb-1.5">Ringkasan Isi Pokok Surat</label>
+                <label className="block text-text font-semibold mb-1.5">Ringkasan Isi Pokok Surat</label>
                 <textarea
                   rows={2}
                   value={editingLetter.summary || ''}
                   onChange={e => setEditingLetter({ ...editingLetter, summary: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-[1rem] bg-canvas border border-transparent text-ink focus:bg-white focus:outline-none focus:border-lilac-deep transition-colors"
+                  className="w-full px-4 py-2.5 rounded-[1rem] bg-surface-raised border border-border text-text focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
                 />
               </div>
 
@@ -1522,19 +1522,19 @@ export const IncomingLettersPage: React.FC<IncomingLettersPageProps> = () => {
                 }
               />
 
-              <div className="pt-3 border-t border-canvas flex items-center justify-end gap-2">
+              <div className="pt-3 border-t border-border flex items-center justify-end gap-2">
                 <button
                   type="button"
                   disabled={submitting}
                   onClick={() => setEditingLetter(null)}
-                  className="px-4 py-2 rounded-full bg-canvas hover:bg-ink/10 text-ink font-semibold cursor-pointer disabled:opacity-50 transition-colors"
+                  className="px-4 py-2 rounded-full bg-surface-raised border border-border hover:bg-panel text-text font-semibold cursor-pointer disabled:opacity-50 transition-colors"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 rounded-full bg-ink hover:bg-ink-soft text-white font-semibold cursor-pointer disabled:opacity-60 transition-colors"
+                  className="px-5 py-2 rounded-full bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-text font-semibold cursor-pointer disabled:opacity-60 transition-colors"
                 >
                   {submitting ? 'Menyimpan...' : 'Simpan Perubahan'}
                 </button>

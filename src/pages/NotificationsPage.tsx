@@ -71,7 +71,7 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({ onNavigate
         };
       default:
         return {
-          chip: 'bg-sky text-ink',
+          chip: 'bg-sky text-sky-deep',
           icon: <Bell className="w-5 h-5" />
         };
     }
@@ -99,13 +99,13 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({ onNavigate
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+          <h1 className="text-xl sm:text-2xl font-bold text-text flex items-center gap-2.5">
             <span className="w-9 h-9 rounded-full bg-lilac text-lilac-deep flex items-center justify-center shrink-0">
               <Bell className="w-4 h-4" />
             </span>
             <span>Pusat Notifikasi & Pengingat Tugas</span>
           </h1>
-          <p className="text-xs sm:text-sm text-ink/75 mt-1">
+          <p className="text-xs sm:text-sm text-muted mt-1">
             Pemberitahuan resmi alur verifikasi surat keluar, disposisi masuk, dan tenggat waktu tugas.
           </p>
         </div>
@@ -114,7 +114,7 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({ onNavigate
           <button
             type="button"
             onClick={handleMarkAll}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white hover:bg-ink hover:text-white text-ink text-xs font-semibold transition-colors cursor-pointer shrink-0 self-start sm:self-auto"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface border border-border hover:bg-surface-raised text-text text-xs font-semibold transition-colors cursor-pointer shrink-0 self-start sm:self-auto"
           >
             <CheckCheck className="w-4 h-4" />
             <span>Tandai Semua Dibaca</span>
@@ -123,20 +123,20 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({ onNavigate
       </div>
 
       {/* Tabs */}
-      <div className="bg-white rounded-[1.5rem] p-2 flex items-center gap-2 overflow-x-auto text-xs font-semibold">
+      <div className="bg-surface border border-border rounded-[1.5rem] p-2 flex items-center gap-2 overflow-x-auto text-xs font-semibold">
         <button
           type="button"
           onClick={() => setFilterTab('all')}
           className={`px-4 py-2 rounded-full transition-colors cursor-pointer flex items-center gap-2 whitespace-nowrap ${
             filterTab === 'all'
-              ? 'bg-ink text-white'
-              : 'text-ink/75 hover:text-ink hover:bg-canvas'
+              ? 'bg-lime text-ink-fixed font-bold'
+              : 'text-muted hover:text-text hover:bg-surface-raised'
           }`}
         >
           <span>Semua</span>
           <span
             className={`px-2 py-0.5 rounded-full text-xs font-bold ${
-              filterTab === 'all' ? 'bg-white/15 text-white' : 'bg-canvas text-ink'
+              filterTab === 'all' ? 'bg-ink-fixed/15 text-ink-fixed' : 'bg-surface-raised border border-border text-text'
             }`}
           >
             {notifications.length}
@@ -148,14 +148,14 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({ onNavigate
           onClick={() => setFilterTab('unread')}
           className={`px-4 py-2 rounded-full transition-colors cursor-pointer flex items-center gap-2 whitespace-nowrap ${
             filterTab === 'unread'
-              ? 'bg-ink text-white'
-              : 'text-ink/75 hover:text-ink hover:bg-canvas'
+              ? 'bg-lime text-ink-fixed font-bold'
+              : 'text-muted hover:text-text hover:bg-surface-raised'
           }`}
         >
           <span>Belum Dibaca</span>
           <span
             className={`px-2 py-0.5 rounded-full text-xs font-bold ${
-              filterTab === 'unread' ? 'bg-peach text-peach-deep' : 'bg-peach text-peach-deep'
+              filterTab === 'unread' ? 'bg-ink-fixed text-lime' : 'bg-peach text-peach-deep'
             }`}
           >
             {unreadCount}
@@ -167,8 +167,8 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({ onNavigate
           onClick={() => setFilterTab('approval')}
           className={`px-4 py-2 rounded-full transition-colors cursor-pointer flex items-center gap-2 whitespace-nowrap ${
             filterTab === 'approval'
-              ? 'bg-ink text-white'
-              : 'text-ink/75 hover:text-ink hover:bg-canvas'
+              ? 'bg-lime text-ink-fixed font-bold'
+              : 'text-muted hover:text-text hover:bg-surface-raised'
           }`}
         >
           <span>Persetujuan Surat</span>
@@ -179,8 +179,8 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({ onNavigate
           onClick={() => setFilterTab('disposition')}
           className={`px-4 py-2 rounded-full transition-colors cursor-pointer flex items-center gap-2 whitespace-nowrap ${
             filterTab === 'disposition'
-              ? 'bg-ink text-white'
-              : 'text-ink/75 hover:text-ink hover:bg-canvas'
+              ? 'bg-lime text-ink-fixed font-bold'
+              : 'text-muted hover:text-text hover:bg-surface-raised'
           }`}
         >
           <span>Disposisi</span>
@@ -207,8 +207,8 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({ onNavigate
             return (
               <div
                 key={n.id}
-                className={`p-4 sm:p-5 rounded-[1.5rem] transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
-                  !n.is_read ? 'bg-white ring-2 ring-lilac-deep/25' : 'bg-white'
+                className={`p-4 sm:p-5 rounded-[1.5rem] border transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                  !n.is_read ? 'bg-surface border-lilac-deep/40 ring-1 ring-lilac-deep/25' : 'bg-surface border-border'
                 }`}
               >
                 <div className="flex items-start gap-3.5">
@@ -220,7 +220,7 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({ onNavigate
 
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-xs sm:text-sm font-bold text-ink">
+                      <h3 className="text-xs sm:text-sm font-bold text-text">
                         {n.title}
                       </h3>
                       {!n.is_read && (
@@ -229,10 +229,10 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({ onNavigate
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-ink/80 leading-relaxed max-w-2xl">
+                    <p className="text-xs text-muted leading-relaxed max-w-2xl">
                       {n.message}
                     </p>
-                    <div className="flex items-center gap-1.5 text-xs text-ink/65 font-mono">
+                    <div className="flex items-center gap-1.5 text-xs text-muted font-mono">
                       <Clock className="w-3.5 h-3.5" />
                       <span>{formatDateTimeIndo(n.created_at)}</span>
                     </div>
@@ -244,7 +244,7 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({ onNavigate
                     <button
                       type="button"
                       onClick={() => markAsRead(n.id)}
-                      className="px-3.5 py-2 rounded-full bg-canvas text-ink hover:bg-ink/10 text-xs font-semibold cursor-pointer transition-colors"
+                      className="px-3.5 py-2 rounded-full bg-surface-raised border border-border text-text hover:bg-panel text-xs font-semibold cursor-pointer transition-colors"
                     >
                       Tandai Dibaca
                     </button>
@@ -253,7 +253,7 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({ onNavigate
                     <button
                       type="button"
                       onClick={() => handleActionClick(n)}
-                      className="px-4 py-2 rounded-full bg-ink hover:bg-ink-soft text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
+                      className="px-4 py-2 rounded-full bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-text text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
                     >
                       <span>Buka</span>
                       <ArrowRight className="w-3.5 h-3.5" />

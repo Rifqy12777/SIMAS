@@ -180,7 +180,7 @@ export const ApprovalPage: React.FC = () => {
       default:
         return {
           label: status.replace(/_/g, ' '),
-          cls: 'bg-canvas text-ink',
+          cls: 'bg-surface-raised border border-border text-text',
           icon: null
         };
     }
@@ -283,11 +283,11 @@ export const ApprovalPage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-ink">
+          <h1 className="text-xl sm:text-2xl font-bold text-text">
             Persetujuan & Verifikasi Surat Keluar
           </h1>
           <div className="flex flex-wrap items-center gap-2 mt-1">
-            <p className="text-xs sm:text-sm text-ink/75">
+            <p className="text-xs sm:text-sm text-muted">
               Tinjau draf naskah dinas, berikan catatan revisi, atau sahkan tanda tangan digital Kepala Sekolah.
             </p>
             <HelperTooltip
@@ -299,23 +299,25 @@ export const ApprovalPage: React.FC = () => {
       </div>
 
       {/* Tabs & Search */}
-      <div className="bg-white rounded-[1.5rem] p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div className="flex items-center gap-1.5 bg-canvas p-1.5 rounded-full text-xs font-semibold overflow-x-auto">
+      <div className="bg-surface border border-border rounded-[1.5rem] p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="flex items-center gap-1.5 bg-surface-raised border border-border p-1.5 rounded-full text-xs font-semibold overflow-x-auto">
           <button
             type="button"
             onClick={() => setActiveTab('pending')}
             className={`px-4 py-2 rounded-full transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap ${
-              activeTab === 'pending' ? 'bg-ink text-white' : 'text-ink/75 hover:text-ink'
+              activeTab === 'pending' ? 'bg-lime text-ink-fixed font-bold' : 'text-muted hover:text-text'
             }`}
           >
             <span>Menunggu Tindakan</span>
             <span
               className={`px-2 py-0.5 rounded-full text-xs font-bold ${
                 pendingLetters.length > 0
-                  ? 'bg-peach text-peach-deep'
+                  ? activeTab === 'pending'
+                    ? 'bg-ink-fixed text-lime'
+                    : 'bg-peach text-peach-deep'
                   : activeTab === 'pending'
-                  ? 'bg-white/15 text-white'
-                  : 'bg-white text-ink'
+                  ? 'bg-ink-fixed/15 text-ink-fixed'
+                  : 'bg-surface border border-border text-text'
               }`}
             >
               {pendingLetters.length}
@@ -326,13 +328,13 @@ export const ApprovalPage: React.FC = () => {
             type="button"
             onClick={() => setActiveTab('revision')}
             className={`px-4 py-2 rounded-full transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap ${
-              activeTab === 'revision' ? 'bg-ink text-white' : 'text-ink/75 hover:text-ink'
+              activeTab === 'revision' ? 'bg-lime text-ink-fixed font-bold' : 'text-muted hover:text-text'
             }`}
           >
             <span>Perlu Revisi</span>
             <span
               className={`px-2 py-0.5 rounded-full text-xs font-bold ${
-                activeTab === 'revision' ? 'bg-white/15 text-white' : 'bg-white text-ink'
+                activeTab === 'revision' ? 'bg-ink-fixed/15 text-ink-fixed' : 'bg-surface border border-border text-text'
               }`}
             >
               {revisionLetters.length}
@@ -343,13 +345,13 @@ export const ApprovalPage: React.FC = () => {
             type="button"
             onClick={() => setActiveTab('history')}
             className={`px-4 py-2 rounded-full transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap ${
-              activeTab === 'history' ? 'bg-ink text-white' : 'text-ink/75 hover:text-ink'
+              activeTab === 'history' ? 'bg-lime text-ink-fixed font-bold' : 'text-muted hover:text-text'
             }`}
           >
             <span>Riwayat Keputusan</span>
             <span
               className={`px-2 py-0.5 rounded-full text-xs font-bold ${
-                activeTab === 'history' ? 'bg-white/15 text-white' : 'bg-white text-ink'
+                activeTab === 'history' ? 'bg-ink-fixed/15 text-ink-fixed' : 'bg-surface border border-border text-text'
               }`}
             >
               {historyLetters.length}
@@ -358,14 +360,14 @@ export const ApprovalPage: React.FC = () => {
         </div>
 
         <div className="relative w-full lg:w-72">
-          <Search className="w-4 h-4 text-ink/55 absolute left-4 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-muted absolute left-4 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             aria-label="Cari pengajuan persetujuan"
             placeholder="Cari perihal, draft, atau pengaju..."
-            className="w-full pl-10 pr-4 py-2.5 text-xs text-ink rounded-full bg-canvas border border-transparent focus:bg-white focus:outline-none focus:border-lilac-deep"
+            className="w-full pl-10 pr-4 py-2.5 text-xs text-text placeholder:text-muted/70 rounded-full bg-surface-raised border border-border focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
           />
         </div>
       </div>
@@ -403,12 +405,12 @@ export const ApprovalPage: React.FC = () => {
           onAction={searchQuery.trim() ? () => setSearchQuery('') : undefined}
         />
       ) : (
-        <div className="bg-white rounded-[1.5rem] overflow-hidden">
+        <div className="bg-surface border border-border rounded-[1.5rem] overflow-hidden">
           {/* Desktop Table */}
           <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-canvas text-ink/75 font-semibold">
+                <tr className="bg-surface-raised text-muted font-semibold border-b border-border">
                   <th className="py-3.5 px-4">No. Surat / Draft</th>
                   <th className="py-3.5 px-4">Perihal Surat</th>
                   <th className="py-3.5 px-4">Tujuan / Penerima</th>
@@ -418,25 +420,25 @@ export const ApprovalPage: React.FC = () => {
                   <th className="py-3.5 px-4 text-center">Tindakan</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-canvas">
+              <tbody className="divide-y divide-border">
                 {paginatedList.map(item => {
                   const badge = getStatusBadge(item.status);
                   const BadgeIcon = badge.icon;
                   return (
-                    <tr key={item.id} className="hover:bg-canvas/55 transition-colors">
-                      <td className="py-3.5 px-4 font-mono font-bold text-ink tabular-nums">
+                    <tr key={item.id} className="hover:bg-surface-raised/60 transition-colors">
+                      <td className="py-3.5 px-4 font-mono font-bold text-text tabular-nums">
                         {item.reference_number || item.draft_number}
                       </td>
-                      <td className="py-3.5 px-4 font-semibold text-ink max-w-xs truncate" title={item.subject}>
+                      <td className="py-3.5 px-4 font-semibold text-text max-w-xs truncate" title={item.subject}>
                         {item.subject}
                       </td>
-                      <td className="py-3.5 px-4 text-ink/80 max-w-xs truncate">
+                      <td className="py-3.5 px-4 text-muted max-w-xs truncate">
                         {item.recipient_name}
                       </td>
-                      <td className="py-3.5 px-4 text-ink/80">
+                      <td className="py-3.5 px-4 text-muted">
                         {item.creator?.full_name || 'Staf Tata Usaha'}
                       </td>
-                      <td className="py-3.5 px-4 text-ink/70 tabular-nums whitespace-nowrap">
+                      <td className="py-3.5 px-4 text-muted tabular-nums whitespace-nowrap">
                         {formatDateIndo(item.creation_date)}
                       </td>
                       <td className="py-3.5 px-4 whitespace-nowrap">
@@ -452,7 +454,7 @@ export const ApprovalPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setSelectedLetter(item)}
-                            className="px-3.5 py-1.5 rounded-full bg-ink hover:bg-ink-soft text-white text-xs font-semibold transition-colors cursor-pointer"
+                            className="px-3.5 py-1.5 rounded-full bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-text text-xs font-semibold transition-colors cursor-pointer"
                           >
                             Periksa Naskah
                           </button>
@@ -460,7 +462,7 @@ export const ApprovalPage: React.FC = () => {
                             type="button"
                             aria-label={`Lihat pratinjau kop surat ${item.draft_number}`}
                             onClick={() => setPreviewLetterModal(item)}
-                            className="p-2 text-ink/70 hover:text-ink rounded-full hover:bg-canvas cursor-pointer transition-colors"
+                            className="p-2 text-muted hover:text-text rounded-full hover:bg-surface-raised cursor-pointer transition-colors"
                             title="Lihat Pratinjau Kop Surat Resmi"
                           >
                             <Eye className="w-4 h-4" />
@@ -475,13 +477,13 @@ export const ApprovalPage: React.FC = () => {
           </div>
 
           {/* Mobile Card View */}
-          <div className="md:hidden divide-y divide-canvas">
+          <div className="md:hidden divide-y divide-border">
             {paginatedList.map(item => {
               const badge = getStatusBadge(item.status);
               return (
-                <div key={item.id} className="p-4 space-y-3 hover:bg-canvas/50 transition-colors">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono font-bold text-xs text-ink bg-canvas px-3 py-1 rounded-full">
+                <div key={item.id} className="p-4 space-y-3 hover:bg-surface-raised/50 transition-colors">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono font-bold text-xs text-text bg-surface-raised border border-border px-3 py-1 rounded-full">
                       {item.reference_number || item.draft_number}
                     </span>
                     <span className={`px-3 py-1 rounded-full text-xs font-semibold ${badge.cls}`}>
@@ -490,17 +492,17 @@ export const ApprovalPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <div className="text-sm font-semibold text-ink leading-snug">{item.subject}</div>
-                    <div className="text-xs text-ink/70 mt-1">
+                    <div className="text-sm font-semibold text-text leading-snug">{item.subject}</div>
+                    <div className="text-xs text-muted mt-1">
                       Pengaju: {item.creator?.full_name || 'Staf'} · {formatDateIndo(item.creation_date)}
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-end gap-2 pt-2 border-t border-canvas">
+                  <div className="flex items-center justify-end gap-2 pt-2 border-t border-border">
                     <button
                       type="button"
                       onClick={() => setPreviewLetterModal(item)}
-                      className="px-3.5 py-1.5 rounded-full bg-canvas text-ink text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-full bg-surface-raised border border-border text-text hover:bg-panel text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span>Kop</span>
@@ -508,7 +510,7 @@ export const ApprovalPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setSelectedLetter(item)}
-                      className="px-4 py-1.5 rounded-full bg-ink text-white text-xs font-semibold cursor-pointer"
+                      className="px-4 py-1.5 rounded-full bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-text text-xs font-semibold cursor-pointer transition-colors"
                     >
                       Periksa Naskah
                     </button>
@@ -519,14 +521,14 @@ export const ApprovalPage: React.FC = () => {
           </div>
 
           {/* Pagination */}
-          <div className="p-4 border-t border-canvas flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-ink/75">
+          <div className="p-4 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-muted">
             <div>
               Menampilkan{' '}
-              <span className="font-semibold text-ink">
+              <span className="font-semibold text-text">
                 {currentList.length === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1} -{' '}
                 {Math.min(currentPage * itemsPerPage, currentList.length)}
               </span>{' '}
-              dari <span className="font-semibold text-ink">{currentList.length} pengajuan</span>
+              dari <span className="font-semibold text-text">{currentList.length} pengajuan</span>
             </div>
 
             <div className="flex items-center gap-1.5">
@@ -535,7 +537,7 @@ export const ApprovalPage: React.FC = () => {
                 aria-label="Halaman sebelumnya"
                 onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                 disabled={currentPage <= 1}
-                className="p-2 rounded-full bg-canvas text-ink hover:bg-ink/10 disabled:opacity-40 cursor-pointer transition-colors"
+                className="p-2 rounded-full bg-surface-raised border border-border text-text hover:bg-panel disabled:opacity-40 cursor-pointer transition-colors"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
               </button>
@@ -547,8 +549,8 @@ export const ApprovalPage: React.FC = () => {
                   onClick={() => setCurrentPage(p)}
                   className={`w-8 h-8 rounded-full text-xs font-bold transition-colors cursor-pointer ${
                     currentPage === p
-                      ? 'bg-ink text-lime'
-                      : 'bg-canvas text-ink hover:bg-ink/10'
+                      ? 'bg-lime text-ink-fixed'
+                      : 'bg-surface-raised border border-border text-text hover:bg-panel'
                   }`}
                 >
                   {p}
@@ -559,7 +561,7 @@ export const ApprovalPage: React.FC = () => {
                 aria-label="Halaman berikutnya"
                 onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                 disabled={currentPage >= totalPages}
-                className="p-2 rounded-full bg-canvas text-ink hover:bg-ink/10 disabled:opacity-40 cursor-pointer transition-colors"
+                className="p-2 rounded-full bg-surface-raised border border-border text-text hover:bg-panel disabled:opacity-40 cursor-pointer transition-colors"
               >
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
@@ -571,18 +573,18 @@ export const ApprovalPage: React.FC = () => {
       {/* Modal: Periksa Naskah Surat */}
       {selectedLetter && (
         <div
-          className="fixed inset-0 z-50 bg-ink/60 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-backdrop backdrop-blur-[2px] flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Pemeriksaan Naskah Dinas Pengajuan"
         >
-          <div className="bg-white rounded-[1.5rem] max-w-xl w-full p-6 space-y-4 my-8">
-            <div className="flex items-center justify-between pb-3 border-b border-canvas">
-              <div>
-                <span className="font-mono text-xs font-bold text-lilac-deep">
+          <div className="bg-surface border border-border rounded-[1.5rem] max-w-xl w-full p-4 sm:p-6 space-y-4 my-auto max-h-[92dvh] overflow-y-auto">
+            <div className="flex items-center justify-between gap-3 pb-3 border-b border-border">
+              <div className="min-w-0">
+                <span className="font-mono text-xs font-bold text-lilac-deep block truncate">
                   {selectedLetter.reference_number || selectedLetter.draft_number}
                 </span>
-                <h3 className="text-sm font-bold text-ink mt-0.5">
+                <h3 className="text-sm font-bold text-text mt-0.5">
                   Pemeriksaan Naskah Dinas Pengajuan
                 </h3>
               </div>
@@ -590,35 +592,35 @@ export const ApprovalPage: React.FC = () => {
                 type="button"
                 aria-label="Tutup modal pemeriksaan naskah"
                 onClick={() => setSelectedLetter(null)}
-                className="p-2 text-ink/70 hover:text-ink rounded-full hover:bg-canvas cursor-pointer transition-colors"
+                className="p-2 text-muted hover:text-text rounded-full hover:bg-surface-raised cursor-pointer transition-colors shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-3.5 bg-canvas rounded-[1.25rem]">
+            <div className="p-3.5 bg-surface-raised border border-border rounded-[1.25rem]">
               <WorkflowStepper status={selectedLetter.status} />
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="p-4 bg-canvas rounded-[1.25rem] space-y-1.5">
+              <div className="p-4 bg-surface-raised border border-border rounded-[1.25rem] space-y-1.5">
                 <div>
-                  <span className="text-ink/70">Pengaju:</span>{' '}
-                  <strong className="text-ink">{selectedLetter.creator?.full_name || 'Staf Sekolah'}</strong>
+                  <span className="text-muted">Pengaju:</span>{' '}
+                  <strong className="text-text">{selectedLetter.creator?.full_name || 'Staf Sekolah'}</strong>
                 </div>
                 <div>
-                  <span className="text-ink/70">Tujuan:</span>{' '}
-                  <strong className="text-ink">{selectedLetter.recipient_name}</strong>
+                  <span className="text-muted">Tujuan:</span>{' '}
+                  <strong className="text-text">{selectedLetter.recipient_name}</strong>
                 </div>
                 <div>
-                  <span className="text-ink/70">Perihal:</span>{' '}
-                  <strong className="text-ink">{selectedLetter.subject}</strong>
+                  <span className="text-muted">Perihal:</span>{' '}
+                  <strong className="text-text">{selectedLetter.subject}</strong>
                 </div>
               </div>
 
               <div>
-                <span className="font-semibold text-ink block mb-1.5">Isi Naskah Surat:</span>
-                <div className="p-4 bg-canvas rounded-[1.25rem] max-h-48 overflow-y-auto whitespace-pre-line text-ink leading-relaxed font-sans text-justify">
+                <span className="font-semibold text-text block mb-1.5">Isi Naskah Surat:</span>
+                <div className="p-4 bg-surface-raised border border-border rounded-[1.25rem] max-h-48 overflow-y-auto whitespace-pre-line text-text leading-relaxed font-sans text-justify">
                   {selectedLetter.content}
                 </div>
               </div>
@@ -626,25 +628,25 @@ export const ApprovalPage: React.FC = () => {
               {selectedLetter.revision_notes && (
                 <div className="p-3.5 bg-peach rounded-[1.25rem] text-peach-deep">
                   <span className="font-bold block">Catatan Revisi Sebelumnya:</span>
-                  <p className="mt-0.5">{selectedLetter.revision_notes}</p>
+                  <p className="mt-0.5 text-text">{selectedLetter.revision_notes}</p>
                 </div>
               )}
 
               {selectedLetter.rejection_notes && (
                 <div className="p-3.5 bg-peach rounded-[1.25rem] text-peach-deep">
                   <span className="font-bold block">Alasan Penolakan:</span>
-                  <p className="mt-0.5">{selectedLetter.rejection_notes}</p>
+                  <p className="mt-0.5 text-text">{selectedLetter.rejection_notes}</p>
                 </div>
               )}
             </div>
 
             {/* Modal Actions */}
-            <div className="pt-3 border-t border-canvas flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
+            <div className="pt-3 border-t border-border flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setPreviewLetterModal(selectedLetter)}
-                  className="px-3.5 py-2 rounded-full bg-canvas text-ink hover:bg-ink/10 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
+                  className="px-3.5 py-2 rounded-full bg-surface-raised border border-border text-text hover:bg-panel text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <Eye className="w-3.5 h-3.5" />
                   <span>Lihat Kop Surat</span>
@@ -662,7 +664,7 @@ export const ApprovalPage: React.FC = () => {
                       error(err.message || 'Gagal mengunduh surat resmi', 'Unduh Gagal');
                     }
                   }}
-                  className="px-3.5 py-2 rounded-full bg-lime-soft text-lime-deep hover:bg-lime/60 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
+                  className="px-3.5 py-2 rounded-full bg-lime-soft text-lime-deep hover:bg-lime hover:text-ink-fixed text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Unduh PDF</span>
@@ -675,7 +677,7 @@ export const ApprovalPage: React.FC = () => {
                     type="button"
                     disabled={submitting}
                     onClick={() => setShowRejectModal(true)}
-                    className="px-3.5 py-2 rounded-full bg-peach text-peach-deep hover:bg-peach-deep hover:text-white text-xs font-semibold cursor-pointer disabled:opacity-50 transition-colors"
+                    className="px-3.5 py-2 rounded-full bg-peach text-peach-deep hover:bg-[#b4531f] hover:text-white text-xs font-semibold cursor-pointer disabled:opacity-50 transition-colors"
                   >
                     Tolak
                   </button>
@@ -683,7 +685,7 @@ export const ApprovalPage: React.FC = () => {
                     type="button"
                     disabled={submitting}
                     onClick={() => setShowRevisionModal(true)}
-                    className="px-3.5 py-2 rounded-full bg-canvas text-ink hover:bg-ink/10 text-xs font-semibold cursor-pointer disabled:opacity-50 transition-colors"
+                    className="px-3.5 py-2 rounded-full bg-surface-raised border border-border text-text hover:bg-panel text-xs font-semibold cursor-pointer disabled:opacity-50 transition-colors"
                   >
                     Minta Revisi
                   </button>
@@ -694,9 +696,9 @@ export const ApprovalPage: React.FC = () => {
                       type="button"
                       disabled={submitting}
                       onClick={() => handleReviewByTU(selectedLetter)}
-                      className="px-4 py-2 rounded-full bg-ink hover:bg-ink-soft text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-60 transition-colors"
+                      className="px-4 py-2 rounded-full bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-text text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-60 transition-colors"
                     >
-                      <FileSearch className="w-3.5 h-3.5 text-lime" />
+                      <FileSearch className="w-3.5 h-3.5" />
                       <span>Verifikasi TU & Teruskan ke Kepsek</span>
                     </button>
                   ) : user?.role === 'principal' ? (
@@ -704,7 +706,7 @@ export const ApprovalPage: React.FC = () => {
                       type="button"
                       disabled={submitting}
                       onClick={() => setApproveTarget(selectedLetter)}
-                      className="px-4 py-2 rounded-full bg-ink hover:bg-ink-soft text-lime text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-60 transition-colors"
+                      className="px-4 py-2 rounded-full bg-lime hover:opacity-90 text-ink-fixed text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-60 transition-colors"
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>Sahkan & Setujui</span>
@@ -737,19 +739,19 @@ export const ApprovalPage: React.FC = () => {
       {/* Sub-Modal: Minta Revisi */}
       {showRevisionModal && selectedLetter && (
         <div
-          className="fixed inset-0 z-50 bg-ink/60 backdrop-blur-[2px] flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-backdrop backdrop-blur-[2px] flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Kembalikan untuk Perbaikan"
         >
-          <div className="bg-white rounded-[1.5rem] max-w-md w-full p-6 space-y-4">
-            <h3 className="text-sm font-bold text-ink flex items-center gap-2">
+          <div className="bg-surface border border-border rounded-[1.5rem] max-w-md w-full p-4 sm:p-6 space-y-4 my-auto max-h-[92dvh] overflow-y-auto">
+            <h3 className="text-sm font-bold text-text flex items-center gap-2">
               <span className="w-8 h-8 rounded-full bg-peach text-peach-deep flex items-center justify-center shrink-0">
                 <RotateCcw className="w-4 h-4" />
               </span>
               <span>Kembalikan untuk Perbaikan (Revisi)</span>
             </h3>
-            <p className="text-xs text-ink/75">
+            <p className="text-xs text-muted">
               Tuliskan instruksi perbaikan untuk draf surat nomor {selectedLetter.draft_number}:
             </p>
             <form onSubmit={handleSendRevision} className="space-y-4">
@@ -759,21 +761,21 @@ export const ApprovalPage: React.FC = () => {
                 placeholder="Contoh: Lampirkan rincian anggaran kegiatan dan perbaiki penulisan hari/tanggal..."
                 value={revisionNotes}
                 onChange={e => setRevisionNotes(e.target.value)}
-                className="w-full p-3.5 text-xs rounded-[1rem] bg-canvas text-ink border border-transparent focus:bg-white focus:outline-none focus:border-lilac-deep"
+                className="w-full p-3.5 text-xs rounded-[1rem] bg-surface-raised text-text placeholder:text-muted/70 border border-border focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
               />
-              <div className="flex items-center justify-end gap-2">
+              <div className="flex flex-wrap items-center justify-end gap-2">
                 <button
                   type="button"
                   disabled={submitting}
                   onClick={() => setShowRevisionModal(false)}
-                  className="px-4 py-2 rounded-full bg-canvas text-ink text-xs font-semibold hover:bg-ink/10 cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 rounded-full bg-surface-raised border border-border text-text text-xs font-semibold hover:bg-panel cursor-pointer disabled:opacity-50 transition-colors"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 rounded-full bg-ink hover:bg-ink-soft text-white text-xs font-semibold cursor-pointer disabled:opacity-60"
+                  className="px-5 py-2 rounded-full bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-text text-xs font-semibold cursor-pointer disabled:opacity-60 transition-colors"
                 >
                   {submitting ? 'Mengirim...' : 'Kirim Catatan Revisi'}
                 </button>
@@ -786,19 +788,19 @@ export const ApprovalPage: React.FC = () => {
       {/* Sub-Modal: Tolak Pengajuan */}
       {showRejectModal && selectedLetter && (
         <div
-          className="fixed inset-0 z-50 bg-ink/60 backdrop-blur-[2px] flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-backdrop backdrop-blur-[2px] flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Tolak Pengajuan Surat Keluar"
         >
-          <div className="bg-white rounded-[1.5rem] max-w-md w-full p-6 space-y-4">
-            <h3 className="text-sm font-bold text-ink flex items-center gap-2">
+          <div className="bg-surface border border-border rounded-[1.5rem] max-w-md w-full p-4 sm:p-6 space-y-4 my-auto max-h-[92dvh] overflow-y-auto">
+            <h3 className="text-sm font-bold text-text flex items-center gap-2">
               <span className="w-8 h-8 rounded-full bg-peach text-peach-deep flex items-center justify-center shrink-0">
                 <Ban className="w-4 h-4" />
               </span>
               <span>Tolak Pengajuan Surat Keluar</span>
             </h3>
-            <p className="text-xs text-ink/75">
+            <p className="text-xs text-muted">
               Berikan alasan penolakan untuk surat nomor {selectedLetter.draft_number}. Pengajuan yang ditolak tidak dapat dilanjutkan ke penomoran resmi.
             </p>
             <form onSubmit={handleSendRejection} className="space-y-4">
@@ -808,21 +810,21 @@ export const ApprovalPage: React.FC = () => {
                 placeholder="Contoh: Agenda kegiatan ini telah dialihkan ke semester genap sesuai hasil rapat dewan guru..."
                 value={rejectionNotes}
                 onChange={e => setRejectionNotes(e.target.value)}
-                className="w-full p-3.5 text-xs rounded-[1rem] bg-canvas text-ink border border-transparent focus:bg-white focus:outline-none focus:border-lilac-deep"
+                className="w-full p-3.5 text-xs rounded-[1rem] bg-surface-raised text-text placeholder:text-muted/70 border border-border focus:bg-surface focus:outline-none focus:border-lilac-deep transition-colors"
               />
-              <div className="flex items-center justify-end gap-2">
+              <div className="flex flex-wrap items-center justify-end gap-2">
                 <button
                   type="button"
                   disabled={submitting}
                   onClick={() => setShowRejectModal(false)}
-                  className="px-4 py-2 rounded-full bg-canvas text-ink text-xs font-semibold hover:bg-ink/10 cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 rounded-full bg-surface-raised border border-border text-text text-xs font-semibold hover:bg-panel cursor-pointer disabled:opacity-50 transition-colors"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 rounded-full bg-peach-deep hover:bg-peach-deep/90 text-white text-xs font-semibold cursor-pointer disabled:opacity-60"
+                  className="px-5 py-2 rounded-full bg-[#b4531f] hover:bg-[#994318] text-white text-xs font-semibold cursor-pointer disabled:opacity-60 transition-colors"
                 >
                   {submitting ? 'Memproses...' : 'Konfirmasi Penolakan'}
                 </button>
